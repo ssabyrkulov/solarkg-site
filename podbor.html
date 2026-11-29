@@ -51,7 +51,7 @@
      layout: пошаговый подбор по образцу EcoFlow (решение владельца)
      moments: iris-opens on the result (#result, the dark band) -->
 <!-- @nav: общий блок, пишет tools/build.mjs -->
-<header class="nav">
+<header class="nav nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Перейти к содержанию</a>
     <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
@@ -102,10 +102,10 @@
         <fieldset class="wiz__step" data-step="1">
           <legend><h2>Где нужен свет?</h2></legend>
           <div class="pks">
-            <label class="pk"><input type="radio" name="scenario" value="home" checked><span class="pk__media"><img srcset="img/sm/v6000-1.webp 420w, img/v6000-1.webp 557w" sizes="(max-width: 639px) 100vw, 420px" width="557" height="1200" src="img/v6000-1.webp" alt="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью"></span><span class="pk__name">Дом</span><span class="pk__line">Холодильник, котёл и роутер работают при отключениях.</span></label>
-            <label class="pk"><input type="radio" name="scenario" value="dacha"><span class="pk__media"><img srcset="img/sm/venus-e-max-1.webp 420w, img/venus-e-max-1.webp 714w" sizes="(max-width: 639px) 100vw, 420px" width="714" height="1200" src="img/venus-e-max-1.webp" alt="Настенный накопитель Marstek VENUS E Max" loading="lazy" data-source="client" data-subject="Настенный накопитель Marstek VENUS E Max"></span><span class="pk__name">Дача</span><span class="pk__line">Свет, насос и зарядка там, где сеть слабая.</span></label>
-            <label class="pk"><input type="radio" name="scenario" value="biz"><span class="pk__media"><img srcset="img/sm/venus-g-1.webp 420w, img/venus-g-1.webp 1200w" sizes="(max-width: 639px) 100vw, 420px" width="1200" height="923" src="img/venus-g-1.webp" alt="Модульная система Marstek VENUS G из нескольких блоков" loading="lazy" data-source="client" data-subject="Модульная система Marstek VENUS G из нескольких блоков"></span><span class="pk__name">Бизнес</span><span class="pk__line">Касса, витрина и камеры не встают.</span></label>
-            <label class="pk"><input type="radio" name="scenario" value="camp"><span class="pk__media"><img srcset="img/sm/m2200-4.webp 420w, img/m2200-4.webp 1200w" sizes="(max-width: 639px) 100vw, 420px" width="1200" height="949" src="img/m2200-4.webp" alt="Переносная станция Marstek MERCURY M2200 с ручками" loading="lazy" data-source="client" data-subject="Переносная станция Marstek MERCURY M2200 с ручками"></span><span class="pk__name">Кемпинг</span><span class="pk__line">Розетка на 2 400 Вт в багажнике.</span></label>
+            <label class="pk"><input type="radio" name="scenario" value="home" checked><span class="pk__media"><img class="pk__photo" src="img/stock/home.webp" srcset="img/sm/stock-home.webp 640w, img/stock/home.webp 1280w" sizes="(max-width: 639px) 50vw, 320px" width="1280" height="852" alt="Мужчина читает книгу на диване в уютной гостиной вечером" loading="lazy" data-source="stand-in" data-subject="Мужчина читает книгу на диване в уютной гостиной вечером"></span><span class="pk__name">Дом</span><span class="pk__line">Холодильник, котёл и роутер работают при отключениях.</span></label>
+            <label class="pk"><input type="radio" name="scenario" value="dacha"><span class="pk__media"><img class="pk__photo" src="img/stock/dacha.webp" srcset="img/sm/stock-dacha.webp 640w, img/stock/dacha.webp 1280w" sizes="(max-width: 639px) 50vw, 320px" width="1280" height="854" alt="Деревянный домик с беседкой и цветами в саду" loading="lazy" data-source="stand-in" data-subject="Деревянный домик с беседкой и цветами в саду"></span><span class="pk__name">Дача</span><span class="pk__line">Свет, насос и зарядка там, где сеть слабая.</span></label>
+            <label class="pk"><input type="radio" name="scenario" value="biz"><span class="pk__media"><img class="pk__photo" src="img/stock/biz.webp" srcset="img/sm/stock-biz.webp 640w, img/stock/biz.webp 1280w" sizes="(max-width: 639px) 50vw, 320px" width="1280" height="853" alt="Холодильные витрины с продуктами в магазине" loading="lazy" data-source="stand-in" data-subject="Холодильные витрины с продуктами в магазине"></span><span class="pk__name">Бизнес</span><span class="pk__line">Касса, витрина и камеры не встают.</span></label>
+            <label class="pk"><input type="radio" name="scenario" value="camp"><span class="pk__media"><img class="pk__photo" src="img/stock/camp.webp" srcset="img/sm/stock-camp.webp 640w, img/stock/camp.webp 1280w" sizes="(max-width: 639px) 50vw, 320px" width="1280" height="960" alt="Юрта на берегу озера Сон-Куль" loading="lazy" data-source="stand-in" data-subject="Юрта на берегу озера Сон-Куль"></span><span class="pk__name">Кемпинг</span><span class="pk__line">Розетка на 2 400 Вт в багажнике.</span></label>
           </div>
           <div class="wiz__nav"><button class="btn btn--primary" type="button" data-next>Дальше: приборы</button></div>
         </fieldset>
@@ -242,7 +242,7 @@
       <div class="footer__legal">
         <span>&copy; 2026 Solar.kg</span>
         <div class="socials"></div>
-        <span class="credits">Фотографии продуктов: Marstek. Названия и логотипы принадлежат их владельцам.</span>
+        <span class="credits">Фотографии продуктов: Marstek. Фото сценариев с Wikimedia Commons: Shixart1985 (CC BY 2.0), Shixart1985 (CC BY 2.0), Kjetil Ree (CC BY-SA 3.0), Ondřej Žváček (CC BY 2.5). Названия и логотипы принадлежат их владельцам.</span>
       </div>
     </div>
   </div>

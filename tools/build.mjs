@@ -147,7 +147,7 @@ function nav({ pre, current, action = ['#request', 'Запросить цену'
   }).join('\n');
   const cur = (k) => (current === k ? ' aria-current="page"' : '');
   return `<!-- @nav: общий блок, пишет tools/build.mjs -->
-<header class="nav">
+<header class="nav nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Перейти к содержанию</a>
     <a class="nav__logo" href="${pre}index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
@@ -203,7 +203,7 @@ function requestSection({ pre, model = '', img, alt, lead, wide = false }) {
   <!-- /@request -->`;
 }
 
-function footer({ pre }) {
+function footer({ pre, credits = '' }) {
   const lines = Object.values(LINES).map((L) => `<li><a href="${pre}catalog.html#${L.id}">${L.word}</a></li>`).join('');
   return `<!-- @footer: общий блок, пишет tools/build.mjs -->
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
@@ -227,7 +227,7 @@ function footer({ pre }) {
       <div class="footer__legal">
         <span>&copy; 2026 Solar.kg</span>
         <div class="socials"></div>
-        <span class="credits">Фотографии продуктов: Marstek. Названия и логотипы принадлежат их владельцам.</span>
+        <span class="credits">Фотографии продуктов: Marstek. ${credits}Названия и логотипы принадлежат их владельцам.</span>
       </div>
     </div>
   </div>
@@ -474,6 +474,22 @@ function calcData(pre) {
   };
 }
 
+
+// временные фото сценариев с Wikimedia Commons (data/stock.json): пока владелец не прислал свои
+const STOCK = JSON.parse(fs.readFileSync(path.join(root, 'data/stock.json'), 'utf8'));
+const STOCK_ALT = {
+  home: 'Мужчина читает книгу на диване в уютной гостиной вечером',
+  dacha: 'Деревянный домик с беседкой и цветами в саду',
+  biz: 'Холодильные витрины с продуктами в магазине',
+  camp: 'Юрта на берегу озера Сон-Куль',
+  solar: 'Дом с солнечными панелями на крыше среди полей',
+};
+function stockImg(key, pre, cls, sizes = '(max-width: 639px) 100vw, 640px') {
+  const m = STOCK[key];
+  return `<img class="${cls}" src="${pre}img/stock/${key}.webp" srcset="${pre}img/sm/stock-${key}.webp 640w, ${pre}img/stock/${key}.webp ${m.w}w" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${STOCK_ALT[key]}" loading="lazy" data-source="stand-in" data-subject="${STOCK_ALT[key]}">`;
+}
+const stockCredits = (keys) => 'Фото сценариев с Wikimedia Commons: ' + [...new Set(keys)].map((k) => `${STOCK[k].by} (${STOCK[k].licence})`).join(', ') + '.';
+
 // карточка модели в сетке магазина
 function productTile(p, pre) {
   const [img, alt] = PHOTOS[p.id][0];
@@ -485,12 +501,26 @@ function productTile(p, pre) {
         </a>`;
 }
 
+
+// баннер модели во всю ширину, как у EcoFlow: название по центру, одна строка, две ссылки, продукт крупно
+function banner(id, tone, scenario, line) {
+  const p = products.find((x) => x.id === id);
+  const [img, alt] = PHOTOS[id][PHOTOS[id].length > 1 ? 1 : 0];
+  return `  <section class="banner studio studio--${tone}" aria-labelledby="b-${id}">
+    <div class="wrap banner__in">
+      <h2 id="b-${id}">${title(p)}</h2>
+      <p class="banner__line">${line}</p>
+      <div class="banner__links"><a class="link" href="${modelUrl('', p)}">Подробнее о ${p.name}</a><a class="link" href="podbor.html?s=${scenario}">Подобрать под себя</a></div>
+      <div class="banner__pic m-zoom"><img class="frame__img" data-big src="img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
+    </div>
+  </section>`;
+}
+
 function homePage() {
   const pre = '';
   const uses = SCENARIOS.map((s, i) => {
-    const [img, alt] = PHOTOS[s.photo][0];
-    return `        <a class="use use--${i === 0 ? 'big' : 'small'}" href="podbor.html?s=${s.id}">
-          <img class="use__img" src="img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}">
+    return `        <a class="use use--photo use--${i === 0 ? 'big' : 'small'} m-zoom" href="podbor.html?s=${s.id}">
+          ${stockImg(s.id === 'home' ? 'home' : s.id, '', 'use__photo frame__img', i === 0 ? '(max-width: 639px) 100vw, 720px' : '(max-width: 639px) 50vw, 360px')}
           <span class="use__text"><h3>${s.word}</h3><span>${s.line}</span></span>
           <span class="use__go" aria-hidden="true">→</span>
         </a>`;
@@ -506,7 +536,7 @@ function homePage() {
 ${nav({ pre, current: 'index', action: ['podbor.html', 'Подобрать <span class="nav-x">станцию</span>'] })}
 
 <main id="top">
-  <section class="hero hero--product hero--banner ground-surface" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--product hero--banner hero--center studio studio--dark" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
@@ -530,6 +560,10 @@ ${uses}
     </div>
   </section>
 
+${banner('v6000', 'dark', 'home', '15 кВт·ч и 6 кВт в одном корпусе: около 15 часов при нагрузке 1 кВт.')}
+
+${banner('venus-e-max', 'light', 'dacha', '10 кВт·ч для квартиры, балкона и дачи: включается в обычную розетку.')}
+
   <section class="section ground-inverse" id="pick" aria-labelledby="pick-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
       <div class="grid grid--middle">
@@ -547,12 +581,23 @@ ${uses}
     </div>
   </section>
 
+${banner('m2200', 'blue', 'camp', '2 240 Вт·ч и розетки на 2 400 Вт: свет и холодильник там, где нет сети.')}
+
   <section class="section" id="popular" aria-labelledby="popular-h">
     <div class="wrap">
       <div class="section-head section-head--row"><h2 id="popular-h">Популярные модели Marstek</h2><a class="link" href="catalog.html">Все 13 моделей</a></div>
       <div class="grid grid--top">
 ${popular}
       </div>
+    </div>
+  </section>
+
+  <section class="banner banner--photo" aria-labelledby="b-solar">
+    ${stockImg('solar', '', 'banner__bg', '100vw').replace(' loading="lazy"', ' loading="lazy" aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""')}
+    <div class="wrap banner__in">
+      <h2 id="b-solar">Солнечные станции под ключ</h2>
+      <p class="banner__line">Панели, инверторы Deye и накопители Marstek: ставим вместе, считаем под ваш дом.</p>
+      <div class="banner__links"><a class="link" href="${WA_URL}" target="_blank" rel="noopener">Обсудить станцию в WhatsApp</a><a class="link" href="podbor.html">Подобрать накопитель</a></div>
     </div>
   </section>
 
@@ -571,7 +616,7 @@ ${popular}
 ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.' })}
 </main>
 
-${footer({ pre })}
+${footer({ pre, credits: stockCredits(['home', 'dacha', 'biz', 'camp', 'solar']) + ' ' })}
 
 ${scripts(pre)}`;
 }
@@ -579,8 +624,7 @@ ${scripts(pre)}`;
 function podborPage() {
   const pre = '';
   const sc = SCENARIOS.map((s, i) => {
-    const [img, alt] = PHOTOS[s.photo][0];
-    return `<label class="pk"><input type="radio" name="scenario" value="${s.id}"${i === 0 ? ' checked' : ''}><span class="pk__media"><img src="img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></span><span class="pk__name">${s.word}</span><span class="pk__line">${s.line}</span></label>`;
+    return `<label class="pk"><input type="radio" name="scenario" value="${s.id}"${i === 0 ? ' checked' : ''}><span class="pk__media">${stockImg(s.id, '', 'pk__photo', '(max-width: 639px) 50vw, 320px')}</span><span class="pk__name">${s.word}</span><span class="pk__line">${s.line}</span></label>`;
   }).join('\n            ');
   const rows = APPLIANCES.map(([id, name, w, h]) => `
               <li class="calc__row" data-ap="${id}">
@@ -646,7 +690,7 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
   </section>
 </main>
 
-${footer({ pre })}
+${footer({ pre, credits: stockCredits(['home', 'dacha', 'biz', 'camp']) + ' ' })}
 
 <script type="application/json" id="calc-data">${JSON.stringify(calcData(pre))}</script>
 <script src="calc.js" defer></script>
