@@ -224,3 +224,15 @@ main > :is(section, .section):not(.hero), footer.closing { height:auto !importan
 .cut--cover { object-fit:cover !important; object-position:50% 50% !important; border-radius:var(--r-lg); }
 @media (max-width:1023px) { .pdp__info { position:static; } }
 @media (max-width:639px) { .pdp__main { max-height:none; } }
+
+/* сравнение и частые вопросы */
+.cmp { overflow-x:auto; }
+.cmp__table th a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.cmp__table td, .cmp__table th { white-space:nowrap; }
+.faq summary { font-weight:500; font-size:18px; list-style:none; cursor:default; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq details p { color:var(--muted); max-width:62ch; }
+.cat__lead { margin:-12px 0 var(--s-6); color:var(--muted); max-width:62ch; }
+.pdp__thumb--cut { background:var(--surface); display:grid; place-items:center; }
+.pdp__thumb--cut img { width:80% !important; height:80% !important; object-fit:contain !important; }
+@media (max-width:639px) { .cmp__table .cmp__h { display:none; } .cmp__table td, .cmp__table th { white-space:normal; } .faq summary { font-size:16px; } }

@@ -818,6 +818,10 @@ ${secs[2]}
 
 ${secs[3]}
 
+${compareTable({ id: 'compare', h: 'Сравнение 18 моделей EcoFlow', rows: efCompareRows(pre) })}
+
+${faqSection({ id: 'faq', h: 'Частые вопросы', items: FAQ_EF.concat(FAQ_COMMON.slice(0, 2)) })}
+
 ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель EcoFlow нужна. Заявка откроется в WhatsApp, там же подтвердим цену, наличие и срок поставки в Бишкек.' }).replace(/<div class="request__pic">.*?<\/div>/s, `<div class="request__pic">${efImg(EF.find((p) => p.id === 'delta-2'), efPack(EF.find((p) => p.id === 'delta-2')), pre, 'cut')}</div>`)}
 </main>
 
@@ -912,6 +916,196 @@ ${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' })}
 ${scripts(pre)}`;
 }
 
+// ---------- сравнение и частые вопросы (как в категориях EcoFlow) ----------
+function compareTable({ id, h, rows }) {
+  return `  <section class="section" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="${id}-h">${h}</h2></div>
+      <div class="cmp"><table class="spec cmp__table">
+        <thead><tr><th scope="col">Модель</th><th scope="col">Ёмкость</th><th scope="col">Мощность</th><th scope="col" class="cmp__h">При 500 Вт</th><th scope="col">Цена</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr><th scope="row"><a href="${r.url}">${r.name}</a></th><td>${r.cap}</td><td>${r.pow}</td><td class="cmp__h">${r.h500}</td><td>${r.price}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  </section>`;
+}
+function faqSection({ id, h, items }) {
+  return `  <section class="section" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4"><h2 id="${id}-h">${h}</h2></div>
+        <div class="span-8 start-5 faq">${items.map(([q, a]) => `
+          <details><summary>${q}</summary><p>${a}</p></details>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+const h500 = (wh, w, upTo) => (500 > w ? 'не потянет' : hoursText(wh, 500, upTo));
+const FAQ_COMMON = [
+  ['Как узнать точную цену и наличие?', `Нажмите «Заказать» или напишите в WhatsApp ${WA_SHOWN}: подтвердим цену, наличие и срок поставки в Бишкек.`],
+  ['Как понять, какая модель мне нужна?', 'Откройте подбор: отметьте приборы, которые должны работать без сети, и он покажет подходящую модель и сколько часов она их продержит.'],
+  ['Можно ли подключить солнечные панели?', 'Да, это делают накопители для дома и станции DELTA и RIVER. Solar.kg ставит солнечные станции под ключ: панели, инверторы Deye и накопители.'],
+  ['Сколько часов проработает станция?', 'Примерно ёмкость, делённая на нагрузку: 1 024 Вт·ч при нагрузке 500 Вт — около 2 часов. На странице каждой модели есть таблица для 100 Вт, 500 Вт, 1 кВт и 2 кВт.'],
+];
+
+// ---------- каталог Marstek в стиле магазина ----------
+function mkCatalog() {
+  const pre = '';
+  const by = (l) => products.filter((p) => p.line === l);
+  const sec = (l, lead) => { const L = LINES[l]; return `  <section class="section" id="${L.id}" aria-labelledby="${L.id}-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="${L.id}-h">${L.h2}</h2><a class="link" href="podbor.html">Подобрать под приборы</a></div>
+      <p class="t-lead cat__lead">${lead}</p>
+      <div class="grid grid--top">
+${by(l).map((p) => productTile(p, pre)).join('\n')}
+      </div>
+    </div>
+  </section>`; };
+  const rows = products.map((p) => { const c = capWh(p); return { name: title(p), url: modelUrl(pre, p), cap: p.capacity || 'уточним', pow: p.power, h500: c ? h500(c.wh, powW(p), c.upTo) : 'уточним', price: 'по запросу' }; });
+  return `${head({ pre, title: 'Накопители Marstek в Бишкеке: 13 моделей | Solar.kg', desc: 'Каталог накопителей Marstek для дома, балкона и кемпинга: ёмкость, мощность, сколько часов проработает техника. Официальный представитель в Кыргызстане.', moment: 'iris-opens' })}
+<body class="page-catalog store">
+<!-- type: product · site-kind tech · kind tech
+     layout: каталог по образцу EcoFlow (решение владельца)
+     moments: iris-opens in #pick-mk (the dark band) -->
+${nav({ pre, current: 'catalog', action: ['podbor.html', 'Подобрать <span class="nav-x">станцию</span>'] })}
+
+<main id="top">
+  <section class="hero hero--product hero--banner hero--center studio studio--dark" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Накопители Marstek: 13 моделей</h1>
+          <p class="hero__lead">Официальный представитель Marstek в Кыргызстане. Для дома, балкона и кемпинга, от 1 030 Вт·ч до 30 кВт·ч.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="#compare">Сравнить модели</a></div>
+      </div>
+      <div class="hero__stage">
+        <picture><source media="(max-width:639px)" srcset="img/lineup-s.webp"><img class="cut" src="img/lineup.webp" alt="Шесть накопителей Marstek в ряд: VENUS E Mini, VENUS E 4.0, VENUS E Max, V6000, MERCURY M2200 и V500" fetchpriority="high" data-source="client" data-subject="линейка накопителей Marstek"></picture>
+      </div>
+    </div></div>
+  </section>
+
+${sec('home', 'Системы для частного дома: держат холодильник, котёл и свет при отключениях. Часы в карточках — при нагрузке 1 кВт.')}
+
+${banner('v6000', 'dark', 'home', '15 кВт·ч и 6 кВт в одном корпусе: около 15 часов при нагрузке 1 кВт.')}
+
+${sec('balcony', 'Батареи для квартиры и балкона: включаются в обычную розетку. Часы — при нагрузке 500 Вт.')}
+
+  <section class="section ground-inverse" id="pick-mk" aria-labelledby="pick-mk-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid grid--middle">
+        <div class="span-6 stack-4">
+          <h2 id="pick-mk-h">Какой Marstek выбрать?</h2>
+          <p class="t-lead">Отметьте приборы, которые должны работать без сети: подбор покажет модель и сколько часов она их продержит.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a></div>
+        </div>
+        <div class="span-6 start-7 pic"><img class="cut" data-big src="img/venus-e-max-1.webp" alt="Настенный накопитель Marstek VENUS E Max" loading="lazy" data-source="client" data-subject="Marstek VENUS E Max"></div>
+      </div>
+    </div>
+  </section>
+
+${sec('camping', 'Переносные станции с розетками на корпусе для дачи и поездок. Часы — при нагрузке 100 Вт.')}
+
+${compareTable({ id: 'compare', h: 'Сравнение 13 моделей Marstek', rows })}
+
+${faqSection({ id: 'faq', h: 'Частые вопросы', items: FAQ_COMMON })}
+
+${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.' })}
+</main>
+
+${footer({ pre })}
+
+${scripts(pre)}`;
+}
+
+// ---------- страница модели Marstek в стиле карточки товара ----------
+function mkModel(p) {
+  const pre = '../'; const L = LINES[p.line]; const c = capWh(p); const ph = PHOTOS[p.id];
+  const sib = products.filter((q) => q.line === p.line && q.id !== p.id).slice(0, 4);
+  const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Хочу узнать цену на ${title(p)}. Есть в наличии?`)}`;
+  return `${head({ pre, title: `${title(p)}: ${L.noun.toLowerCase()} | Solar.kg`, desc: `${title(p)}: ${[p.capacity, 'выход ' + p.power].filter(Boolean).join(', ')}. Сколько часов проработает техника, характеристики и цена по запросу в Бишкеке.`, moment: 'iris-opens' })}
+<body class="page-model store">
+<!-- type: product · site-kind tech · kind tech
+     layout: карточка товара по образцу EcoFlow (решение владельца)
+     фото: ${ph.map((x) => x[0]).join(', ')} -->
+${nav({ pre, current: 'catalog', action: [wa, 'Запросить цену'] })}
+
+<main id="top">
+  <section class="hero hero--banner pdp" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="grid grid--top">
+      <div class="span-7 pdp__gallery">
+        <div class="pdp__main"><img class="pdp__img is-cutout" data-big src="../img/${ph[0][0]}" alt="${esc(ph[0][1])}" fetchpriority="high" data-source="client" data-subject="${esc(ph[0][1])}"></div>
+        ${ph.length > 1 ? `<div class="pdp__thumbs">${ph.slice(1).map(([f, a]) => `<div class="pdp__thumb pdp__thumb--cut"><img data-big src="../img/${f}" alt="${esc(a)}" loading="lazy" data-source="client" data-subject="${esc(a)}"></div>`).join('')}</div>` : ''}
+      </div>
+      <div class="span-5 start-8 pdp__info stack-4">
+        <p class="t-label"><a class="link" href="../catalog.html#${L.id}">Marstek · ${L.word}</a></p>
+        <h1 id="hero-h">${title(p)}</h1>
+        <dl class="pdp__facts"><div><dt>Ёмкость</dt><dd>${p.capacity || 'уточним по запросу'}</dd></div><div><dt>Мощность выхода</dt><dd>${p.power}</dd></div><div><dt>При нагрузке ${L.loadWord}</dt><dd>${c ? (L.load > powW(p) ? 'не потянет' : hoursText(c.wh, L.load, c.upTo)) : 'уточним'}</dd></div></dl>
+        <p class="pdp__price">Цена по запросу</p>
+        <p class="t-small muted">Официальная поставка Marstek в Бишкек. Цену и наличие пришлём в WhatsApp.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="${wa}" target="_blank" rel="noopener">Запросить цену в WhatsApp</a><a class="btn btn--secondary" href="../podbor.html">Подобрать под приборы</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="runtime" aria-labelledby="runtime-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="runtime-h">Сколько часов проработает ${title(p)}</h2>
+          <p class="t-lead">${c ? 'Время работы — ёмкость, делённая на нагрузку, без учёта потерь. На деле выйдет немного меньше.' : `Ёмкость этой модели уточним вместе с ценой. Ниже видно, какую нагрузку выдержит выход ${p.power}.`}</p>
+          <table class="spec spec--big"><thead><tr><th scope="col">Нагрузка</th><th scope="col">Время работы</th></tr></thead><tbody>${runtimeRows(p)}</tbody></table>
+        </div>
+        <div class="span-6 start-7 pic"><img class="cut" data-big src="../img/${(ph[1] || ph[0])[0]}" alt="${esc((ph[1] || ph[0])[1])}" loading="lazy" data-source="client" data-subject="${esc((ph[1] || ph[0])[1])}"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="specs" aria-labelledby="specs-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4"><h2 id="specs-h">Характеристики ${title(p)}</h2>
+          <table class="spec spec--big"><tbody>
+            <tr><th scope="row">Производитель</th><td>Marstek</td></tr>
+            <tr><th scope="row">Линейка</th><td>${L.word.replace('Для ', 'для ')}</td></tr>
+            <tr><th scope="row">Ёмкость</th><td>${p.capacity || 'уточним по запросу'}</td></tr>
+            <tr><th scope="row">Мощность выхода</th><td>${p.power}</td></tr>
+            <tr><th scope="row">Цена</th><td>по запросу</td></tr>
+          </tbody></table>
+        </div>
+        <div class="span-6 start-7 pic"><img class="cut" data-big src="../img/${(ph[2] || ph[0])[0]}" alt="${esc((ph[2] || ph[0])[1])}" loading="lazy" data-source="client" data-subject="${esc((ph[2] || ph[0])[1])}"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="more-h">Другие модели: ${L.word.toLowerCase()}</h2><a class="link" href="../catalog.html">Весь каталог Marstek</a></div>
+      <div class="grid grid--top">
+${sib.map((q) => productTile(q, pre)).join('\n')}
+      </div>
+    </div>
+  </section>
+
+${requestSection({ pre, model: title(p), img: (ph[1] || ph[0])[0], alt: (ph[1] || ph[0])[1], lead: 'Модель уже вписана в форму. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.', wide: true })}
+</main>
+
+${footer({ pre })}
+
+${scripts(pre)}`;
+}
+
+// EcoFlow: сравнение и вопросы для каталога
+function efCompareRows(pre) {
+  return EF.map((p) => ({ name: efTitle(p), url: efUrl(pre, p), cap: p.capacity, pow: p.power, h500: h500(efBaseWh(p), p.w, false), price: kgs(p.price_kgs) }));
+}
+const FAQ_EF = [
+  ['Это европейские версии EcoFlow?', 'Да, на сайте модели для сети 230 В с европейскими розетками: они подходят для Кыргызстана.'],
+  ['Почему цена со знаком «≈»?', 'Цены ориентировочные. Точную цену и наличие подтвердим в WhatsApp перед заказом.'],
+  ['Чем DELTA отличается от DELTA Pro?', 'DELTA — станции на 1–2 кВт·ч для дома, дачи и поездок. DELTA Pro рассчитаны на весь дом: от 3,6 до 6 кВт·ч в одном блоке и мощность 3,6–6,9 кВт.'],
+  ['Как заряжаются станции EcoFlow?', 'От розетки, от солнечных панелей и от автомобиля. RIVER 3 Plus и DELTA 3 можно заряжать и от генератора.'],
+];
+
 // ---------- фото: width/height и srcset (data/images.json пишет tools/images.py) ----------
 const IMG = JSON.parse(fs.readFileSync(path.join(root, 'data/images.json'), 'utf8'));
 function imgPass(html) {
@@ -936,11 +1130,11 @@ function imgPass(html) {
 // ---------- запись ----------
 const write = (rel, s) => { s = imgPass(s); s = s.replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2'); fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), s); console.log('wrote', rel); };
 
-write('catalog.html', catalog());
+write('catalog.html', mkCatalog());
 const missing = [];
 for (const p of products) {
   if (!PHOTOS[p.id] || !PHOTOS[p.id].every(([f]) => fs.existsSync(path.join(root, 'img', f)))) { missing.push(p.name); continue; }
-  write(`models/${p.id}.html`, model(p));
+  write(`models/${p.id}.html`, mkModel(p));
 }
 if (missing.length) console.log('нет фото, страница не сделана:', missing.join(', '));
 
