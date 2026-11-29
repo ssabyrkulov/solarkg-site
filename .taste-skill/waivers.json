@@ -18,5 +18,10 @@
     "check": "card-layout",
     "target": "section#balcony > div.wrap > div.grid.grid--top",
     "reason": "Каталог: шесть батарей одной линейки в плитках line-up (sections-library.md), одинаковых по замыслу рецепта для сравнения моделей."
+  },
+  {
+    "check": "card-layout",
+    "target": "section#scenarios > div.wrap > div.grid.grid--top",
+    "reason": "Четыре сценария (дом, дача, бизнес, кемпинг) равноправны и сравниваются между собой, поэтому показаны одинаковыми карточками; фото установок владелец пришлёт позже."
   }
 ]
