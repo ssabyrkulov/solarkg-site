@@ -1,0 +1,37 @@
+/* Solar.kg: стили страниц поверх дизайн-системы (assets/ не редактируется) */
+.cut { display:block; width:100%; height:var(--cut-h,340px); object-fit:contain; object-position:50% 100%; }
+.hero__stage .cut { height:100%; width:100%; object-fit:contain !important; object-position:50% 100% !important; }
+#lines .cut { --cut-h:360px; }
+#home .cut, #balcony .cut { --cut-h:var(--home-cut, 300px); }
+#camp .cut { --cut-h:var(--camp-cut, 380px); }
+#more .cut { --cut-h:340px; }
+.pic { --cut-h:500px; }
+.request__pic { --cut-h:500px; max-width:460px; }
+.tile__media { background:var(--surface); }
+.grid > .tile { align-self:stretch; }
+.tile--portrait { --tile-ratio:2 / 3; }
+.tile__media > img.tile__cut { object-fit:contain; padding:24px; }
+.card__meta { color:var(--muted); font-size:var(--t-small); font-variant-numeric:tabular-nums; }
+.menu-card .panel img { object-fit:contain; padding:12px; }
+.spec { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.spec th, .spec td { text-align:left; padding:8px 12px 8px 0; font-size:15px; border-bottom:1px solid color-mix(in srgb, currentColor 14%, transparent); font-weight:400; }
+.spec thead th { color:var(--muted); font-size:14px; }
+.spec tbody th { font-weight:500; }
+.spec--big th, .spec--big td { font-size:17px; padding:14px 12px 14px 0; }
+@media (min-width:640px) and (max-width:1023px) {
+  #balcony .grid > .tile { grid-column:auto / span 4; }
+}
+@media (max-width:639px) {
+  #balcony .grid > .tile { grid-column:auto / span 6; }
+  .cut { --cut-h:220px !important; }
+  #lines .cut { --cut-h:300px !important; }
+  #specs .pic .cut { --cut-h:340px !important; }
+  #more .cut { --cut-h:300px !important; }
+  #more.more--two .cut { --cut-h:500px !important; }
+  .hero--product .hero__stage { max-height:210px; }
+  .hero--product .hero__stage .cut { height:210px; }
+  .request__pic { --cut-h:150px !important; }
+  .spec th, .spec td { padding:10px 8px 10px 0; font-size:14px; }
+  #camp .cut { --cut-h:320px !important; }
+  main > #specs:not(.ground-inverse) .cut { --cut-h:450px !important; }
+}

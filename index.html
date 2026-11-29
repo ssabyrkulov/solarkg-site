@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="site.css">
 <style>
 :root {
   --p-bg: #eeeeeb; --p-surface: #e1e1dd; --p-ink: #1c1d1f; --p-muted: #5c5e62;
@@ -43,32 +44,41 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
-<style>
-  .cut { display:block; width:100%; height:var(--cut-h,340px); object-fit:contain; object-position:50% 100%; }
-  .hero__stage .cut { height:100%; width:100%; object-fit:contain !important; object-position:50% 100% !important; }
-  #lines .cut { --cut-h:360px; }
-  #home .cut, #balcony .cut { --cut-h:300px; }
-  #camp .cut { --cut-h:380px; }
-  .spec { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-  .spec th, .spec td { text-align:left; padding:8px 12px 8px 0; font-size:15px; border-bottom:1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); font-weight:400; }
-  .spec thead th { color:var(--p-muted); font-size:14px; }
-  .spec tbody th { font-weight:500; }
-  @media (max-width:639px) { .cut { --cut-h:220px !important; } .hero--product .hero__stage { max-height:210px; } #request .cut { --cut-h:150px !important; } .hero--product .hero__stage .cut { height:210px; } .spec th, .spec td { padding:10px 8px 10px 0; font-size:14px; } }
-</style>
 </head>
 <body>
 <!-- type: product · site-kind tech · kind tech
-     deal: palette steel-orange, type geist (the first pairing has no Cyrillic), hero product, nav plain links (nav-cards dealt), footer-dark, close-photo, rhythm dark-band, buttons solid, mark arc
+     deal: palette steel-orange, type geist (the first pairing has no Cyrillic), hero product, nav-cards (Главная, Каталог, Контакты), footer-dark, close-photo, rhythm dark-band, buttons solid, mark arc
      moments: iris-opens in #camp (the dark band) -->
+<!-- @nav: общий блок, пишет tools/build.mjs -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Перейти к содержанию</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
     <nav class="nav__links" aria-label="Основное меню">
-      <div class="nav__item"><a class="nav__link" href="#home">Для дома</a></div>
-      <div class="nav__item"><a class="nav__link" href="#balcony">Для балкона</a></div>
-      <div class="nav__item"><a class="nav__link" href="#camp">Для кемпинга</a></div>
-      <div class="nav__item"><a class="nav__link" href="#specs">Характеристики</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Главная</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="catalog.html">Каталог <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="catalog.html#home">
+              <div class="panel"><img class="frame__img" src="img/v6000-1.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Для дома: 4 модели</span>
+              <span class="t-small muted">От 10 до 30 кВт·ч на весь дом</span>
+            </a>
+            <a class="menu-card span-4" href="catalog.html#balcony">
+              <div class="panel"><img class="frame__img" src="img/venus-e-mini-2.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Для балкона: 6 моделей</span>
+              <span class="t-small muted">Включаются в обычную розетку</span>
+            </a>
+            <a class="menu-card span-4" href="catalog.html#camp">
+              <div class="panel"><img class="frame__img" src="img/m2200-4.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Для кемпинга: 3 модели</span>
+              <span class="t-small muted">Переносные, с розетками на корпусе</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Контакты</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#request">Запросить цену</a>
@@ -78,14 +88,15 @@
     </button>
   </div>
 </header>
+<!-- /@nav -->
 
 <main id="top">
   <section class="hero hero--product" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
-          <h1 id="hero-h">Накопители Marstek в Кыргызстане</h1>
-          <p class="hero__lead">Solar.kg, официальный представитель в Бишкеке. 13 моделей накопителей энергии: от 1 до 15 кВт·ч.</p>
+          <h1 id="hero-h">Накопители Marstek в Бишкеке</h1>
+          <p class="hero__lead">Solar.kg, официальный представитель Marstek в Кыргызстане. 13 моделей накопителей энергии: от 1 до 15 кВт·ч.</p>
         </div>
         <div class="btn-row"><a class="btn btn--primary" href="#request">Запросить цену</a><a class="btn btn--secondary" href="#specs">Сравнить модели</a></div>
       </div>
@@ -182,32 +193,33 @@
     </div>
   </section>
 
+  <!-- @request: общий блок, пишет tools/build.mjs -->
   <section class="section" id="request" aria-labelledby="request-h" style="--h:1">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 stack-4">
           <h2 id="request-h">Заявка на цену</h2>
-          <p class="t-lead">Напишите, какая модель нужна и для чего. Цену и срок поставки в Бишкек пришлём ответным письмом.</p>
-          <div style="--cut-h:420px;max-width:420px"><img class="cut" src="img/venus-e-gen3-2.webp" alt="Накопитель Marstek VENUS E GEN 3.0 на ножках" loading="lazy" data-source="client" data-subject="Накопитель Marstek VENUS E GEN 3.0 на ножках"></div>
+          <p class="t-lead">Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.</p>
+          <div class="request__pic"><img class="cut" src="img/venus-e-gen3-2.webp" alt="Накопитель Marstek VENUS E GEN 3.0 на ножках" loading="lazy" data-source="client" data-subject="Накопитель Marstek VENUS E GEN 3.0 на ножках"></div>
         </div>
-        <form class="form span-6 start-7" action="mailto:hello@solarkg.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Заявка отправлена. Ответим письмом." novalidate>
+        <form class="form span-6 start-7" action="https://wa.me/996551884455" method="get" target="_blank" data-wa novalidate>
           <div class="field"><label for="f-name">Имя</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Напишите, как к вам обращаться.</p></div>
-          <div class="field"><label for="f-email">Электронная почта</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Напишите адрес со знаком @.</p></div>
           <div class="field"><label for="f-model">Модель и задача</label>
             <input id="f-model" name="model" type="text" autocomplete="off" required aria-describedby="f-model-err">
             <p class="field__error" id="f-model-err" hidden>Напишите модель или что нужно запитать.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Отправить заявку</button></div>
+          <input type="hidden" name="text" value="">
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Отправить в WhatsApp</button></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
       </div>
     </div>
   </section>
+  <!-- /@request -->
 </main>
 
+<!-- @footer: общий блок, пишет tools/build.mjs -->
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--photo">
@@ -220,11 +232,12 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
           <p class="footer__lede">Официальный представитель Marstek в Кыргызстане. Бишкек.</p>
         </div>
-        <div class="span-2 start-9 footer__col"><h3>Линейки</h3><ul><li><a href="#home">Для дома</a></li><li><a href="#balcony">Для балкона</a></li><li><a href="#camp">Для кемпинга</a></li></ul></div>
-        <div class="span-2 start-11 footer__col"><h3>Модели</h3><ul><li><a href="#specs">Характеристики</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="index.html">Главная</a></li><li><a href="catalog.html">Каталог</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Линейки</h3><ul><li><a href="catalog.html#home">Для дома</a></li><li><a href="catalog.html#balcony">Для балкона</a></li><li><a href="catalog.html#camp">Для кемпинга</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Контакты</h3><ul><li><a href="https://wa.me/996551884455" target="_blank" rel="noopener">WhatsApp +996 551 88 44 55</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Solar.kg</span>
@@ -234,9 +247,11 @@
     </div>
   </div>
 </footer>
+<!-- /@footer -->
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>
