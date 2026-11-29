@@ -183,7 +183,7 @@ function requestSection({ pre, model = '', img, alt, lead }) {
         <div class="span-6 stack-4">
           <h2 id="request-h">Заявка на цену</h2>
           <p class="t-lead">${lead}</p>
-          <div class="request__pic"><img class="cut" src="${pre}img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
+          <div class="request__pic"><img class="cut" data-big src="${pre}img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
         </div>
         <form class="form span-6 start-7" action="${WA_URL}" method="get" target="_blank" data-wa novalidate>
           <div class="field"><label for="f-name">Имя</label>
@@ -263,10 +263,20 @@ function catalogTile(p, pre) {
 function catalogCard(p, pre) {
   const [img, alt] = PHOTOS[p.id][0];
   return `        <a class="card card--row card--open ${'span-' + (p.line === 'home' ? 3 : 4)}" href="${modelUrl(pre, p)}">
-          <img class="cut" src="${pre}img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}">
+          <div class="m-zoom"><img class="cut frame__img" src="${pre}img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
           <h3>${title(p)}</h3>
           <p>${benefit(p)}</p>
           <p class="card__meta">${metaLine(p)}</p>
+        </a>`;
+}
+
+// карточка «весь каталог»: добирает ряд до трёх, где в линейке всего две другие модели
+function catalogLink(pre) {
+  return `        <a class="card card--row card--open span-4" href="${pre}catalog.html">
+          <div class="m-zoom"><img class="cut frame__img" src="${pre}img/lineup-s.webp" alt="Накопители Marstek разных линеек рядом: настенные, напольный и переносная станция" loading="lazy" data-source="client" data-subject="линейка накопителей Marstek"></div>
+          <h3>Каталог Marstek: 13 моделей</h3>
+          <p>Дом, балкон и кемпинг на одной странице.</p>
+          <p class="card__meta">Цена по запросу</p>
         </a>`;
 }
 
@@ -285,7 +295,7 @@ ${by(l).map((p) => item(p, pre)).join('\n')}
   </section>`;
   };
   return `${head({ pre, title: 'Каталог накопителей Marstek: 13 моделей | Solar.kg', desc: 'Каталог Solar.kg: 13 накопителей энергии Marstek для дома, балкона и кемпинга. Ёмкость, мощность и сколько часов проработает техника. Цена по запросу.', moment: 'iris-opens' })}
-<body>
+<body class="page-catalog">
 <!-- type: product · site-kind tech · kind tech
      deal (как на главной): palette steel-orange, type geist, hero product, nav-cards, footer-dark, close-photo,
      rhythm dark-band, buttons solid, mark arc
@@ -349,7 +359,6 @@ function model(p) {
   const c = capWh(p);
   const [f1, f2, f3] = frames(p.id);
   const sib = siblings(p);
-  const span = sib.length === 2 ? 6 : 4;
   const capShown = p.capacity || 'уточним по запросу';
   const lead = c
     ? `${L.noun} Marstek: ${p.capacity}, выход ${p.power}. ${hoursWord(c.wh, L.load, c.upTo)} при нагрузке ${L.loadWord}. Цена по запросу.`
@@ -358,7 +367,7 @@ function model(p) {
     ? `Время работы — это ёмкость, делённая на нагрузку, без учёта потерь. На деле выйдет немного меньше.`
     : `Ёмкость этой модели уточним вместе с ценой. Ниже видно, какую нагрузку выдержит выход ${p.power}.`;
   return `${head({ pre, title: `Marstek ${p.name}: ${L.noun.toLowerCase()} | Solar.kg`, desc: `Marstek ${p.name}: ${[p.capacity, 'выход ' + p.power].filter(Boolean).join(', ')}. Сколько часов проработает техника, характеристики и цена по запросу в Бишкеке.`, moment: 'iris-opens' })}
-<body>
+<body class="page-model">
 <!-- type: product · site-kind tech · kind tech
      deal (как на главной): palette steel-orange, type geist, hero product, nav-cards, footer-dark, close-photo,
      rhythm dark-band, buttons solid, mark arc
@@ -367,7 +376,7 @@ function model(p) {
 ${nav({ pre, current: 'catalog' })}
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--product hero--model" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
@@ -377,7 +386,7 @@ ${nav({ pre, current: 'catalog' })}
         <div class="btn-row"><a class="btn btn--primary" href="#request">Запросить цену</a><a class="btn btn--secondary" href="#runtime">Сколько проработает</a></div>
       </div>
       <div class="hero__stage">
-        <img class="cut" src="../img/${f1[0]}" alt="${esc(f1[1])}" fetchpriority="high" data-source="client" data-subject="${esc(f1[1])}">
+        <img class="is-cutout" src="../img/${f1[0]}" alt="${esc(f1[1])}" fetchpriority="high" data-source="client" data-subject="${esc(f1[1])}">
       </div>
     </div></div>
   </section>
@@ -393,7 +402,7 @@ ${nav({ pre, current: 'catalog' })}
             <tbody>${runtimeRows(p)}</tbody>
           </table>
         </div>
-        <div class="span-6 start-7 pic"><img class="cut" src="../img/${f2[0]}" alt="${esc(f2[1])}" loading="lazy" data-source="client" data-subject="${esc(f2[1])}"></div>
+        <div class="span-6 start-7 pic"><img class="cut" data-big src="../img/${f2[0]}" alt="${esc(f2[1])}" loading="lazy" data-source="client" data-subject="${esc(f2[1])}"></div>
       </div>
     </div>
   </section>
@@ -402,7 +411,7 @@ ${nav({ pre, current: 'catalog' })}
     <div class="wrap">
       <div class="section-head"><h2 id="specs-h">Характеристики Marstek ${p.name}</h2></div>
       <div class="grid grid--top">
-        <div class="span-6 pic"><img class="cut" src="../img/${f3[0]}" alt="${esc(f3[1])}" loading="lazy" data-source="client" data-subject="${esc(f3[1])}"></div>
+        <div class="span-6 pic"><img class="cut" data-big src="../img/${f3[0]}" alt="${esc(f3[1])}" loading="lazy" data-source="client" data-subject="${esc(f3[1])}"></div>
         <div class="span-6 start-7">
           <table class="spec spec--big">
             <tbody>
@@ -418,11 +427,11 @@ ${nav({ pre, current: 'catalog' })}
     </div>
   </section>
 
-  <section class="section${sib.length === 2 ? ' more--two' : ''}" id="more" aria-labelledby="more-h" style="--h:1;--hm:2">
+  <section class="section" id="more" aria-labelledby="more-h" style="--h:1;--hm:2">
     <div class="wrap">
       <div class="section-head"><h2 id="more-h">Другие модели линейки. <span class="muted">${L.word}: часы при нагрузке ${L.loadWord}.</span></h2></div>
       <div class="grid grid--top">
-${sib.map((q) => catalogCard(q, pre).replace(/span-\d/, 'span-' + span)).join('\n')}
+${sib.map((q) => catalogCard(q, pre).replace(/span-\d/, 'span-4')).join('\n')}${sib.length < 3 ? '\n' + catalogLink(pre) : ''}
       </div>
     </div>
   </section>
@@ -435,8 +444,30 @@ ${footer({ pre })}
 ${scripts(pre)}`;
 }
 
+
+// ---------- фото: width/height и srcset (data/images.json пишет tools/images.py) ----------
+const IMG = JSON.parse(fs.readFileSync(path.join(root, 'data/images.json'), 'utf8'));
+function imgPass(html) {
+  html = html.replace(/<img\b[^>]*>/g, (tag) => {
+    const m = tag.match(/src="([^"]*?)img\/([^"\/]+)"/); if (!m) return tag;
+    const [, pre, name] = m; const e = IMG[name]; if (!e) return tag;
+    let t = tag;
+    if (!/\swidth=/.test(t)) t = t.replace(/^<img/, `<img width="${e.w}" height="${e.h}"`);
+    if (e.sm && !/\ssrcset=/.test(t)) {
+      const wide = /is-cutout/.test(t) || /^lineup|inside/.test(name);
+      const sizes = wide ? '100vw' : /data-big/.test(t) ? '(max-width: 639px) 100vw, 640px' : /tile__cut/.test(t) ? '(max-width: 639px) 50vw, 220px' : '(max-width: 639px) 100vw, 420px';
+      t = t.replace(/^<img/, `<img srcset="${pre}img/${e.sm.file} ${e.sm.w}w, ${pre}img/${name} ${e.w}w" sizes="${sizes}"`);
+    }
+    return t;
+  });
+  return html.replace(/<source media="([^"]+)" srcset="([^"]*?)img\/([^" ,]+)">/g, (tag, media, pre, name) => {
+    const e = IMG[name]; if (!e || !e.sm) return tag;
+    return `<source media="${media}" srcset="${pre}img/${e.sm.file} ${e.sm.w}w, ${pre}img/${name} ${e.w}w" sizes="100vw">`;
+  });
+}
+
 // ---------- запись ----------
-const write = (rel, s) => { s = s.replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2'); fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), s); console.log('wrote', rel); };
+const write = (rel, s) => { s = imgPass(s); s = s.replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2'); fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), s); console.log('wrote', rel); };
 
 write('catalog.html', catalog());
 const missing = [];
@@ -457,5 +488,5 @@ const swap = (name, html) => {
 swap('nav', nav({ pre: '', current: 'home-none' }));
 swap('request', requestSection({ pre: '', img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.' }));
 swap('footer', footer({ pre: '' }));
-fs.writeFileSync(idxPath, idx);
+fs.writeFileSync(idxPath, imgPass(idx));
 console.log('updated index.html (nav, request, footer)');

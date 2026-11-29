@@ -19,6 +19,23 @@
 .spec tbody th { font-weight:500; }
 .spec--big th, .spec--big td { font-size:17px; padding:14px 12px 14px 0; }
 @media (min-width:640px) and (max-width:1023px) {
+  /* планшет: секции, которым один экран мал, занимают ровно два */
+  .page-index :is(#lines, #home, #balcony, #camp) { --h:2 !important; }
+  .page-index #specs .grid > div { grid-column:auto / span 6; }
+  .page-index #specs .cut { --cut-h:420px; }
+  .page-index #specs .spec :is(th, td) { padding:6px 8px 6px 0; font-size:14px; }
+  /* модель на планшете: фото ниже, другие модели тремя в ряд */
+  .pic { --cut-h:300px; }
+  .page-model #more .grid > .card { grid-column:auto / span 4; }
+  .page-model #more .cut { --cut-h:260px; }
+  /* каталог на планшете: ряды остаются рядами, каждая линейка в один экран */
+  .page-catalog #home .grid > .card { grid-column:auto / span 3; }
+  .page-catalog #home { --home-cut:clamp(240px, 100svh - 700px, 480px) !important; }
+  .page-catalog #balcony .grid > .tile { --tile-ratio:4 / 3; }
+  .page-catalog #camp .grid > .card { grid-column:auto / span 4; }
+  .page-catalog #camp { --camp-cut:clamp(240px, 100svh - 720px, 460px) !important; }
+  .closing__links .footer__col { grid-column:auto / span 4; }
+  .request__pic { --cut-h:300px; }
   #balcony .grid > .tile { grid-column:auto / span 4; }
 }
 @media (max-width:639px) {
@@ -26,9 +43,8 @@
   .cut { --cut-h:220px !important; }
   #lines .cut { --cut-h:300px !important; }
   #specs .pic .cut { --cut-h:340px !important; }
-  #more .cut { --cut-h:300px !important; }
-  #more.more--two .cut { --cut-h:500px !important; }
-  .hero--product .hero__stage { max-height:210px; }
+  #more .cut { --cut-h:340px !important; }
+  .hero--product:not(.hero--model) .hero__stage { max-height:210px; }
   .hero--product .hero__stage .cut { height:210px; }
   .request__pic { --cut-h:150px !important; }
   .spec th, .spec td { padding:10px 8px 10px 0; font-size:14px; }
