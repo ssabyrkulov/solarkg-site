@@ -1,4 +1,4 @@
-// Подбор накопителя Marstek (podbor.html): шаг 1 — где, шаг 2 — приборы, результат ниже обновляется сразу.
+// Подбор накопителя Marstek или EcoFlow (podbor.html): шаг 1 — где, шаг 2 — приборы, результат ниже обновляется сразу.
 // Данные о моделях пишет tools/build.mjs в <script id="calc-data">. Расчёт примерный:
 // доступно 90% ёмкости, все отмеченные приборы могут работать одновременно.
 (() => {
@@ -56,7 +56,10 @@
     const need = items.reduce((t, a) => t + a.w * a.h, 0);   // Вт·ч в сутки
     const peak = items.reduce((t, a) => t + a.w, 0);         // Вт, всё сразу
     const pool = D.models.filter((m) => s.lines.includes(m.line)).sort((a, b) => a.wh - b.wh);
-    const fits = pool.filter((m) => m.w >= peak && m.wh * USABLE >= need);
+    // резерв для всего дома (DELTA Pro) предлагаем, только когда остальные модели не тянут
+    const allFits = pool.filter((m) => m.w >= peak && m.wh * USABLE >= need);
+    const plain = allFits.filter((m) => m.line !== 'ef-pro');
+    const fits = plain.length ? plain.concat(allFits.filter((m) => m.line === 'ef-pro')) : allFits;
     const best = fits[0] || null;
     const shown = best || pool.filter((m) => m.w >= peak).pop() || pool[pool.length - 1];
 
@@ -70,6 +73,7 @@
       set('[data-r-cap]', shown.capacity);
       set('[data-r-pow]', shown.power);
       const u = $('[data-r-url]'); if (u) u.href = shown.url;
+      set('[data-r-price]', shown.price || 'по запросу');
     }
     const unit = $('.calc__unit');
     if (!items.length || !need) {

@@ -152,12 +152,19 @@ function nav({ pre, current, action = ['#request', 'Запросить цену'
     <a class="skip-link" href="#top">Перейти к содержанию</a>
     <a class="nav__logo" href="${pre}index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
     <nav class="nav__links" aria-label="Основное меню">
-      <div class="nav__item"><a class="nav__link" href="${pre}index.html"${cur('home')}>Главная</a></div>
       <div class="nav__item">
-        <a class="nav__link" href="${pre}catalog.html"${cur('catalog')}>Каталог <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="${pre}catalog.html"${cur('catalog')}>Marstek <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
 ${cards}
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="${pre}ecoflow.html"${cur('ecoflow')}>EcoFlow <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+${efMenuCards(pre)}
           </div>
         </div>
       </div>
@@ -210,7 +217,7 @@ function footer({ pre, credits = '' }) {
   <div class="wrap">
     <div class="closing__cta">
       <div class="section-head--split">
-        <div><h2 id="close-h">Цена на накопитель Marstek</h2><p class="t-lead">Поставка в Бишкек от официального представителя.</p></div>
+        <div><h2 id="close-h">Цена на Marstek и EcoFlow</h2><p class="t-lead">Поставка в Бишкек, подбор и установка от Solar.kg.</p></div>
         <a class="btn btn--primary" href="${WA_URL}" target="_blank" rel="noopener">Написать в WhatsApp${arrow}</a>
       </div>
     </div>
@@ -220,7 +227,7 @@ function footer({ pre, credits = '' }) {
           <a class="nav__logo" href="${pre}index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
           <p class="footer__lede">Официальный представитель Marstek и Blue Carbon, дистрибьютор Deye. Бишкек.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Каталог</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Marstek</a></li><li><a href="${pre}ecoflow.html">EcoFlow</a></li><li><a href="${pre}podbor.html">Подбор</a></li></ul></div>
         <div class="span-2 start-9 footer__col"><h3>Линейки</h3><ul>${lines}</ul></div>
         <div class="span-2 start-11 footer__col"><h3>Контакты</h3><ul><li><a href="${WA_URL}" target="_blank" rel="noopener">WhatsApp ${WA_SHOWN}</a></li></ul></div>
       </div>
@@ -455,10 +462,10 @@ const APPLIANCES = [
   ['cash', 'Касса и терминал', 50, 12], ['carfridge', 'Автохолодильник', 60, 8], ['tools', 'Электроинструмент', 1000, 1],
 ];
 const SCENARIOS = [
-  { id: 'home', word: 'Дом', photo: 'v6000', line: 'Холодильник, котёл и роутер работают при отключениях.', lines: ['home', 'balcony'], on: ['fridge', 'boiler', 'light', 'router', 'tv'] },
-  { id: 'dacha', word: 'Дача', photo: 'venus-e-max', line: 'Свет, насос и зарядка там, где сеть слабая.', lines: ['balcony', 'camping', 'home'], on: ['fridge', 'light', 'pump', 'phones'] },
-  { id: 'biz', word: 'Бизнес', photo: 'venus-g', line: 'Касса, витрина и камеры не встают.', lines: ['home'], on: ['showcase', 'cash', 'light', 'router'] },
-  { id: 'camp', word: 'Кемпинг', photo: 'm2200', line: 'Розетка на 2 400 Вт в багажнике.', lines: ['camping'], on: ['carfridge', 'phones', 'light', 'laptop'] },
+  { id: 'home', word: 'Дом', photo: 'v6000', line: 'Холодильник, котёл и роутер работают при отключениях.', lines: ['home', 'balcony', 'ef-delta', 'ef-pro', 'ef-stream'], on: ['fridge', 'boiler', 'light', 'router', 'tv'] },
+  { id: 'dacha', word: 'Дача', photo: 'venus-e-max', line: 'Свет, насос и зарядка там, где сеть слабая.', lines: ['balcony', 'camping', 'home', 'ef-portable', 'ef-delta'], on: ['fridge', 'light', 'pump', 'phones'] },
+  { id: 'biz', word: 'Бизнес', photo: 'venus-g', line: 'Касса, витрина и камеры не встают.', lines: ['home', 'ef-delta', 'ef-pro'], on: ['showcase', 'cash', 'light', 'router'] },
+  { id: 'camp', word: 'Кемпинг', photo: 'm2200', line: 'Розетка на 2 400 Вт в багажнике.', lines: ['camping', 'ef-portable', 'ef-delta'], on: ['carfridge', 'phones', 'light', 'laptop'] },
 ];
 const POPULAR = ['v6000', 'venus-x', 'venus-g', 'venus-e-4', 'venus-e-max', 'venus-d', 'm2200', 'm1200'];
 
@@ -470,7 +477,10 @@ function calcData(pre) {
     models: products.filter((p) => capWh(p)).map((p) => ({
       id: p.id, name: `Marstek ${p.name}`, line: p.line, wh: capWh(p).wh, upTo: capWh(p).upTo, w: powW(p),
       capacity: p.capacity, power: p.power, url: modelUrl(pre, p), img: `${pre}img/${PHOTOS[p.id][0][0]}`, alt: PHOTOS[p.id][0][1],
-    })),
+    })).concat(EF.filter((p) => !/DC/.test(p.power)).map((p) => ({
+      id: p.id, name: efTitle(p), line: 'ef-' + p.line, wh: efBaseWh(p), upTo: false, w: p.w, capacity: p.capacity.split(',')[0], power: p.power,
+      url: efUrl(pre, p), img: `${pre}img/ef/${efPack(p).file}`, alt: efAlt(p, efPack(p)), price: kgs(p.price_kgs),
+    }))),
   };
 }
 
@@ -516,17 +526,27 @@ function banner(id, tone, scenario, line) {
   </section>`;
 }
 
+// фото плиток задач: EcoFlow в жизни; для бизнеса у EcoFlow фото нет, там временное с Wikimedia
+const USE_PHOTO = { home: ['delta-2', 0], dacha: ['delta-3-plus', 1], camp: ['delta-3-classic', 0] };
+function useImg(id, sizes, cls = 'use__photo frame__img') {
+  if (!USE_PHOTO[id]) return stockImg(id, '', cls, sizes);
+  const [pid, k] = USE_PHOTO[id]; const p = EF.find((x) => x.id === pid);
+  return efImg(p, efLife(p)[k], '', cls, sizes);
+}
+
 function homePage() {
   const pre = '';
   const uses = SCENARIOS.map((s, i) => {
     return `        <a class="use use--photo use--${i === 0 ? 'big' : 'small'} m-zoom" href="podbor.html?s=${s.id}">
-          ${stockImg(s.id === 'home' ? 'home' : s.id, '', 'use__photo frame__img', i === 0 ? '(max-width: 639px) 100vw, 720px' : '(max-width: 639px) 50vw, 360px')}
+          ${useImg(s.id, i === 0 ? '(max-width: 639px) 100vw, 720px' : '(max-width: 639px) 50vw, 360px')}
           <span class="use__text"><h3>${s.word}</h3><span>${s.line}</span></span>
           <span class="use__go" aria-hidden="true">→</span>
         </a>`;
   }).join('\n');
-  const popular = POPULAR.map((id) => productTile(products.find((p) => p.id === id), pre)).join('\n');
-  return `${head({ pre, title: 'Solar.kg: накопители энергии Marstek в Бишкеке', desc: 'Накопители Marstek для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp. Официальный представитель в Кыргызстане.', moment: 'iris-opens' })}
+  const popular = ['v6000', 'venus-x', 'venus-e-max', 'm2200'].map((id) => productTile(products.find((p) => p.id === id), pre))
+    .concat(['delta-2', 'delta-3-plus', 'river-3-plus', 'delta-pro-ultra'].map((id) => efTile(EF.find((p) => p.id === id), pre))).join('\n');
+  const efHero = EF.find((p) => p.id === 'delta-3-max-plus'); const dpu = EF.find((p) => p.id === 'delta-pro-ultra'); const sux = EF.find((p) => p.id === 'stream-ultra-x');
+  return `${head({ pre, title: 'Solar.kg: накопители Marstek и станции EcoFlow в Бишкеке', desc: 'Накопители Marstek и портативные станции EcoFlow для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp.', moment: 'iris-opens' })}
 <body class="page-index store">
 <!-- type: product · site-kind tech · kind tech
      deal: palette steel-orange, type geist, hero product (dark banner), nav-cards, footer-dark, rhythm dark-band, buttons solid, mark arc
@@ -536,24 +556,22 @@ function homePage() {
 ${nav({ pre, current: 'index', action: ['podbor.html', 'Подобрать <span class="nav-x">станцию</span>'] })}
 
 <main id="top">
-  <section class="hero hero--product hero--banner hero--center studio studio--dark" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--banner hero--center hero--photo" data-enter aria-labelledby="hero-h">
+    ${efImg(efHero, efLife(efHero)[0], pre, 'banner__bg', '100vw', false).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ')}
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
-          <h1 id="hero-h">Marstek: свет дома без перебоев</h1>
-          <p class="hero__lead">Накопители энергии для дома, дачи и бизнеса в Бишкеке. 13 моделей от 1 030 Вт·ч до 30 кВт·ч.</p>
+          <h1 id="hero-h">Marstek и EcoFlow: свет без перебоев</h1>
+          <p class="hero__lead">Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.</p>
         </div>
-        <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="catalog.html">Смотреть каталог</a></div>
-      </div>
-      <div class="hero__stage">
-        <picture><source media="(max-width:639px)" srcset="img/lineup-s.webp"><img class="cut" src="img/lineup.webp" alt="Шесть накопителей Marstek в ряд: VENUS E Mini, VENUS E 4.0, VENUS E Max, V6000, MERCURY M2200 и V500" fetchpriority="high" data-source="client" data-subject="линейка накопителей Marstek"></picture>
+        <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="ecoflow.html">Смотреть EcoFlow</a></div>
       </div>
     </div></div>
   </section>
 
   <section class="section" id="use" aria-labelledby="use-h">
     <div class="wrap">
-      <div class="section-head section-head--row"><h2 id="use-h">Накопитель Marstek для любой задачи</h2><a class="link" href="podbor.html">Подобрать за минуту</a></div>
+      <div class="section-head section-head--row"><h2 id="use-h">Накопитель для любой задачи</h2><a class="link" href="podbor.html">Подобрать за минуту</a></div>
       <div class="uses">
 ${uses}
       </div>
@@ -568,7 +586,7 @@ ${banner('venus-e-max', 'light', 'dacha', '10 кВт·ч для квартиры
     <div class="wrap">
       <div class="grid grid--middle">
         <div class="span-6 stack-4">
-          <h2 id="pick-h">Подбор Marstek за 3 шага</h2>
+          <h2 id="pick-h">Подбор станции за 3 шага</h2>
           <p class="t-lead">Отметьте, что должно работать без сети. Покажем подходящую модель и сколько часов она продержит ваши приборы.</p>
           <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a></div>
         </div>
@@ -581,11 +599,11 @@ ${banner('venus-e-max', 'light', 'dacha', '10 кВт·ч для квартиры
     </div>
   </section>
 
-${banner('m2200', 'blue', 'camp', '2 240 Вт·ч и розетки на 2 400 Вт: свет и холодильник там, где нет сети.')}
+${photoBanner({ p: dpu, ph: efLife(dpu)[0], pre, id: 'b-dpu', h: 'EcoFlow DELTA Pro Ultra', line: 'Весь дом при отключениях: 6 кВт·ч и 6 900 Вт, ёмкость растёт до 30 кВт·ч.', links: `<a class="link" href="${efUrl(pre, dpu)}">Подробнее о DELTA Pro Ultra</a><a class="link" href="podbor.html?s=home">Подобрать под себя</a>` })}
 
   <section class="section" id="popular" aria-labelledby="popular-h">
     <div class="wrap">
-      <div class="section-head section-head--row"><h2 id="popular-h">Популярные модели Marstek</h2><a class="link" href="catalog.html">Все 13 моделей</a></div>
+      <div class="section-head section-head--row"><h2 id="popular-h">Популярные модели</h2><a class="link" href="ecoflow.html">Весь каталог EcoFlow</a></div>
       <div class="grid grid--top">
 ${popular}
       </div>
@@ -593,10 +611,10 @@ ${popular}
   </section>
 
   <section class="banner banner--photo" aria-labelledby="b-solar">
-    ${stockImg('solar', '', 'banner__bg', '100vw').replace(' loading="lazy"', ' loading="lazy" aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""')}
+    ${efImg(sux, efLife(sux)[1] || efLife(sux)[0], pre, 'banner__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ')}
     <div class="wrap banner__in">
       <h2 id="b-solar">Солнечные станции под ключ</h2>
-      <p class="banner__line">Панели, инверторы Deye и накопители Marstek: ставим вместе, считаем под ваш дом.</p>
+      <p class="banner__line">Панели, инверторы Deye, накопители Marstek и EcoFlow STREAM: ставим вместе, считаем под ваш дом.</p>
       <div class="banner__links"><a class="link" href="${WA_URL}" target="_blank" rel="noopener">Обсудить станцию в WhatsApp</a><a class="link" href="podbor.html">Подобрать накопитель</a></div>
     </div>
   </section>
@@ -605,7 +623,7 @@ ${popular}
     <div class="wrap">
       <div class="section-head"><h2 id="why-h">Почему Solar.kg: 4 причины</h2></div>
       <ul class="why">
-        <li><b>Официальный представитель</b><span>Marstek и Blue Carbon в Кыргызстане</span></li>
+        <li><b>Официальный представитель</b><span>Marstek и Blue Carbon, партнёр EcoFlow</span></li>
         <li><b>Дистрибьютор Deye</b><span>инверторы для солнечных станций</span></li>
         <li><b>Установка под ключ</b><span>ставим накопители и солнечные станции</span></li>
         <li><b>Расчёт в WhatsApp</b><span>модель и цена под ваши приборы</span></li>
@@ -616,7 +634,7 @@ ${popular}
 ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.' })}
 </main>
 
-${footer({ pre, credits: stockCredits(['home', 'dacha', 'biz', 'camp', 'solar']) + ' ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' + stockCredits(['biz']) + ' ' })}
 
 ${scripts(pre)}`;
 }
@@ -624,7 +642,7 @@ ${scripts(pre)}`;
 function podborPage() {
   const pre = '';
   const sc = SCENARIOS.map((s, i) => {
-    return `<label class="pk"><input type="radio" name="scenario" value="${s.id}"${i === 0 ? ' checked' : ''}><span class="pk__media">${stockImg(s.id, '', 'pk__photo', '(max-width: 639px) 50vw, 320px')}</span><span class="pk__name">${s.word}</span><span class="pk__line">${s.line}</span></label>`;
+    return `<label class="pk"><input type="radio" name="scenario" value="${s.id}"${i === 0 ? ' checked' : ''}><span class="pk__media">${useImg(s.id, '(max-width: 639px) 50vw, 320px', 'pk__photo')}</span><span class="pk__name">${s.word}</span><span class="pk__line">${s.line}</span></label>`;
   }).join('\n            ');
   const rows = APPLIANCES.map(([id, name, w, h]) => `
               <li class="calc__row" data-ap="${id}">
@@ -643,7 +661,7 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
 <main id="top">
   <section class="section calc-page" id="podbor" aria-labelledby="podbor-h">
     <div class="wrap">
-      <div class="section-head"><h1 id="podbor-h">Подбор накопителя Marstek за 3 шага</h1></div>
+      <div class="section-head"><h1 id="podbor-h">Подбор станции Marstek или EcoFlow</h1></div>
       <form class="wiz" data-calc aria-label="Подбор накопителя" onsubmit="return false">
         <ol class="wiz__bar" aria-label="Шаги"><li data-bar="1" class="is-on">Где</li><li data-bar="2">Приборы</li><li data-bar="3">Результат</li></ol>
 
@@ -679,7 +697,7 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
             <div><dt>Ёмкость</dt><dd data-r-cap>…</dd></div>
             <div><dt>Мощность</dt><dd data-r-pow>…</dd></div>
             <div><dt>Нужно в сутки</dt><dd data-r-need2>…</dd></div>
-            <div><dt>Цена</dt><dd>по запросу</dd></div>
+            <div><dt>Цена</dt><dd data-r-price>по запросу</dd></div>
           </dl>
           <p class="res__more" data-r-more></p>
           <div class="btn-row"><a class="btn btn--primary" data-r-wa href="${WA_URL}" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a><a class="btn btn--secondary" data-r-url href="models/venus-x.html">О модели</a></div>
@@ -690,12 +708,210 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
   </section>
 </main>
 
-${footer({ pre, credits: stockCredits(['home', 'dacha', 'biz', 'camp']) + ' ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' + stockCredits(['biz']) + ' ' })}
 
 <script type="application/json" id="calc-data">${JSON.stringify(calcData(pre))}</script>
 <script src="calc.js" defer></script>
 ${scripts(pre)}`;
 }
+// ---------- EcoFlow (data/ecoflow.json): каталог, страницы моделей, фото EcoFlow по дилерскому договору ----------
+const EF = JSON.parse(fs.readFileSync(path.join(root, 'data/ecoflow.json'), 'utf8')).products;
+const EF_LINES = {
+  portable: { id: 'river', word: 'RIVER и TRAIL', short: 'Портативные', h2: 'Портативные станции RIVER и TRAIL', menu: 'Лёгкие станции для поездок и дачи' },
+  delta: { id: 'delta', word: 'DELTA', short: 'DELTA', h2: 'Станции DELTA для дома и дачи', menu: 'Мощные станции на 1–10 кВт·ч' },
+  pro: { id: 'pro', word: 'DELTA Pro', short: 'Весь дом', h2: 'Резерв для всего дома: DELTA Pro', menu: 'Питание всего дома при отключениях' },
+  stream: { id: 'stream', word: 'STREAM', short: 'STREAM', h2: 'Домашние батареи STREAM', menu: 'Батареи для солнечных панелей' },
+};
+const efTitle = (p) => `EcoFlow ${p.name}`;
+// базовая ёмкость одного блока (цена указана за него, без дополнительных батарей)
+const efBaseWh = (p) => { const m = p.capacity.match(/^([\d\s,]+)\s*(кВт·ч|Вт·ч)/); return num(m[1]) * (m[2] === 'кВт·ч' ? 1000 : 1); };
+const efUrl = (pre, p) => `${pre}ecoflow/${p.id}.html`;
+const kgs = (n) => `≈ ${n.toLocaleString('ru-RU')} сом`;
+const efLife = (p) => p.photos.filter((x) => x.role === 'life' && x.w >= 900);
+function efAlt(p, ph) { return ph.role === 'pack' ? `Станция ${efTitle(p)}` : `${efTitle(p)} в работе`; }
+function efImg(p, ph, pre, cls, sizes = '(max-width: 639px) 100vw, 640px', lazy = true) {
+  return `<img class="${cls}" src="${pre}img/ef/${ph.file}" srcset="${pre}img/sm/ef-${ph.file} 640w, ${pre}img/ef/${ph.file} ${ph.w}w" sizes="${sizes}" width="${ph.w}" height="${ph.h}" alt="${esc(efAlt(p, ph))}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} data-source="client" data-subject="${esc(efAlt(p, ph))}">`;
+}
+const efPack = (p) => p.photos.find((x) => x.role === 'pack');
+function efTile(p, pre, span = 3) {
+  return `        <a class="tile ptile span-${span}" href="${efUrl(pre, p)}">
+          <div class="tile__media">${efImg(p, efPack(p), pre, 'tile__cut', '(max-width: 639px) 50vw, 320px')}</div>
+          <div class="tile__head"><h3>${efTitle(p)}</h3></div>
+          <p class="tile__facts">${p.capacity} · ${p.power}</p>
+          <p class="ptile__price">${kgs(p.price_kgs)}</p>
+        </a>`;
+}
+// фото во всю ширину с заголовком по центру (как баннеры EcoFlow)
+function photoBanner({ p, ph, pre, id, h, line, links, eager = false }) {
+  return `  <section class="banner banner--photo" aria-labelledby="${id}">
+    ${efImg(p, ph, pre, 'banner__bg', '100vw', !eager).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ')}
+    <div class="wrap banner__in">
+      <h2 id="${id}">${h}</h2>
+      <p class="banner__line">${line}</p>
+      <div class="banner__links">${links}</div>
+    </div>
+  </section>`;
+}
+const efMenuCards = (pre) => Object.entries(EF_LINES).map(([k, L]) => {
+  const first = EF.find((p) => p.line === k); const n = EF.filter((p) => p.line === k).length;
+  return `            <a class="menu-card span-3" href="${pre}ecoflow.html#${L.id}">
+              <div class="panel"><img class="frame__img" src="${pre}img/sm/ef-${efPack(first).file}" alt="" loading="lazy" width="640" height="640"></div>
+              <span class="t-card">${L.word}: ${n} ${plural(n, 'модель', 'модели', 'моделей')}</span>
+              <span class="t-small muted">${L.menu}</span>
+            </a>`;
+}).join('\n');
+
+function ecoflowPage() {
+  const pre = '';
+  const hero = EF.find((p) => p.id === 'delta-pro-ultra');
+  const secs = Object.entries(EF_LINES).map(([k, L]) => `  <section class="section" id="${L.id}" aria-labelledby="${L.id}-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="${L.id}-h">${L.h2}</h2><a class="link" href="podbor.html">Подобрать под приборы</a></div>
+      <div class="grid grid--top">
+${EF.filter((p) => p.line === k).map((p) => efTile(p, pre)).join('\n')}
+      </div>
+    </div>
+  </section>`);
+  const d3 = EF.find((p) => p.id === 'delta-3-plus'); const r3 = EF.find((p) => p.id === 'river-3-plus');
+  return `${head({ pre, title: 'EcoFlow в Бишкеке: 18 станций и домашних батарей | Solar.kg', desc: 'Портативные станции EcoFlow RIVER, DELTA, DELTA Pro и домашние батареи STREAM в Бишкеке. Ориентировочные цены в сомах, подбор под ваши приборы, заказ в WhatsApp.', moment: 'iris-opens' })}
+<body class="page-ecoflow store">
+<!-- type: product · site-kind tech · kind tech
+     deal: palette steel-orange, type geist, nav-cards, footer-dark, buttons solid, mark arc
+     layout: каталог по образцу EcoFlow (решение владельца); фото EcoFlow по дилерскому договору владельца
+     moments: iris-opens in #pick-ef (the dark band) -->
+${nav({ pre, current: 'ecoflow', action: ['podbor.html', 'Подобрать <span class="nav-x">станцию</span>'] })}
+
+<main id="top">
+  <section class="hero hero--banner hero--center hero--photo" data-enter aria-labelledby="hero-h">
+    ${efImg(hero, efLife(hero)[0], pre, 'banner__bg', '100vw', false).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ')}
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">EcoFlow в Бишкеке: 18 моделей</h1>
+          <p class="hero__lead">Портативные станции, резерв для всего дома и домашние батареи. Цены ориентировочные, наличие уточним в WhatsApp.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="#river">Смотреть модели</a></div>
+      </div>
+    </div></div>
+  </section>
+
+${secs[0]}
+
+${photoBanner({ p: d3, ph: efLife(d3)[0], pre, id: 'b-d3', h: 'EcoFlow DELTA 3 Plus', line: '1 024 Вт·ч и 1 800 Вт, ёмкость растёт до 5 кВт·ч.', links: `<a class="link" href="${efUrl(pre, d3)}">Подробнее о DELTA 3 Plus</a><a class="link" href="podbor.html?s=home">Подобрать под себя</a>` })}
+
+${secs[1]}
+
+  <section class="section ground-inverse" id="pick-ef" aria-labelledby="pick-ef-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid grid--middle">
+        <div class="span-6 stack-4">
+          <h2 id="pick-ef-h">Не знаете, какую EcoFlow выбрать?</h2>
+          <p class="t-lead">Отметьте приборы, которые должны работать без сети. Подбор сравнит модели EcoFlow и Marstek и покажет, на сколько часов хватит.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a></div>
+        </div>
+        <div class="span-6 start-7 pic">${efImg(r3, efPack(r3), pre, 'cut', '(max-width: 639px) 100vw, 640px')}</div>
+      </div>
+    </div>
+  </section>
+
+${secs[2]}
+
+${secs[3]}
+
+${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель EcoFlow нужна. Заявка откроется в WhatsApp, там же подтвердим цену, наличие и срок поставки в Бишкек.' }).replace(/<div class="request__pic">.*?<\/div>/s, `<div class="request__pic">${efImg(EF.find((p) => p.id === 'delta-2'), efPack(EF.find((p) => p.id === 'delta-2')), pre, 'cut')}</div>`)}
+</main>
+
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' })}
+
+${scripts(pre)}`;
+}
+
+function efRuntimeRows(p) {
+  return LOADS.map(([w, word]) => {
+    const v = w > p.w ? `не потянет: выход ${p.power}` : hoursText(p.wh, w, p.upTo);
+    return `<tr><th scope="row">${word}</th><td>${v}</td></tr>`;
+  }).join('');
+}
+
+function efModel(p) {
+  const pre = '../'; const L = EF_LINES[p.line]; const life = efLife(p);
+  const sib = EF.filter((q) => q.line === p.line && q.id !== p.id).slice(0, 4);
+  const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать ${efTitle(p)} (на сайте ${kgs(p.price_kgs)}). Есть в наличии?`)}`;
+  const thumbs = [efPack(p), ...life].slice(0, 4);
+  return `${head({ pre, title: `${efTitle(p)}: ${p.capacity}, ${p.power} | Solar.kg`, desc: `${efTitle(p)}: ${p.capacity}, выход ${p.power}. Ориентировочная цена ${kgs(p.price_kgs)}, заказ в Бишкеке через WhatsApp.`, moment: 'iris-opens' })}
+<body class="page-ef-model store">
+<!-- type: product · site-kind tech · kind tech
+     layout: карточка товара по образцу EcoFlow (решение владельца); фото EcoFlow по дилерскому договору владельца -->
+${nav({ pre, current: 'ecoflow', action: [wa, 'Заказать'] })}
+
+<main id="top">
+  <section class="hero hero--banner pdp" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="grid grid--top">
+      <div class="span-7 pdp__gallery">
+        <div class="pdp__main">${efImg(p, efPack(p), pre, 'pdp__img', '(max-width: 639px) 100vw, 760px', false)}</div>
+        ${thumbs.length > 1 ? `<div class="pdp__thumbs">${thumbs.slice(1).map((ph) => `<div class="pdp__thumb m-zoom">${efImg(p, ph, pre, 'frame__img', '(max-width: 639px) 33vw, 240px')}</div>`).join('')}</div>` : ''}
+      </div>
+      <div class="span-5 start-8 pdp__info stack-4">
+        <p class="t-label"><a class="link" href="../ecoflow.html#${L.id}">EcoFlow · ${L.word}</a></p>
+        <h1 id="hero-h">${efTitle(p)}</h1>
+        <dl class="pdp__facts"><div><dt>Ёмкость</dt><dd>${p.capacity}</dd></div><div><dt>Мощность выхода</dt><dd>${p.power}</dd></div><div><dt>При нагрузке 500 Вт</dt><dd>${500 > p.w ? 'не потянет' : hoursText(p.wh, 500, p.upTo)}</dd></div></dl>
+        <p class="pdp__price">${kgs(p.price_kgs)}</p>
+        <p class="t-small muted">Цена ориентировочная, точную и наличие подтвердим в WhatsApp.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="${wa}" target="_blank" rel="noopener">Заказать в WhatsApp</a><a class="btn btn--secondary" href="../podbor.html">Подобрать под приборы</a></div>
+      </div>
+    </div></div>
+  </section>
+
+${life[0] ? photoBanner({ p, ph: life[0], pre, id: 'b-life', h: `${efTitle(p)} в деле`, line: `${p.capacity} и выход ${p.power}: дом, дача, поездки.`, links: `<a class="link" href="#runtime">Сколько проработает</a><a class="link" href="${wa}" target="_blank" rel="noopener">Заказать</a>` }) : ''}
+
+  <section class="section" id="runtime" aria-labelledby="runtime-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="runtime-h">Сколько часов проработает ${efTitle(p)}</h2>
+          <p class="t-lead">Время работы — ёмкость, делённая на нагрузку, без учёта потерь${p.upTo ? ', для полной комплектации с дополнительными батареями' : ''}.</p>
+          <table class="spec spec--big"><thead><tr><th scope="col">Нагрузка</th><th scope="col">Время работы</th></tr></thead><tbody>${efRuntimeRows(p)}</tbody></table>
+        </div>
+        <div class="span-6 start-7 pic">${life[1] ? efImg(p, life[1], pre, 'cut cut--cover') : efImg(p, efPack(p), pre, 'cut')}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="specs" aria-labelledby="specs-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4"><h2 id="specs-h">Характеристики ${efTitle(p)}</h2>
+          <table class="spec spec--big"><tbody>
+            <tr><th scope="row">Производитель</th><td>EcoFlow</td></tr>
+            <tr><th scope="row">Серия</th><td>${L.word}</td></tr>
+            <tr><th scope="row">Ёмкость</th><td>${p.capacity}</td></tr>
+            <tr><th scope="row">Мощность выхода</th><td>${p.power}</td></tr>
+            <tr><th scope="row">Сеть</th><td>230 В, европейская версия</td></tr>
+            <tr><th scope="row">Цена</th><td>${kgs(p.price_kgs)}, ориентировочно</td></tr>
+          </tbody></table>
+        </div>
+        <div class="span-6 start-7 pic">${efImg(p, efPack(p), pre, 'cut')}</div>
+      </div>
+    </div>
+  </section>
+
+${sib.length ? `  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="more-h">Другие модели ${L.word}</h2><a class="link" href="../ecoflow.html">Весь каталог EcoFlow</a></div>
+      <div class="grid grid--top">
+${sib.map((q) => efTile(q, pre)).join('\n')}
+      </div>
+    </div>
+  </section>` : ''}
+
+${requestSection({ pre, model: efTitle(p), img: 'venus-e-gen3-2.webp', alt: '', lead: 'Модель уже вписана в форму. Заявка откроется в WhatsApp, там же подтвердим цену и срок поставки в Бишкек.', wide: true }).replace(/<div class="request__pic">.*?<\/div>/s, life[2] ? `<div class="request__pic">${efImg(p, life[2], pre, 'cut cut--cover')}</div>` : '')}
+</main>
+
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' })}
+
+${scripts(pre)}`;
+}
+
 // ---------- фото: width/height и srcset (data/images.json пишет tools/images.py) ----------
 const IMG = JSON.parse(fs.readFileSync(path.join(root, 'data/images.json'), 'utf8'));
 function imgPass(html) {
@@ -731,3 +947,5 @@ if (missing.length) console.log('нет фото, страница не сдел
 // главная тоже собирается здесь целиком
 write('index.html', homePage());
 write('podbor.html', podborPage());
+write('ecoflow.html', ecoflowPage());
+for (const p of EF) write(`ecoflow/${p.id}.html`, efModel(p));
