@@ -236,3 +236,37 @@ main > :is(section, .section):not(.hero), footer.closing { height:auto !importan
 .pdp__thumb--cut { background:var(--surface); display:grid; place-items:center; }
 .pdp__thumb--cut img { width:80% !important; height:80% !important; object-fit:contain !important; }
 @media (max-width:639px) { .cmp__table .cmp__h { display:none; } .cmp__table td, .cmp__table th { white-space:normal; } .faq summary { font-size:16px; } }
+
+/* комплектация и выгоды на карточке EcoFlow */
+.pdp__bundles { border:0; margin:0; padding:0; display:grid; gap:8px; }
+.pdp__bundles legend { margin-bottom:8px; }
+.pdp__bundle { position:relative; display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:52px; padding:10px 14px; border:1px solid var(--line-strong, var(--line)); border-radius:var(--r-md, 12px); cursor:pointer; font-size:15px; }
+.pdp__bundle input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.pdp__bundle b { font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.pdp__bundle:has(input:checked) { border-color:var(--action); box-shadow:inset 0 0 0 1px var(--action); }
+.pdp__bundle:has(input:focus-visible) { outline:2px solid var(--action); outline-offset:2px; }
+.ben { display:grid; gap:var(--s-3); align-content:start; }
+.ben__pic { aspect-ratio:4 / 3; border-radius:var(--r-lg); overflow:hidden; background:var(--surface); }
+.ben__pic img { width:100%; height:100%; }
+.ben__img { object-fit:cover; }
+.ben__pic--pack { display:grid; place-items:center; } .ben__cut { object-fit:contain; padding:10%; }
+.ben p { color:var(--muted); }
+
+/* объяснение и подборки */
+.steps { display:grid; gap:var(--s-5); margin:0; padding:0; list-style:none; }
+.steps li { display:grid; grid-template-columns:auto 1fr; gap:var(--s-4); }
+.steps h3 { margin-bottom:4px; } .steps p { color:var(--muted); }
+.steps .steps__n { grid-row:auto; }
+.coll .grid { align-items:stretch !important; }
+.coll__hero { position:relative; display:block; min-height:460px; border-radius:var(--r-lg); overflow:hidden; color:#fff; background:#111; }
+.coll__hero .coll__img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.coll__hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgb(0 0 0 / .45), rgb(0 0 0 / 0) 50%); }
+.coll__text { position:absolute; left:28px; top:24px; right:28px; z-index:1; display:grid; gap:6px; }
+.coll__text h2 { color:#fff; font-size:clamp(26px, 2.6vw, 36px); }
+.coll__text span { color:rgb(255 255 255 / .88); }
+.coll__grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--gutter); }
+.coll__grid > .tile { grid-column:auto !important; }
+.coll__grid .tile__media { --tile-ratio:4 / 3; }
+.store main > .coll + .coll { padding-top:0 !important; }
+@media (max-width:1023px) { .coll__hero { min-height:320px; margin-bottom:var(--gutter); } }
+@media (max-width:639px) { .coll__hero { min-height:260px; } .coll__grid .tile__head h3 { font-size:15px; } }

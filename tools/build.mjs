@@ -545,6 +545,8 @@ function homePage() {
   }).join('\n');
   const popular = ['v6000', 'venus-x', 'venus-e-max', 'm2200'].map((id) => productTile(products.find((p) => p.id === id), pre))
     .concat(['delta-2', 'delta-3-plus', 'river-3-plus', 'delta-pro-ultra'].map((id) => efTile(EF.find((p) => p.id === id), pre))).join('\n');
+  const mk = (id) => productTile(products.find((p) => p.id === id), pre).replace('span-3', 'span-6');
+  const ef = (id) => efTile(EF.find((p) => p.id === id), pre, 6);
   const efHero = EF.find((p) => p.id === 'delta-3-max-plus'); const dpu = EF.find((p) => p.id === 'delta-pro-ultra'); const sux = EF.find((p) => p.id === 'stream-ultra-x');
   return `${head({ pre, title: 'Solar.kg: накопители Marstek и станции EcoFlow в Бишкеке', desc: 'Накопители Marstek и портативные станции EcoFlow для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp.', moment: 'iris-opens' })}
 <body class="page-index store">
@@ -601,14 +603,17 @@ ${banner('venus-e-max', 'light', 'dacha', '10 кВт·ч для квартиры
 
 ${photoBanner({ p: dpu, ph: efLife(dpu)[0], pre, id: 'b-dpu', h: 'EcoFlow DELTA Pro Ultra', line: 'Весь дом при отключениях: 6 кВт·ч и 6 900 Вт, ёмкость растёт до 30 кВт·ч.', links: `<a class="link" href="${efUrl(pre, dpu)}">Подробнее о DELTA Pro Ultra</a><a class="link" href="podbor.html?s=home">Подобрать под себя</a>` })}
 
-  <section class="section" id="popular" aria-labelledby="popular-h">
-    <div class="wrap">
-      <div class="section-head section-head--row"><h2 id="popular-h">Популярные модели</h2><a class="link" href="ecoflow.html">Весь каталог EcoFlow</a></div>
-      <div class="grid grid--top">
-${popular}
-      </div>
-    </div>
-  </section>
+${collectionBlock({ id: 'c-home', h: 'Резерв для дома', line: 'Холодильник, котёл и свет при отключениях', link: 'podbor.html?s=home',
+  photo: efImg(dpu, efLife(dpu)[1], pre, 'coll__img frame__img', '(max-width: 639px) 100vw, 720px'),
+  items: [mk('v6000'), mk('venus-x'), ef('delta-pro-3'), ef('delta-3-plus')] })}
+
+${collectionBlock({ id: 'c-trip', h: 'Дача и поездки', line: 'Розетка там, где нет сети', link: 'podbor.html?s=camp',
+  photo: (() => { const q = EF.find((x) => x.id === 'delta-2'); return efImg(q, efLife(q)[1], pre, 'coll__img frame__img', '(max-width: 639px) 100vw, 720px'); })(),
+  items: [ef('river-3-plus'), ef('delta-3-classic'), mk('m2200'), mk('m1200')] })}
+
+${collectionBlock({ id: 'c-flat', h: 'Квартира и балкон', line: 'Включаются в обычную розетку', link: 'podbor.html?s=dacha',
+  photo: efImg(sux, efLife(sux)[0], pre, 'coll__img frame__img', '(max-width: 639px) 100vw, 720px'),
+  items: [mk('venus-e-max'), mk('venus-e-4'), ef('stream-ultra-x'), ef('delta-2')] })}
 
   <section class="banner banner--photo" aria-labelledby="b-solar">
     ${efImg(sux, efLife(sux)[1] || efLife(sux)[0], pre, 'banner__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ')}
@@ -722,6 +727,7 @@ const EF_LINES = {
   pro: { id: 'pro', word: 'DELTA Pro', short: 'Весь дом', h2: 'Резерв для всего дома: DELTA Pro', menu: 'Питание всего дома при отключениях' },
   stream: { id: 'stream', word: 'STREAM', short: 'STREAM', h2: 'Домашние батареи STREAM', menu: 'Батареи для солнечных панелей' },
 };
+const EFX = JSON.parse(fs.readFileSync(path.join(root, 'data/ecoflow-extra.json'), 'utf8'));
 const efTitle = (p) => `EcoFlow ${p.name}`;
 // базовая ёмкость одного блока (цена указана за него, без дополнительных батарей)
 const efBaseWh = (p) => { const m = p.capacity.match(/^([\d\s,]+)\s*(кВт·ч|Вт·ч)/); return num(m[1]) * (m[2] === 'кВт·ч' ? 1000 : 1); };
@@ -818,6 +824,8 @@ ${secs[2]}
 
 ${secs[3]}
 
+${explainSection({ id: 'how', pre, imgHtml: (() => { const q = EF.find((x) => x.id === 'delta-3-max-plus'); return efImg(q, efLife(q)[1] || efLife(q)[0], pre, 'cut cut--cover'); })() })}
+
 ${compareTable({ id: 'compare', h: 'Сравнение 18 моделей EcoFlow', rows: efCompareRows(pre) })}
 
 ${faqSection({ id: 'faq', h: 'Частые вопросы', items: FAQ_EF.concat(FAQ_COMMON.slice(0, 2)) })}
@@ -842,6 +850,8 @@ function efModel(p) {
   const sib = EF.filter((q) => q.line === p.line && q.id !== p.id).slice(0, 4);
   const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать ${efTitle(p)} (на сайте ${kgs(p.price_kgs)}). Есть в наличии?`)}`;
   const thumbs = [efPack(p), ...life].slice(0, 4);
+  const X = EFX[p.id] || { benefits: [], bundles: [], specs: [] }; const bundles = X.bundles || []; const ben = X.benefits || [];
+  const benPics = [...life.slice(1), efPack(p)];
   return `${head({ pre, title: `${efTitle(p)}: ${p.capacity}, ${p.power} | Solar.kg`, desc: `${efTitle(p)}: ${p.capacity}, выход ${p.power}. Ориентировочная цена ${kgs(p.price_kgs)}, заказ в Бишкеке через WhatsApp.`, moment: 'iris-opens' })}
 <body class="page-ef-model store">
 <!-- type: product · site-kind tech · kind tech
@@ -858,15 +868,28 @@ ${nav({ pre, current: 'ecoflow', action: [wa, 'Заказать'] })}
       <div class="span-5 start-8 pdp__info stack-4">
         <p class="t-label"><a class="link" href="../ecoflow.html#${L.id}">EcoFlow · ${L.word}</a></p>
         <h1 id="hero-h">${efTitle(p)}</h1>
-        <dl class="pdp__facts"><div><dt>Ёмкость</dt><dd>${p.capacity}</dd></div><div><dt>Мощность выхода</dt><dd>${p.power}</dd></div><div><dt>При нагрузке 500 Вт</dt><dd>${500 > p.w ? 'не потянет' : hoursText(p.wh, 500, p.upTo)}</dd></div></dl>
-        <p class="pdp__price">${kgs(p.price_kgs)}</p>
+        <dl class="pdp__facts"><div><dt>Ёмкость</dt><dd>${p.capacity}</dd></div><div><dt>Мощность выхода</dt><dd>${p.power}</dd></div><div><dt>${p.upTo ? 'Один блок при 500 Вт' : 'При нагрузке 500 Вт'}</dt><dd>${500 > p.w ? 'не потянет' : hoursText(efBaseWh(p), 500, false)}</dd></div></dl>
+        ${bundles.length > 1 ? `<fieldset class="pdp__bundles" data-bundles data-model="${esc(efTitle(p))}" data-wa="${WA_URL}"><legend class="t-label">Комплектация</legend>${bundles.map((b, i) => `<label class="pdp__bundle"><input type="radio" name="bundle" value="${i}" data-price="${kgs(b.price_kgs)}" data-name="${esc(b.name)}"${i === 0 ? ' checked' : ''}><span>${b.name}</span><b>${kgs(b.price_kgs)}</b></label>`).join('')}</fieldset>` : ''}
+        <p class="pdp__price" data-bundle-price>${kgs(p.price_kgs)}</p>
         <p class="t-small muted">Цена ориентировочная, точную и наличие подтвердим в WhatsApp.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${wa}" target="_blank" rel="noopener">Заказать в WhatsApp</a><a class="btn btn--secondary" href="../podbor.html">Подобрать под приборы</a></div>
+        <div class="btn-row"><a class="btn btn--primary" data-bundle-wa href="${wa}" target="_blank" rel="noopener">Заказать в WhatsApp</a><a class="btn btn--secondary" href="../podbor.html">Подобрать под приборы</a></div>
       </div>
     </div></div>
   </section>
 
-${life[0] ? photoBanner({ p, ph: life[0], pre, id: 'b-life', h: `${efTitle(p)} в деле`, line: `${p.capacity} и выход ${p.power}: дом, дача, поездки.`, links: `<a class="link" href="#runtime">Сколько проработает</a><a class="link" href="${wa}" target="_blank" rel="noopener">Заказать</a>` }) : ''}
+${life[0] ? photoBanner({ p, ph: life[0], pre, id: 'b-life', h: ben[0] ? ben[0].h : `${efTitle(p)} в деле`, line: ben[0] ? ben[0].p : `${p.capacity} и выход ${p.power}: дом, дача, поездки.`, links: `<a class="link" href="#runtime">Сколько проработает</a><a class="link" href="${wa}" target="_blank" rel="noopener">Заказать</a>` }) : ''}
+
+${ben.length > 1 ? `  <section class="section" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="why-h">Чем хорош ${efTitle(p)}</h2></div>
+      <div class="grid grid--top">
+${(() => { const bl = ben.slice(life[0] ? 1 : 0).slice(0, 3); return bl.map((b, i) => { const ph = benPics[i % benPics.length]; return `        <div class="ben span-${bl.length === 2 ? 6 : 4}">
+          <div class="ben__pic${ph.role === 'pack' ? ' ben__pic--pack' : ''}">${efImg(p, ph, pre, ph.role === 'pack' ? 'ben__cut' : 'ben__img', '(max-width: 639px) 100vw, 440px')}</div>
+          <h3>${b.h}</h3><p>${b.p}</p>
+        </div>`; }).join('\n'); })()}
+      </div>
+    </div>
+  </section>` : ''}
 
   <section class="section" id="runtime" aria-labelledby="runtime-h">
     <div class="wrap">
@@ -890,6 +913,7 @@ ${life[0] ? photoBanner({ p, ph: life[0], pre, id: 'b-life', h: `${efTitle(p)} �
             <tr><th scope="row">Серия</th><td>${L.word}</td></tr>
             <tr><th scope="row">Ёмкость</th><td>${p.capacity}</td></tr>
             <tr><th scope="row">Мощность выхода</th><td>${p.power}</td></tr>
+            ${(X.specs || []).map((s) => `<tr><th scope="row">${s.k}</th><td>${s.v}</td></tr>`).join('')}
             <tr><th scope="row">Сеть</th><td>230 В, европейская версия</td></tr>
             <tr><th scope="row">Цена</th><td>${kgs(p.price_kgs)}, ориентировочно</td></tr>
           </tbody></table>
@@ -948,6 +972,44 @@ const FAQ_COMMON = [
   ['Сколько часов проработает станция?', 'Примерно ёмкость, делённая на нагрузку: 1 024 Вт·ч при нагрузке 500 Вт — около 2 часов. На странице каждой модели есть таблица для 100 Вт, 500 Вт, 1 кВт и 2 кВт.'],
 ];
 
+
+// «Что такое накопитель и как он работает» (как объяснение в категориях EcoFlow)
+function explainSection({ id, pre, imgHtml }) {
+  return `  <section class="section" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="${id}-h">Что такое накопитель и как он работает</h2>
+          <p class="t-lead">Это большая аккумуляторная батарея со встроенным инвертором: она запасает электричество и отдаёт его в обычные розетки 220 В.</p>
+          <ol class="steps">
+            <li><span class="steps__n">1</span><div><h3>Копит энергию</h3><p>Заряжается от сети, пока свет есть, от солнечных панелей или от автомобиля.</p></div></li>
+            <li><span class="steps__n">2</span><div><h3>Отдаёт её приборам</h3><p>Когда сети нет, холодильник, свет, роутер и котёл работают от батареи.</p></div></li>
+            <li><span class="steps__n">3</span><div><h3>Растёт вместе с вами</h3><p>У многих моделей можно добавить батареи и увеличить запас.</p></div></li>
+          </ol>
+        </div>
+        <div class="span-6 start-7 pic">${imgHtml}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// подборка «большое фото + 4 модели» (как collection snapshots на главной EcoFlow)
+function collectionBlock({ id, h, line, photo, items, link }) {
+  return `  <section class="section coll" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <a class="coll__hero span-6 m-zoom" href="${link}">
+          ${photo}
+          <span class="coll__text"><h2 id="${id}-h">${h}</h2><span>${line}</span></span>
+        </a>
+        <div class="span-6 coll__grid">
+${items.join('\n')}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 // ---------- каталог Marstek в стиле магазина ----------
 function mkCatalog() {
   const pre = '';
@@ -1005,6 +1067,8 @@ ${sec('balcony', 'Батареи для квартиры и балкона: вк
   </section>
 
 ${sec('camping', 'Переносные станции с розетками на корпусе для дачи и поездок. Часы — при нагрузке 100 Вт.')}
+
+${explainSection({ id: 'how', pre, imgHtml: `<img class="cut" data-big src="img/v6000-1.webp" alt="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Marstek V6000">` })}
 
 ${compareTable({ id: 'compare', h: 'Сравнение 13 моделей Marstek', rows })}
 
