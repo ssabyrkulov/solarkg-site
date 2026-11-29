@@ -1,30 +1,47 @@
-// Калькулятор подбора накопителя Marstek (главная, #podbor).
+// Подбор накопителя Marstek (podbor.html): шаг 1 — где, шаг 2 — приборы, результат ниже обновляется сразу.
 // Данные о моделях пишет tools/build.mjs в <script id="calc-data">. Расчёт примерный:
 // доступно 90% ёмкости, все отмеченные приборы могут работать одновременно.
 (() => {
-  const root = document.querySelector('[data-calc]');
+  const form = document.querySelector('[data-calc]');
   const dataEl = document.getElementById('calc-data');
-  if (!root || !dataEl) return;
+  if (!form || !dataEl) return;
   const D = JSON.parse(dataEl.textContent);
   const USABLE = 0.9;
-  const form = root.querySelector('form');
-  const $ = (s) => root.querySelector(s);
-  const fmt = (n, d = 0) => n.toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+  const $ = (s) => document.querySelector(s);
+  const set = (s, v) => { for (const el of document.querySelectorAll(s)) el.textContent = v; };
+  const fmt = (n, d = 0) => n.toLocaleString('ru-RU', { maximumFractionDigits: d });
   const energy = (wh) => (wh >= 1000 ? `${fmt(wh / 1000, 1)} кВт·ч` : `${fmt(wh)} Вт·ч`);
   const power = (w) => (w >= 1000 ? `${fmt(w / 1000, 1)} кВт` : `${fmt(w)} Вт`);
   const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return a; if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return b; return c; };
 
-  function scenario() { return D.scenarios.find((s) => s.id === form.elements.scenario.value) || D.scenarios[0]; }
+  // ---- шаги: без скрипта видны все, со скриптом по одному
+  const steps = [...form.querySelectorAll('[data-step]')];
+  const bars = [...form.querySelectorAll('[data-bar]')];
+  function go(n, focus) {
+    steps.forEach((s) => { s.hidden = +s.dataset.step !== n; });
+    bars.forEach((b) => b.classList.toggle('is-on', +b.dataset.bar <= n));
+    if (focus) { const h = steps[n - 1].querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } form.scrollIntoView({ block: 'start' }); }
+  }
+  form.addEventListener('click', (e) => {
+    const cur = +(steps.find((s) => !s.hidden) || steps[0]).dataset.step;
+    if (e.target.closest('[data-next]')) {
+      if (cur < steps.length) go(cur + 1, true);
+      else { bars.forEach((b) => b.classList.add('is-on')); document.getElementById('result').scrollIntoView({ block: 'start' }); }
+    }
+    if (e.target.closest('[data-back]')) go(Math.max(1, cur - 1), true);
+  });
+  const restart = $('[data-restart]');
+  if (restart) restart.addEventListener('click', () => go(2, false));
 
+  const scenario = () => D.scenarios.find((s) => s.id === form.elements.scenario.value) || D.scenarios[0];
   function setScenario(id) {
     const s = D.scenarios.find((x) => x.id === id); if (!s) return;
     form.querySelector(`input[name="scenario"][value="${id}"]`).checked = true;
     for (const box of form.querySelectorAll('input[name="ap"]')) box.checked = s.on.includes(box.value);
     update();
   }
-
   function selected() {
-    return [...root.querySelectorAll('.calc__row')].filter((r) => r.querySelector('input[name="ap"]').checked).map((r) => {
+    return [...form.querySelectorAll('.calc__row')].filter((r) => r.querySelector('input[name="ap"]').checked).map((r) => {
       const ap = D.appliances.find((a) => a.id === r.dataset.ap);
       const w = Math.max(0, parseFloat(r.querySelector('[data-w]').value.replace(',', '.')) || 0);
       const h = Math.min(24, Math.max(0, parseFloat(r.querySelector('[data-h]').value.replace(',', '.')) || 0));
@@ -33,7 +50,7 @@
   }
 
   function update() {
-    for (const r of root.querySelectorAll('.calc__row')) r.classList.toggle('is-on', r.querySelector('input[name="ap"]').checked);
+    for (const r of form.querySelectorAll('.calc__row')) r.classList.toggle('is-on', r.querySelector('input[name="ap"]').checked);
     const s = scenario();
     const items = selected();
     const need = items.reduce((t, a) => t + a.w * a.h, 0);   // Вт·ч в сутки
@@ -43,43 +60,46 @@
     const best = fits[0] || null;
     const shown = best || pool.filter((m) => m.w >= peak).pop() || pool[pool.length - 1];
 
-    $('[data-r-need]').textContent = need ? energy(need) : '—';
-    $('[data-r-peak]').textContent = peak ? power(peak) : '—';
-    const img = $('[data-r-img]');
+    set('[data-r-need]', need ? energy(need) : '—');
+    set('[data-r-need2]', need ? energy(need) : '—');
+    set('[data-r-peak]', peak ? power(peak) : '—');
     if (shown) {
-      if (img.getAttribute('src') !== shown.img) { img.src = shown.img; img.alt = shown.alt; }
-      $('[data-r-name]').innerHTML = `<a href="${shown.url}">${shown.name}</a>`;
-      $('[data-r-model]').textContent = `${shown.capacity} · ${shown.power}`;
+      const img = $('[data-r-img]');
+      if (img && img.getAttribute('src') !== shown.img) { img.src = shown.img; img.alt = shown.alt; img.removeAttribute('width'); img.removeAttribute('height'); }
+      set('[data-r-name]', shown.name);
+      set('[data-r-cap]', shown.capacity);
+      set('[data-r-pow]', shown.power);
+      const u = $('[data-r-url]'); if (u) u.href = shown.url;
     }
-    const hoursEl = $('[data-r-hours]');
+    const unit = $('.calc__unit');
     if (!items.length || !need) {
-      $('[data-r-label]').textContent = 'Отметьте приборы';
-      hoursEl.textContent = '—';
+      set('[data-r-label]', 'Отметьте приборы на шаге 2');
+      set('[data-r-hours]', '—');
     } else if (best) {
       const hours = Math.floor((best.wh * USABLE) / (need / 24));
-      $('[data-r-label]').textContent = best.upTo ? 'Подходит (в полной комплектации)' : 'Подходит';
-      hoursEl.textContent = hours > 99 ? '99+' : fmt(hours);
-      $('.calc__unit').textContent = `${plural(Math.min(hours, 99), 'час', 'часа', 'часов')} работы ваших приборов`;
+      set('[data-r-label]', best.upTo ? 'Рекомендуем, в полной комплектации' : 'Рекомендуем');
+      set('[data-r-hours]', hours > 99 ? '99+' : fmt(hours));
+      if (unit) unit.textContent = `${plural(Math.min(hours, 99), 'час', 'часа', 'часов')} работы ваших приборов`;
     } else {
-      $('[data-r-label]').textContent = 'Нужна система побольше';
-      hoursEl.textContent = shown ? fmt(Math.floor((shown.wh * USABLE) / (need / 24))) : '—';
-      $('.calc__unit').textContent = 'часов от самой большой модели. Соберём систему из нескольких блоков или с панелями';
+      set('[data-r-label]', 'Нужна система побольше');
+      set('[data-r-hours]', shown ? fmt(Math.floor((shown.wh * USABLE) / (need / 24))) : '—');
+      if (unit) unit.textContent = 'часов от самой большой модели. Соберём систему из нескольких блоков или с панелями';
     }
     const alts = fits.slice(1, 3);
-    $('[data-r-more]').innerHTML = alts.length ? `Ещё подойдут: ${alts.map((m) => `<a href="${m.url}">${m.name}</a>`).join(', ')}` : '';
+    const more = $('[data-r-more]');
+    if (more) more.innerHTML = alts.length ? `Ещё подойдут: ${alts.map((m) => `<a href="${m.url}">${m.name}</a>`).join(', ')}` : '';
 
     const list = items.map((a) => `${a.name} ${fmt(a.w)} Вт × ${fmt(a.h, 1)} ч`).join('; ');
     const text = `Здравствуйте! Подбор на сайте Solar.kg. Где: ${s.word}. Приборы: ${list || 'не выбраны'}. ` +
       `В сутки ${need ? energy(need) : '—'}, всё сразу ${peak ? power(peak) : '—'}. ` +
       `${best ? `Подходит: ${best.name}.` : 'Нужна система побольше.'} Хочу узнать цену.`;
-    $('[data-r-wa]').href = `${D.wa}?text=${encodeURIComponent(text)}`;
+    const wa = $('[data-r-wa]'); if (wa) wa.href = `${D.wa}?text=${encodeURIComponent(text)}`;
   }
 
   form.addEventListener('input', update);
   form.addEventListener('change', (e) => { if (e.target.name === 'scenario') setScenario(e.target.value); else update(); });
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-scenario]');
-    if (a) setScenario(a.dataset.scenario);
-  });
-  update();
+
+  const fromUrl = new URLSearchParams(location.search).get('s');
+  if (fromUrl && D.scenarios.some((s) => s.id === fromUrl)) { setScenario(fromUrl); go(2, false); }
+  else { update(); go(1, false); }
 })();

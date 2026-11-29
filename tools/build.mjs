@@ -161,7 +161,7 @@ ${cards}
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="${current === 'index' ? '' : pre + 'index.html'}#podbor">Подбор</a></div>
+      <div class="nav__item"><a class="nav__link" href="${pre}podbor.html"${cur('podbor')}>Подбор</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Контакты</a></div>
     </nav>
     <div class="nav__actions">
@@ -208,12 +208,11 @@ function footer({ pre }) {
   return `<!-- @footer: общий блок, пишет tools/build.mjs -->
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
+    <div class="closing__cta">
       <div class="section-head--split">
         <div><h2 id="close-h">Цена на накопитель Marstek</h2><p class="t-lead">Поставка в Бишкек от официального представителя.</p></div>
-        <a class="btn btn--primary" href="#request">Запросить цену${arrow}</a>
+        <a class="btn btn--primary" href="${WA_URL}" target="_blank" rel="noopener">Написать в WhatsApp${arrow}</a>
       </div>
-      <div class="close__media"><img src="${pre}img/m1200-inside.jpg" alt="Станция Marstek в разрезе: платы, конденсаторы и батарейные ячейки внутри корпуса" loading="lazy" data-source="client" data-subject="внутреннее устройство станции Marstek"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -296,7 +295,7 @@ ${by(l).map((p) => item(p, pre)).join('\n')}
   </section>`;
   };
   return `${head({ pre, title: 'Каталог накопителей Marstek: 13 моделей | Solar.kg', desc: 'Каталог Solar.kg: 13 накопителей энергии Marstek для дома, балкона и кемпинга. Ёмкость, мощность и сколько часов проработает техника. Цена по запросу.', moment: 'iris-opens' })}
-<body class="page-catalog">
+<body class="page-catalog store">
 <!-- type: product · site-kind tech · kind tech
      deal (как на главной): palette steel-orange, type geist, hero product, nav-cards, footer-dark, close-photo,
      rhythm dark-band, buttons solid, mark arc
@@ -304,7 +303,7 @@ ${by(l).map((p) => item(p, pre)).join('\n')}
 ${nav({ pre, current: 'catalog' })}
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--product hero--banner ground-surface" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
@@ -446,8 +445,8 @@ ${scripts(pre)}`;
 }
 
 
-// ---------- главная ----------
-// приборы для калькулятора: типовая мощность и часы в сутки (примерные, человек может поправить)
+// ---------- главная и подбор (плотная вёрстка магазина, решение владельца) ----------
+// приборы для подбора: типовая мощность и часы в сутки (примерные, человек может поправить)
 const APPLIANCES = [
   ['fridge', 'Холодильник', 150, 8], ['boiler', 'Котёл (насос)', 100, 24], ['light', 'Свет, 6 LED-ламп', 60, 6],
   ['router', 'Роутер и камеры', 30, 24], ['tv', 'Телевизор', 100, 4], ['laptop', 'Ноутбук', 60, 6],
@@ -456,110 +455,65 @@ const APPLIANCES = [
   ['cash', 'Касса и терминал', 50, 12], ['carfridge', 'Автохолодильник', 60, 8], ['tools', 'Электроинструмент', 1000, 1],
 ];
 const SCENARIOS = [
-  { id: 'home', word: 'Дом', lines: ['home', 'balcony'], on: ['fridge', 'boiler', 'light', 'router', 'tv'] },
-  { id: 'dacha', word: 'Дача', lines: ['balcony', 'camping', 'home'], on: ['fridge', 'light', 'pump', 'phones'] },
-  { id: 'biz', word: 'Бизнес', lines: ['home'], on: ['showcase', 'cash', 'light', 'router'] },
-  { id: 'camp', word: 'Кемпинг', lines: ['camping'], on: ['carfridge', 'phones', 'light', 'laptop'] },
+  { id: 'home', word: 'Дом', photo: 'v6000', line: 'Холодильник, котёл и роутер работают при отключениях.', lines: ['home', 'balcony'], on: ['fridge', 'boiler', 'light', 'router', 'tv'] },
+  { id: 'dacha', word: 'Дача', photo: 'venus-e-max', line: 'Свет, насос и зарядка там, где сеть слабая.', lines: ['balcony', 'camping', 'home'], on: ['fridge', 'light', 'pump', 'phones'] },
+  { id: 'biz', word: 'Бизнес', photo: 'venus-g', line: 'Касса, витрина и камеры не встают.', lines: ['home'], on: ['showcase', 'cash', 'light', 'router'] },
+  { id: 'camp', word: 'Кемпинг', photo: 'm2200', line: 'Розетка на 2 400 Вт в багажнике.', lines: ['camping'], on: ['carfridge', 'phones', 'light', 'laptop'] },
 ];
+const POPULAR = ['v6000', 'venus-x', 'venus-g', 'venus-e-4', 'venus-e-max', 'venus-d', 'm2200', 'm1200'];
 
 function calcData(pre) {
   return {
     wa: WA_URL,
-    scenarios: SCENARIOS,
+    scenarios: SCENARIOS.map(({ id, word, lines, on }) => ({ id, word, lines, on })),
     appliances: APPLIANCES.map(([id, name, w, h]) => ({ id, name, w, h })),
     models: products.filter((p) => capWh(p)).map((p) => ({
       id: p.id, name: `Marstek ${p.name}`, line: p.line, wh: capWh(p).wh, upTo: capWh(p).upTo, w: powW(p),
-      capacity: p.capacity, power: p.power, url: modelUrl(pre, p), img: `${pre}img/${(IMG[PHOTOS[p.id][0][0]].sm || {}).file || PHOTOS[p.id][0][0]}`,
-      alt: PHOTOS[p.id][0][1],
+      capacity: p.capacity, power: p.power, url: modelUrl(pre, p), img: `${pre}img/${PHOTOS[p.id][0][0]}`, alt: PHOTOS[p.id][0][1],
     })),
   };
 }
 
-function calcSection() {
-  const sc = SCENARIOS.map((s, i) => `<label class="calc__seg-item"><input type="radio" name="scenario" value="${s.id}"${i === 0 ? ' checked' : ''}><span>${s.word}</span></label>`).join('');
-  const rows = APPLIANCES.map(([id, name, w, h]) => `
-            <li class="calc__row" data-ap="${id}">
-              <label class="calc__name"><input type="checkbox" name="ap" value="${id}"${SCENARIOS[0].on.includes(id) ? ' checked' : ''}><span>${name}</span></label>
-              <label class="calc__num"><span class="sr-only">${name}: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="${w}" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">${name}: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="${h}" data-h><span aria-hidden="true">ч</span></label>
-            </li>`).join('');
-  return `  <section class="section" id="podbor" aria-labelledby="podbor-h" style="--h:1;--hm:2">
-    <div class="wrap">
-      <div class="section-head"><h2 id="podbor-h">Подберите накопитель Marstek за минуту</h2></div>
-      <div class="grid grid--top calc" data-calc>
-        <form class="calc__form span-7" aria-label="Подбор накопителя" onsubmit="return false">
-          <fieldset class="calc__seg"><legend class="t-label">Где нужен свет</legend>${sc}</fieldset>
-          <fieldset class="calc__aps"><legend class="t-label">Что подключаете <span class="muted">(мощность примерная, её можно поправить)</span></legend>
-          <ul class="calc__list">${rows}
-          </ul></fieldset>
-        </form>
-        <div class="calc__result span-5 start-8" aria-live="polite">
-          <div class="calc__card">
-            <div class="calc__top">
-              <div class="calc__pic"><img data-r-img src="" alt="" width="420" height="420"></div>
-              <div><p class="t-label" data-r-label>Подходит</p><p class="calc__model" data-r-name>—</p></div>
-            </div>
-            <p class="calc__big"><span data-r-hours>—</span> <span class="calc__unit">часов работы ваших приборов</span></p>
-            <dl class="calc__facts">
-              <div><dt>Нужно в сутки</dt><dd data-r-need>—</dd></div>
-              <div><dt>Всё сразу</dt><dd data-r-peak>—</dd></div>
-              <div><dt>У модели</dt><dd data-r-model>—</dd></div>
-            </dl>
-            <p class="calc__more" data-r-more></p>
-            <div class="btn-row"><a class="btn btn--primary" data-r-wa href="${WA_URL}" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a></div>
-            <p class="t-small muted">Расчёт примерный: 90% ёмкости, без учёта пусковых токов. Цена по запросу.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>`;
+// карточка модели в сетке магазина
+function productTile(p, pre) {
+  const [img, alt] = PHOTOS[p.id][0];
+  return `        <a class="tile ptile span-3" href="${modelUrl(pre, p)}">
+          <div class="tile__media"><img class="tile__cut" data-big src="${pre}img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
+          <div class="tile__head"><h3>${title(p)}</h3></div>
+          <p class="tile__facts">${metaLine(p)}</p>
+          <p class="ptile__price">Цена по запросу</p>
+        </a>`;
 }
 
 function homePage() {
   const pre = '';
-  const sc = [
-    ['home', 'v6000', 'Дом', 'Отключили свет, а холодильник, котёл и роутер работают дальше.', 'Подобрать для дома'],
-    ['dacha', 'venus-e-max', 'Дача', 'Свет, насос и зарядка телефонов там, где сеть слабая или её нет.', 'Подобрать для дачи'],
-    ['biz', 'venus-g', 'Бизнес', 'Касса, витрина с продуктами и камеры не встают при отключении.', 'Подобрать для бизнеса'],
-    ['camp', 'm2200', 'Кемпинг', 'Розетка на 2 400 Вт в багажнике: свет, автохолодильник, ноутбук.', 'Подобрать для кемпинга'],
-  ].map(([s, id, word, line, cta]) => {
-    const [img, alt] = PHOTOS[id][0];
-    return `        <a class="card card--row card--open span-3" href="#podbor" data-scenario="${s}">
-          <div class="m-zoom"><img class="cut frame__img" src="img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
-          <h3>${word}</h3>
-          <p>${line}</p>
-          <span class="link">${cta}</span>
+  const uses = SCENARIOS.map((s, i) => {
+    const [img, alt] = PHOTOS[s.photo][0];
+    return `        <a class="use use--${i === 0 ? 'big' : 'small'}" href="podbor.html?s=${s.id}">
+          <img class="use__img" src="img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}">
+          <span class="use__text"><h3>${s.word}</h3><span>${s.line}</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
         </a>`;
   }).join('\n');
-  const lineCards = Object.values(LINES).map((L) => {
-    const first = products.find((p) => LINES[p.line] === L);
-    const n = products.filter((p) => LINES[p.line] === L).length;
-    const [img, alt] = PHOTOS[first.id][PHOTOS[first.id].length > 1 ? 1 : 0];
-    return `        <a class="tile tile--portrait span-4" href="catalog.html#${L.id}">
-          <div class="tile__media"><img class="tile__cut" data-big src="img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
-          <div class="tile__head"><h3>${L.h2}</h3></div>
-          <p class="tile__facts">${n} ${plural(n, 'модель', 'модели', 'моделей')} · ${L.menu.toLowerCase()}</p>
-        </a>`;
-  }).join('\n');
-  return `${head({ pre, title: 'Solar.kg: накопители энергии Marstek в Бишкеке', desc: 'Накопители Marstek для дома, дачи, бизнеса и кемпинга. Подберите модель под свои приборы за минуту и получите расчёт в WhatsApp. Официальный представитель в Кыргызстане.', moment: 'iris-opens' })
-}
-<body class="page-index">
+  const popular = POPULAR.map((id) => productTile(products.find((p) => p.id === id), pre)).join('\n');
+  return `${head({ pre, title: 'Solar.kg: накопители энергии Marstek в Бишкеке', desc: 'Накопители Marstek для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp. Официальный представитель в Кыргызстане.', moment: 'iris-opens' })}
+<body class="page-index store">
 <!-- type: product · site-kind tech · kind tech
-     deal: palette steel-orange, type geist (the first pairing has no Cyrillic), hero product, nav-cards, footer-dark,
-     close-photo, rhythm dark-band, buttons solid, mark arc
-     moments: iris-opens in #flow (the dark band)
+     deal: palette steel-orange, type geist, hero product (dark banner), nav-cards, footer-dark, rhythm dark-band, buttons solid, mark arc
+     layout: плотная вёрстка магазина по образцу EcoFlow (решение владельца): секции по содержимому, не в экран
+     moments: iris-opens in #pick (the dark band)
      client slots to come: photographs and videos of real installations (дом, дача, бизнес) -->
-${nav({ pre, current: 'index', action: ['#podbor', 'Подобрать <span class="nav-x">станцию</span>'] })}
+${nav({ pre, current: 'index', action: ['podbor.html', 'Подобрать <span class="nav-x">станцию</span>'] })}
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--product hero--banner ground-surface" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
           <h1 id="hero-h">Marstek: свет дома без перебоев</h1>
-          <p class="hero__lead">Накопители энергии для дома, дачи и бизнеса в Бишкеке. 13 моделей от 1 030 Вт·ч до 30 кВт·ч: подберите свою за минуту.</p>
+          <p class="hero__lead">Накопители энергии для дома, дачи и бизнеса в Бишкеке. 13 моделей от 1 030 Вт·ч до 30 кВт·ч.</p>
         </div>
-        <div class="btn-row"><a class="btn btn--primary" href="#podbor">Подобрать станцию</a><a class="btn btn--secondary" href="catalog.html">Смотреть каталог</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="catalog.html">Смотреть каталог</a></div>
       </div>
       <div class="hero__stage">
         <picture><source media="(max-width:639px)" srcset="img/lineup-s.webp"><img class="cut" src="img/lineup.webp" alt="Шесть накопителей Marstek в ряд: VENUS E Mini, VENUS E 4.0, VENUS E Max, V6000, MERCURY M2200 и V500" fetchpriority="high" data-source="client" data-subject="линейка накопителей Marstek"></picture>
@@ -567,58 +521,129 @@ ${nav({ pre, current: 'index', action: ['#podbor', 'Подобрать <span cla
     </div></div>
   </section>
 
-  <section class="section" id="scenarios" aria-labelledby="scenarios-h" style="--h:1;--hm:2">
+  <section class="section" id="use" aria-labelledby="use-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="scenarios-h">Где пригодится накопитель Marstek. <span class="muted">Выберите свой случай, остальное посчитаем.</span></h2></div>
-      <div class="grid grid--top">
-${sc}
+      <div class="section-head section-head--row"><h2 id="use-h">Накопитель Marstek для любой задачи</h2><a class="link" href="podbor.html">Подобрать за минуту</a></div>
+      <div class="uses">
+${uses}
       </div>
     </div>
   </section>
 
-${calcSection()}
-
-  <section class="section ground-inverse" id="flow" aria-labelledby="flow-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}' style="--h:1;--hm:1">
+  <section class="section ground-inverse" id="pick" aria-labelledby="pick-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
-      <div class="section-head"><h2 id="flow-h">Как работает накопитель Marstek</h2></div>
-      <div class="grid grid--top">
-        <ol class="steps span-6">
-          <li><span class="steps__n">1</span><div><h3>Копит энергию</h3><p>Заряжается от сети, пока свет есть, или от солнечных панелей.</p></div></li>
-          <li><span class="steps__n">2</span><div><h3>Держит дом</h3><p>Когда сеть пропадает, приборы работают от батареи.</p></div></li>
-          <li><span class="steps__n">3</span><div><h3>Растёт вместе с вами</h3><p>VENUS G и VENUS D наращиваются блоками: до 30 и 15,36 кВт·ч.</p></div></li>
-        </ol>
-        <div class="span-6 start-7 pic"><img class="cut" data-big src="img/v6000-2.webp" alt="Marstek V6000 спереди на регулируемых ножках" loading="lazy" data-source="client" data-subject="Marstek V6000 спереди"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="lines" aria-labelledby="lines-h" style="--h:1;--hm:2">
-    <div class="wrap">
-      <div class="section-head section-head--row"><h2 id="lines-h">Три линейки, 13 моделей Marstek</h2><a class="link" href="catalog.html">Весь каталог</a></div>
-      <div class="grid grid--top">
-${lineCards}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="work" aria-labelledby="work-h" style="--h:1;--hm:1">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-7 stack-4">
-          <h2 id="work-h">Как Solar.kg ставит накопитель за 4 шага</h2>
-          <ol class="rows work__rows">
-            <li><span class="rows__name">1. Подбор</span><p>В калькуляторе выше или в WhatsApp: что подключаете и на сколько часов.</p></li>
-            <li><span class="rows__name">2. Расчёт</span><p>Модель, комплект и цена под вашу задачу.</p></li>
-            <li><span class="rows__name">3. Установка</span><p>Привозим и подключаем. Ставим и солнечные станции.</p></li>
-            <li><span class="rows__name">4. Связь</span><p>Остаёмся на связи в WhatsApp после установки.</p></li>
-          </ol>
+      <div class="grid grid--middle">
+        <div class="span-6 stack-4">
+          <h2 id="pick-h">Подбор Marstek за 3 шага</h2>
+          <p class="t-lead">Отметьте, что должно работать без сети. Покажем подходящую модель и сколько часов она продержит ваши приборы.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a></div>
         </div>
-        <div class="span-5 start-8 pic"><img class="cut" data-big src="img/v6000-4.webp" alt="Marstek V6000 сбоку: стеклянная панель и алюминиевый корпус" loading="lazy" data-source="client" data-subject="Marstek V6000 сбоку"></div>
+        <ol class="pick__steps span-6 start-7">
+          <li><span class="steps__n">1</span><b>Где</b><span>дом, дача, бизнес или кемпинг</span></li>
+          <li><span class="steps__n">2</span><b>Приборы</b><span>холодильник, котёл, свет и другие</span></li>
+          <li><span class="steps__n">3</span><b>Результат</b><span>модель, часы работы, расчёт в WhatsApp</span></li>
+        </ol>
       </div>
     </div>
   </section>
 
-${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.', wide: true })}
+  <section class="section" id="popular" aria-labelledby="popular-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="popular-h">Популярные модели Marstek</h2><a class="link" href="catalog.html">Все 13 моделей</a></div>
+      <div class="grid grid--top">
+${popular}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="why-h">Почему Solar.kg: 4 причины</h2></div>
+      <ul class="why">
+        <li><b>Официальный представитель</b><span>Marstek и Blue Carbon в Кыргызстане</span></li>
+        <li><b>Дистрибьютор Deye</b><span>инверторы для солнечных станций</span></li>
+        <li><b>Установка под ключ</b><span>ставим накопители и солнечные станции</span></li>
+        <li><b>Расчёт в WhatsApp</b><span>модель и цена под ваши приборы</span></li>
+      </ul>
+    </div>
+  </section>
+
+${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.' })}
+</main>
+
+${footer({ pre })}
+
+${scripts(pre)}`;
+}
+
+function podborPage() {
+  const pre = '';
+  const sc = SCENARIOS.map((s, i) => {
+    const [img, alt] = PHOTOS[s.photo][0];
+    return `<label class="pk"><input type="radio" name="scenario" value="${s.id}"${i === 0 ? ' checked' : ''}><span class="pk__media"><img src="img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></span><span class="pk__name">${s.word}</span><span class="pk__line">${s.line}</span></label>`;
+  }).join('\n            ');
+  const rows = APPLIANCES.map(([id, name, w, h]) => `
+              <li class="calc__row" data-ap="${id}">
+                <label class="calc__name"><input type="checkbox" name="ap" value="${id}"${SCENARIOS[0].on.includes(id) ? ' checked' : ''}><span>${name}</span></label>
+                <label class="calc__num"><span class="sr-only">${name}: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="${w}" data-w><span aria-hidden="true">Вт</span></label>
+                <label class="calc__num"><span class="sr-only">${name}: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="${h}" data-h><span aria-hidden="true">ч</span></label>
+              </li>`).join('');
+  return `${head({ pre, title: 'Подбор накопителя Marstek за 3 шага | Solar.kg', desc: 'Отметьте приборы, которые должны работать без сети: подберём накопитель Marstek и посчитаем, на сколько часов его хватит. Расчёт в WhatsApp.', moment: 'iris-opens' })}
+<body class="page-podbor store">
+<!-- type: product · site-kind tech · kind tech
+     deal: palette steel-orange, type geist, nav-cards, footer-dark, buttons solid, mark arc
+     layout: пошаговый подбор по образцу EcoFlow (решение владельца)
+     moments: iris-opens on the result (#result, the dark band) -->
+${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат'] })}
+
+<main id="top">
+  <section class="section calc-page" id="podbor" aria-labelledby="podbor-h">
+    <div class="wrap">
+      <div class="section-head"><h1 id="podbor-h">Подбор накопителя Marstek за 3 шага</h1></div>
+      <form class="wiz" data-calc aria-label="Подбор накопителя" onsubmit="return false">
+        <ol class="wiz__bar" aria-label="Шаги"><li data-bar="1" class="is-on">Где</li><li data-bar="2">Приборы</li><li data-bar="3">Результат</li></ol>
+
+        <fieldset class="wiz__step" data-step="1">
+          <legend><h2>Где нужен свет?</h2></legend>
+          <div class="pks">
+            ${sc}
+          </div>
+          <div class="wiz__nav"><button class="btn btn--primary" type="button" data-next>Дальше: приборы</button></div>
+        </fieldset>
+
+        <fieldset class="wiz__step" data-step="2">
+          <legend><h2>Что подключаете?</h2></legend>
+          <p class="muted">Мощность и часы в сутки примерные, их можно поправить.</p>
+          <ul class="calc__list">${rows}
+          </ul>
+          <div class="wiz__sum" aria-live="polite">В сутки: <b data-r-need>…</b> · Всё сразу: <b data-r-peak>…</b></div>
+          <div class="wiz__nav"><button class="btn btn--secondary" type="button" data-back>Назад</button><button class="btn btn--primary" type="button" data-next>Показать результат</button></div>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="result" aria-labelledby="result-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid grid--middle res" aria-live="polite">
+        <div class="span-5 res__pic"><img data-r-img src="img/venus-x-1.webp" alt="Накопитель Marstek VENUS X: чёрная панель и серебристый торец" width="571" height="1200"></div>
+        <div class="span-7 start-6 stack-4">
+          <p class="t-label res__tag" data-r-label>Рекомендуем</p>
+          <h2 id="result-h" data-r-name>Marstek VENUS X</h2>
+          <p class="res__big"><span data-r-hours>…</span> <span class="calc__unit">часов работы ваших приборов</span></p>
+          <dl class="res__facts">
+            <div><dt>Ёмкость</dt><dd data-r-cap>…</dd></div>
+            <div><dt>Мощность</dt><dd data-r-pow>…</dd></div>
+            <div><dt>Нужно в сутки</dt><dd data-r-need2>…</dd></div>
+            <div><dt>Цена</dt><dd>по запросу</dd></div>
+          </dl>
+          <p class="res__more" data-r-more></p>
+          <div class="btn-row"><a class="btn btn--primary" data-r-wa href="${WA_URL}" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a><a class="btn btn--secondary" data-r-url href="models/venus-x.html">О модели</a></div>
+          <p class="t-small muted">Расчёт примерный: 90% ёмкости, без пусковых токов. <a href="#podbor" data-restart>Изменить приборы</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 ${footer({ pre })}
@@ -627,7 +652,6 @@ ${footer({ pre })}
 <script src="calc.js" defer></script>
 ${scripts(pre)}`;
 }
-
 // ---------- фото: width/height и srcset (data/images.json пишет tools/images.py) ----------
 const IMG = JSON.parse(fs.readFileSync(path.join(root, 'data/images.json'), 'utf8'));
 function imgPass(html) {
@@ -662,3 +686,4 @@ if (missing.length) console.log('нет фото, страница не сдел
 
 // главная тоже собирается здесь целиком
 write('index.html', homePage());
+write('podbor.html', podborPage());

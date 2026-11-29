@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Solar.kg: накопители энергии Marstek в Бишкеке</title>
-<meta name="description" content="Накопители Marstek для дома, дачи, бизнеса и кемпинга. Подберите модель под свои приборы за минуту и получите расчёт в WhatsApp. Официальный представитель в Кыргызстане.">
+<meta name="description" content="Накопители Marstek для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp. Официальный представитель в Кыргызстане.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Solar.kg: накопители энергии Marstek в Бишкеке">
-<meta property="og:description" content="Накопители Marstek для дома, дачи, бизнеса и кемпинга. Подберите модель под свои приборы за минуту и получите расчёт в WhatsApp. Официальный представитель в Кыргызстане.">
+<meta property="og:description" content="Накопители Marstek для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp. Официальный представитель в Кыргызстане.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -45,11 +45,11 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
 </head>
-<body class="page-index">
+<body class="page-index store">
 <!-- type: product · site-kind tech · kind tech
-     deal: palette steel-orange, type geist (the first pairing has no Cyrillic), hero product, nav-cards, footer-dark,
-     close-photo, rhythm dark-band, buttons solid, mark arc
-     moments: iris-opens in #flow (the dark band)
+     deal: palette steel-orange, type geist, hero product (dark banner), nav-cards, footer-dark, rhythm dark-band, buttons solid, mark arc
+     layout: плотная вёрстка магазина по образцу EcoFlow (решение владельца): секции по содержимому, не в экран
+     moments: iris-opens in #pick (the dark band)
      client slots to come: photographs and videos of real installations (дом, дача, бизнес) -->
 <!-- @nav: общий блок, пишет tools/build.mjs -->
 <header class="nav">
@@ -80,11 +80,11 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#podbor">Подбор</a></div>
+      <div class="nav__item"><a class="nav__link" href="podbor.html">Подбор</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Контакты</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#podbor">Подобрать <span class="nav-x">станцию</span></a>
+      <a class="btn btn--primary" href="podbor.html">Подобрать <span class="nav-x">станцию</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -94,14 +94,14 @@
 <!-- /@nav -->
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--product hero--banner ground-surface" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
           <h1 id="hero-h">Marstek: свет дома без перебоев</h1>
-          <p class="hero__lead">Накопители энергии для дома, дачи и бизнеса в Бишкеке. 13 моделей от 1 030 Вт·ч до 30 кВт·ч: подберите свою за минуту.</p>
+          <p class="hero__lead">Накопители энергии для дома, дачи и бизнеса в Бишкеке. 13 моделей от 1 030 Вт·ч до 30 кВт·ч.</p>
         </div>
-        <div class="btn-row"><a class="btn btn--primary" href="#podbor">Подобрать станцию</a><a class="btn btn--secondary" href="catalog.html">Смотреть каталог</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="catalog.html">Смотреть каталог</a></div>
       </div>
       <div class="hero__stage">
         <picture><source media="(max-width:639px)" srcset="img/sm/lineup-s.webp 700w, img/lineup-s.webp 1379w" sizes="100vw"><img srcset="img/sm/lineup.webp 700w, img/lineup.webp 2898w" sizes="100vw" width="2898" height="1040" class="cut" src="img/lineup.webp" alt="Шесть накопителей Marstek в ряд: VENUS E Mini, VENUS E 4.0, VENUS E Max, V6000, MERCURY M2200 и V500" fetchpriority="high" data-source="client" data-subject="линейка накопителей Marstek"></picture>
@@ -109,195 +109,116 @@
     </div></div>
   </section>
 
-  <section class="section" id="scenarios" aria-labelledby="scenarios-h" style="--h:1;--hm:2">
+  <section class="section" id="use" aria-labelledby="use-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="scenarios-h">Где пригодится накопитель Marstek. <span class="muted">Выберите свой случай, остальное посчитаем.</span></h2></div>
-      <div class="grid grid--top">
-        <a class="card card--row card--open span-3" href="#podbor" data-scenario="home">
-          <div class="m-zoom"><img srcset="img/sm/v6000-1.webp 420w, img/v6000-1.webp 557w" sizes="(max-width: 639px) 100vw, 420px" width="557" height="1200" class="cut frame__img" src="img/v6000-1.webp" alt="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью"></div>
-          <h3>Дом</h3>
-          <p>Отключили свет, а холодильник, котёл и роутер работают дальше.</p>
-          <span class="link">Подобрать для дома</span>
+      <div class="section-head section-head--row"><h2 id="use-h">Накопитель Marstek для любой задачи</h2><a class="link" href="podbor.html">Подобрать за минуту</a></div>
+      <div class="uses">
+        <a class="use use--big" href="podbor.html?s=home">
+          <img srcset="img/sm/v6000-1.webp 420w, img/v6000-1.webp 557w" sizes="(max-width: 639px) 100vw, 420px" width="557" height="1200" class="use__img" src="img/v6000-1.webp" alt="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью">
+          <span class="use__text"><h3>Дом</h3><span>Холодильник, котёл и роутер работают при отключениях.</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
         </a>
-        <a class="card card--row card--open span-3" href="#podbor" data-scenario="dacha">
-          <div class="m-zoom"><img srcset="img/sm/venus-e-max-1.webp 420w, img/venus-e-max-1.webp 714w" sizes="(max-width: 639px) 100vw, 420px" width="714" height="1200" class="cut frame__img" src="img/venus-e-max-1.webp" alt="Настенный накопитель Marstek VENUS E Max" loading="lazy" data-source="client" data-subject="Настенный накопитель Marstek VENUS E Max"></div>
-          <h3>Дача</h3>
-          <p>Свет, насос и зарядка телефонов там, где сеть слабая или её нет.</p>
-          <span class="link">Подобрать для дачи</span>
+        <a class="use use--small" href="podbor.html?s=dacha">
+          <img srcset="img/sm/venus-e-max-1.webp 420w, img/venus-e-max-1.webp 714w" sizes="(max-width: 639px) 100vw, 420px" width="714" height="1200" class="use__img" src="img/venus-e-max-1.webp" alt="Настенный накопитель Marstek VENUS E Max" loading="lazy" data-source="client" data-subject="Настенный накопитель Marstek VENUS E Max">
+          <span class="use__text"><h3>Дача</h3><span>Свет, насос и зарядка там, где сеть слабая.</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
         </a>
-        <a class="card card--row card--open span-3" href="#podbor" data-scenario="biz">
-          <div class="m-zoom"><img srcset="img/sm/venus-g-1.webp 420w, img/venus-g-1.webp 1200w" sizes="(max-width: 639px) 100vw, 420px" width="1200" height="923" class="cut frame__img" src="img/venus-g-1.webp" alt="Модульная система Marstek VENUS G из нескольких блоков" loading="lazy" data-source="client" data-subject="Модульная система Marstek VENUS G из нескольких блоков"></div>
-          <h3>Бизнес</h3>
-          <p>Касса, витрина с продуктами и камеры не встают при отключении.</p>
-          <span class="link">Подобрать для бизнеса</span>
+        <a class="use use--small" href="podbor.html?s=biz">
+          <img srcset="img/sm/venus-g-1.webp 420w, img/venus-g-1.webp 1200w" sizes="(max-width: 639px) 100vw, 420px" width="1200" height="923" class="use__img" src="img/venus-g-1.webp" alt="Модульная система Marstek VENUS G из нескольких блоков" loading="lazy" data-source="client" data-subject="Модульная система Marstek VENUS G из нескольких блоков">
+          <span class="use__text"><h3>Бизнес</h3><span>Касса, витрина и камеры не встают.</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
         </a>
-        <a class="card card--row card--open span-3" href="#podbor" data-scenario="camp">
-          <div class="m-zoom"><img srcset="img/sm/m2200-4.webp 420w, img/m2200-4.webp 1200w" sizes="(max-width: 639px) 100vw, 420px" width="1200" height="949" class="cut frame__img" src="img/m2200-4.webp" alt="Переносная станция Marstek MERCURY M2200 с ручками" loading="lazy" data-source="client" data-subject="Переносная станция Marstek MERCURY M2200 с ручками"></div>
-          <h3>Кемпинг</h3>
-          <p>Розетка на 2 400 Вт в багажнике: свет, автохолодильник, ноутбук.</p>
-          <span class="link">Подобрать для кемпинга</span>
+        <a class="use use--small" href="podbor.html?s=camp">
+          <img srcset="img/sm/m2200-4.webp 420w, img/m2200-4.webp 1200w" sizes="(max-width: 639px) 100vw, 420px" width="1200" height="949" class="use__img" src="img/m2200-4.webp" alt="Переносная станция Marstek MERCURY M2200 с ручками" loading="lazy" data-source="client" data-subject="Переносная станция Marstek MERCURY M2200 с ручками">
+          <span class="use__text"><h3>Кемпинг</h3><span>Розетка на 2 400 Вт в багажнике.</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="podbor" aria-labelledby="podbor-h" style="--h:1;--hm:2">
+  <section class="section ground-inverse" id="pick" aria-labelledby="pick-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
-      <div class="section-head"><h2 id="podbor-h">Подберите накопитель Marstek за минуту</h2></div>
-      <div class="grid grid--top calc" data-calc>
-        <form class="calc__form span-7" aria-label="Подбор накопителя" onsubmit="return false">
-          <fieldset class="calc__seg"><legend class="t-label">Где нужен свет</legend><label class="calc__seg-item"><input type="radio" name="scenario" value="home" checked><span>Дом</span></label><label class="calc__seg-item"><input type="radio" name="scenario" value="dacha"><span>Дача</span></label><label class="calc__seg-item"><input type="radio" name="scenario" value="biz"><span>Бизнес</span></label><label class="calc__seg-item"><input type="radio" name="scenario" value="camp"><span>Кемпинг</span></label></fieldset>
-          <fieldset class="calc__aps"><legend class="t-label">Что подключаете <span class="muted">(мощность примерная, её можно поправить)</span></legend>
-          <ul class="calc__list">
-            <li class="calc__row" data-ap="fridge">
-              <label class="calc__name"><input type="checkbox" name="ap" value="fridge" checked><span>Холодильник</span></label>
-              <label class="calc__num"><span class="sr-only">Холодильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="150" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Холодильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="boiler">
-              <label class="calc__name"><input type="checkbox" name="ap" value="boiler" checked><span>Котёл (насос)</span></label>
-              <label class="calc__num"><span class="sr-only">Котёл (насос): мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="100" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Котёл (насос): часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="24" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="light">
-              <label class="calc__name"><input type="checkbox" name="ap" value="light" checked><span>Свет, 6 LED-ламп</span></label>
-              <label class="calc__num"><span class="sr-only">Свет, 6 LED-ламп: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Свет, 6 LED-ламп: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="router">
-              <label class="calc__name"><input type="checkbox" name="ap" value="router" checked><span>Роутер и камеры</span></label>
-              <label class="calc__num"><span class="sr-only">Роутер и камеры: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="30" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Роутер и камеры: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="24" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="tv">
-              <label class="calc__name"><input type="checkbox" name="ap" value="tv" checked><span>Телевизор</span></label>
-              <label class="calc__num"><span class="sr-only">Телевизор: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="100" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Телевизор: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="4" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="laptop">
-              <label class="calc__name"><input type="checkbox" name="ap" value="laptop"><span>Ноутбук</span></label>
-              <label class="calc__num"><span class="sr-only">Ноутбук: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Ноутбук: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="phones">
-              <label class="calc__name"><input type="checkbox" name="ap" value="phones"><span>Зарядка телефонов</span></label>
-              <label class="calc__num"><span class="sr-only">Зарядка телефонов: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="20" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Зарядка телефонов: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="3" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="pump">
-              <label class="calc__name"><input type="checkbox" name="ap" value="pump"><span>Насос для воды</span></label>
-              <label class="calc__num"><span class="sr-only">Насос для воды: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="750" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Насос для воды: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="1" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="freezer">
-              <label class="calc__name"><input type="checkbox" name="ap" value="freezer"><span>Морозильник</span></label>
-              <label class="calc__num"><span class="sr-only">Морозильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="150" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Морозильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="ac">
-              <label class="calc__name"><input type="checkbox" name="ap" value="ac"><span>Кондиционер</span></label>
-              <label class="calc__num"><span class="sr-only">Кондиционер: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Кондиционер: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="micro">
-              <label class="calc__name"><input type="checkbox" name="ap" value="micro"><span>Микроволновка</span></label>
-              <label class="calc__num"><span class="sr-only">Микроволновка: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Микроволновка: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="0.5" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="showcase">
-              <label class="calc__name"><input type="checkbox" name="ap" value="showcase"><span>Холодильная витрина</span></label>
-              <label class="calc__num"><span class="sr-only">Холодильная витрина: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="300" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Холодильная витрина: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="12" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="cash">
-              <label class="calc__name"><input type="checkbox" name="ap" value="cash"><span>Касса и терминал</span></label>
-              <label class="calc__num"><span class="sr-only">Касса и терминал: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="50" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Касса и терминал: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="12" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="carfridge">
-              <label class="calc__name"><input type="checkbox" name="ap" value="carfridge"><span>Автохолодильник</span></label>
-              <label class="calc__num"><span class="sr-only">Автохолодильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Автохолодильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-            <li class="calc__row" data-ap="tools">
-              <label class="calc__name"><input type="checkbox" name="ap" value="tools"><span>Электроинструмент</span></label>
-              <label class="calc__num"><span class="sr-only">Электроинструмент: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
-              <label class="calc__num"><span class="sr-only">Электроинструмент: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="1" data-h><span aria-hidden="true">ч</span></label>
-            </li>
-          </ul></fieldset>
-        </form>
-        <div class="calc__result span-5 start-8" aria-live="polite">
-          <div class="calc__card">
-            <div class="calc__top">
-              <div class="calc__pic"><img data-r-img src="" alt="" width="420" height="420"></div>
-              <div><p class="t-label" data-r-label>Подходит</p><p class="calc__model" data-r-name>—</p></div>
-            </div>
-            <p class="calc__big"><span data-r-hours>—</span> <span class="calc__unit">часов работы ваших приборов</span></p>
-            <dl class="calc__facts">
-              <div><dt>Нужно в сутки</dt><dd data-r-need>—</dd></div>
-              <div><dt>Всё сразу</dt><dd data-r-peak>—</dd></div>
-              <div><dt>У модели</dt><dd data-r-model>—</dd></div>
-            </dl>
-            <p class="calc__more" data-r-more></p>
-            <div class="btn-row"><a class="btn btn--primary" data-r-wa href="https://wa.me/996551884455" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a></div>
-            <p class="t-small muted">Расчёт примерный: 90% ёмкости, без учёта пусковых токов. Цена по запросу.</p>
-          </div>
+      <div class="grid grid--middle">
+        <div class="span-6 stack-4">
+          <h2 id="pick-h">Подбор Marstek за 3 шага</h2>
+          <p class="t-lead">Отметьте, что должно работать без сети. Покажем подходящую модель и сколько часов она продержит ваши приборы.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-inverse" id="flow" aria-labelledby="flow-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}' style="--h:1;--hm:1">
-    <div class="wrap">
-      <div class="section-head"><h2 id="flow-h">Как работает накопитель Marstek</h2></div>
-      <div class="grid grid--top">
-        <ol class="steps span-6">
-          <li><span class="steps__n">1</span><div><h3>Копит энергию</h3><p>Заряжается от сети, пока свет есть, или от солнечных панелей.</p></div></li>
-          <li><span class="steps__n">2</span><div><h3>Держит дом</h3><p>Когда сеть пропадает, приборы работают от батареи.</p></div></li>
-          <li><span class="steps__n">3</span><div><h3>Растёт вместе с вами</h3><p>VENUS G и VENUS D наращиваются блоками: до 30 и 15,36 кВт·ч.</p></div></li>
+        <ol class="pick__steps span-6 start-7">
+          <li><span class="steps__n">1</span><b>Где</b><span>дом, дача, бизнес или кемпинг</span></li>
+          <li><span class="steps__n">2</span><b>Приборы</b><span>холодильник, котёл, свет и другие</span></li>
+          <li><span class="steps__n">3</span><b>Результат</b><span>модель, часы работы, расчёт в WhatsApp</span></li>
         </ol>
-        <div class="span-6 start-7 pic"><img width="531" height="1200" class="cut" data-big src="img/v6000-2.webp" alt="Marstek V6000 спереди на регулируемых ножках" loading="lazy" data-source="client" data-subject="Marstek V6000 спереди"></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="lines" aria-labelledby="lines-h" style="--h:1;--hm:2">
+  <section class="section" id="popular" aria-labelledby="popular-h">
     <div class="wrap">
-      <div class="section-head section-head--row"><h2 id="lines-h">Три линейки, 13 моделей Marstek</h2><a class="link" href="catalog.html">Весь каталог</a></div>
+      <div class="section-head section-head--row"><h2 id="popular-h">Популярные модели Marstek</h2><a class="link" href="catalog.html">Все 13 моделей</a></div>
       <div class="grid grid--top">
-        <a class="tile tile--portrait span-4" href="catalog.html#home">
-          <div class="tile__media"><img srcset="img/sm/v6000-4.webp 420w, img/v6000-4.webp 561w" sizes="(max-width: 639px) 100vw, 640px" width="561" height="1200" class="tile__cut" data-big src="img/v6000-4.webp" alt="Marstek V6000 сбоку: стеклянная панель и алюминиевый корпус" loading="lazy" data-source="client" data-subject="Marstek V6000 сбоку: стеклянная панель и алюминиевый корпус"></div>
-          <div class="tile__head"><h3>Накопители для дома</h3></div>
-          <p class="tile__facts">4 модели · от 10 до 30 квт·ч на весь дом</p>
+        <a class="tile ptile span-3" href="models/v6000.html">
+          <div class="tile__media"><img srcset="img/sm/v6000-1.webp 420w, img/v6000-1.webp 557w" sizes="(max-width: 639px) 100vw, 640px" width="557" height="1200" class="tile__cut" data-big src="img/v6000-1.webp" alt="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью"></div>
+          <div class="tile__head"><h3>Marstek V6000</h3></div>
+          <p class="tile__facts">15 кВт·ч · 6 кВт</p>
+          <p class="ptile__price">Цена по запросу</p>
         </a>
-        <a class="tile tile--portrait span-4" href="catalog.html#balcony">
-          <div class="tile__media"><img srcset="img/sm/venus-e-mini-2.webp 420w, img/venus-e-mini-2.webp 819w" sizes="(max-width: 639px) 100vw, 640px" width="819" height="1058" class="tile__cut" data-big src="img/venus-e-mini-2.webp" alt="Настенная батарея Marstek VENUS E Mini" loading="lazy" data-source="client" data-subject="Настенная батарея Marstek VENUS E Mini"></div>
-          <div class="tile__head"><h3>Батареи для балкона и квартиры</h3></div>
-          <p class="tile__facts">6 моделей · включаются в обычную розетку</p>
+        <a class="tile ptile span-3" href="models/venus-x.html">
+          <div class="tile__media"><img srcset="img/sm/venus-x-1.webp 420w, img/venus-x-1.webp 571w" sizes="(max-width: 639px) 100vw, 640px" width="571" height="1200" class="tile__cut" data-big src="img/venus-x-1.webp" alt="Накопитель Marstek VENUS X: чёрная панель и серебристый торец" loading="lazy" data-source="client" data-subject="Накопитель Marstek VENUS X: чёрная панель и серебристый торец"></div>
+          <div class="tile__head"><h3>Marstek VENUS X</h3></div>
+          <p class="tile__facts">10 кВт·ч · 3,6 или 6 кВт</p>
+          <p class="ptile__price">Цена по запросу</p>
         </a>
-        <a class="tile tile--portrait span-4" href="catalog.html#camp">
-          <div class="tile__media"><img srcset="img/sm/m2200-3.webp 420w, img/m2200-3.webp 836w" sizes="(max-width: 639px) 100vw, 640px" width="836" height="950" class="tile__cut" data-big src="img/m2200-3.webp" alt="Marstek MERCURY M2200 с торца: четыре розетки и два вентилятора" loading="lazy" data-source="client" data-subject="Marstek MERCURY M2200 с торца: четыре розетки и два вентилятора"></div>
-          <div class="tile__head"><h3>Станции для кемпинга и дачи</h3></div>
-          <p class="tile__facts">3 модели · переносные, с розетками на корпусе</p>
+        <a class="tile ptile span-3" href="models/venus-g.html">
+          <div class="tile__media"><img srcset="img/sm/venus-g-1.webp 420w, img/venus-g-1.webp 1200w" sizes="(max-width: 639px) 100vw, 640px" width="1200" height="923" class="tile__cut" data-big src="img/venus-g-1.webp" alt="Модульная система Marstek VENUS G из нескольких блоков" loading="lazy" data-source="client" data-subject="Модульная система Marstek VENUS G из нескольких блоков"></div>
+          <div class="tile__head"><h3>Marstek VENUS G</h3></div>
+          <p class="tile__facts">до 30 кВт·ч · 5 кВт</p>
+          <p class="ptile__price">Цена по запросу</p>
+        </a>
+        <a class="tile ptile span-3" href="models/venus-e-4.html">
+          <div class="tile__media"><img srcset="img/sm/venus-e-4-1.webp 420w, img/venus-e-4-1.webp 734w" sizes="(max-width: 639px) 100vw, 640px" width="734" height="894" class="tile__cut" data-big src="img/venus-e-4-1.webp" alt="Батарея Marstek VENUS E 4.0 с дисплеем на чёрной панели" loading="lazy" data-source="client" data-subject="Батарея Marstek VENUS E 4.0 с дисплеем на чёрной панели"></div>
+          <div class="tile__head"><h3>Marstek VENUS E 4.0</h3></div>
+          <p class="tile__facts">5 кВт·ч · 3 кВт</p>
+          <p class="ptile__price">Цена по запросу</p>
+        </a>
+        <a class="tile ptile span-3" href="models/venus-e-max.html">
+          <div class="tile__media"><img srcset="img/sm/venus-e-max-1.webp 420w, img/venus-e-max-1.webp 714w" sizes="(max-width: 639px) 100vw, 640px" width="714" height="1200" class="tile__cut" data-big src="img/venus-e-max-1.webp" alt="Настенный накопитель Marstek VENUS E Max" loading="lazy" data-source="client" data-subject="Настенный накопитель Marstek VENUS E Max"></div>
+          <div class="tile__head"><h3>Marstek VENUS E Max</h3></div>
+          <p class="tile__facts">10 кВт·ч · 3,6 кВт</p>
+          <p class="ptile__price">Цена по запросу</p>
+        </a>
+        <a class="tile ptile span-3" href="models/venus-d.html">
+          <div class="tile__media"><img srcset="img/sm/venus-d-1.webp 420w, img/venus-d-1.webp 1155w" sizes="(max-width: 639px) 100vw, 640px" width="1155" height="1136" class="tile__cut" data-big src="img/venus-d-1.webp" alt="Marstek VENUS D: два штабеля из батарейных блоков" loading="lazy" data-source="client" data-subject="Marstek VENUS D: два штабеля из батарейных блоков"></div>
+          <div class="tile__head"><h3>Marstek VENUS D</h3></div>
+          <p class="tile__facts">до 15,36 кВт·ч · 2,5 кВт</p>
+          <p class="ptile__price">Цена по запросу</p>
+        </a>
+        <a class="tile ptile span-3" href="models/m2200.html">
+          <div class="tile__media"><img srcset="img/sm/m2200-4.webp 420w, img/m2200-4.webp 1200w" sizes="(max-width: 639px) 100vw, 640px" width="1200" height="949" class="tile__cut" data-big src="img/m2200-4.webp" alt="Переносная станция Marstek MERCURY M2200 с ручками" loading="lazy" data-source="client" data-subject="Переносная станция Marstek MERCURY M2200 с ручками"></div>
+          <div class="tile__head"><h3>Marstek MERCURY M2200</h3></div>
+          <p class="tile__facts">2 240 Вт·ч · 2 400 Вт</p>
+          <p class="ptile__price">Цена по запросу</p>
+        </a>
+        <a class="tile ptile span-3" href="models/m1200.html">
+          <div class="tile__media"><img srcset="img/sm/m1200-2.webp 420w, img/m1200-2.webp 1200w" sizes="(max-width: 639px) 100vw, 640px" width="1200" height="658" class="tile__cut" data-big src="img/m1200-2.webp" alt="Marstek MERCURY M1200 с двумя розетками на торце" loading="lazy" data-source="client" data-subject="Marstek MERCURY M1200 с двумя розетками на торце"></div>
+          <div class="tile__head"><h3>Marstek MERCURY M1200</h3></div>
+          <p class="tile__facts">1 030 Вт·ч · 1 800 Вт</p>
+          <p class="ptile__price">Цена по запросу</p>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-h" style="--h:1;--hm:1">
+  <section class="section" id="why" aria-labelledby="why-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-7 stack-4">
-          <h2 id="work-h">Как Solar.kg ставит накопитель за 4 шага</h2>
-          <ol class="rows work__rows">
-            <li><span class="rows__name">1. Подбор</span><p>В калькуляторе выше или в WhatsApp: что подключаете и на сколько часов.</p></li>
-            <li><span class="rows__name">2. Расчёт</span><p>Модель, комплект и цена под вашу задачу.</p></li>
-            <li><span class="rows__name">3. Установка</span><p>Привозим и подключаем. Ставим и солнечные станции.</p></li>
-            <li><span class="rows__name">4. Связь</span><p>Остаёмся на связи в WhatsApp после установки.</p></li>
-          </ol>
-        </div>
-        <div class="span-5 start-8 pic"><img srcset="img/sm/v6000-4.webp 420w, img/v6000-4.webp 561w" sizes="(max-width: 639px) 100vw, 640px" width="561" height="1200" class="cut" data-big src="img/v6000-4.webp" alt="Marstek V6000 сбоку: стеклянная панель и алюминиевый корпус" loading="lazy" data-source="client" data-subject="Marstek V6000 сбоку"></div>
-      </div>
+      <div class="section-head"><h2 id="why-h">Почему Solar.kg: 4 причины</h2></div>
+      <ul class="why">
+        <li><b>Официальный представитель</b><span>Marstek и Blue Carbon в Кыргызстане</span></li>
+        <li><b>Дистрибьютор Deye</b><span>инверторы для солнечных станций</span></li>
+        <li><b>Установка под ключ</b><span>ставим накопители и солнечные станции</span></li>
+        <li><b>Расчёт в WhatsApp</b><span>модель и цена под ваши приборы</span></li>
+      </ul>
     </div>
   </section>
 
@@ -305,12 +226,12 @@
   <section class="section" id="request" aria-labelledby="request-h" style="--h:1">
     <div class="wrap">
       <div class="grid grid--top">
-        <div class="span-7 stack-4">
+        <div class="span-6 stack-4">
           <h2 id="request-h">Заявка на цену</h2>
           <p class="t-lead">Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.</p>
           <div class="request__pic"><img srcset="img/sm/venus-e-gen3-2.webp 420w, img/venus-e-gen3-2.webp 734w" sizes="(max-width: 639px) 100vw, 640px" width="734" height="1019" class="cut" data-big src="img/venus-e-gen3-2.webp" alt="Накопитель Marstek VENUS E GEN 3.0 на ножках" loading="lazy" data-source="client" data-subject="Накопитель Marstek VENUS E GEN 3.0 на ножках"></div>
         </div>
-        <form class="form span-5 start-8" action="https://wa.me/996551884455" method="get" target="_blank" data-wa novalidate>
+        <form class="form span-6 start-7" action="https://wa.me/996551884455" method="get" target="_blank" data-wa novalidate>
           <div class="field"><label for="f-name">Имя</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Напишите, как к вам обращаться.</p></div>
@@ -330,12 +251,11 @@
 <!-- @footer: общий блок, пишет tools/build.mjs -->
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
+    <div class="closing__cta">
       <div class="section-head--split">
         <div><h2 id="close-h">Цена на накопитель Marstek</h2><p class="t-lead">Поставка в Бишкек от официального представителя.</p></div>
-        <a class="btn btn--primary" href="#request">Запросить цену<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" href="https://wa.me/996551884455" target="_blank" rel="noopener">Написать в WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img srcset="img/sm/m1200-inside.webp 420w, img/m1200-inside.jpg 1600w" sizes="100vw" width="1600" height="1600" src="img/m1200-inside.jpg" alt="Станция Marstek в разрезе: платы, конденсаторы и батарейные ячейки внутри корпуса" loading="lazy" data-source="client" data-subject="внутреннее устройство станции Marstek"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -357,8 +277,6 @@
 </footer>
 <!-- /@footer -->
 
-<script type="application/json" id="calc-data">{"wa":"https://wa.me/996551884455","scenarios":[{"id":"home","word":"Дом","lines":["home","balcony"],"on":["fridge","boiler","light","router","tv"]},{"id":"dacha","word":"Дача","lines":["balcony","camping","home"],"on":["fridge","light","pump","phones"]},{"id":"biz","word":"Бизнес","lines":["home"],"on":["showcase","cash","light","router"]},{"id":"camp","word":"Кемпинг","lines":["camping"],"on":["carfridge","phones","light","laptop"]}],"appliances":[{"id":"fridge","name":"Холодильник","w":150,"h":8},{"id":"boiler","name":"Котёл (насос)","w":100,"h":24},{"id":"light","name":"Свет, 6 LED-ламп","w":60,"h":6},{"id":"router","name":"Роутер и камеры","w":30,"h":24},{"id":"tv","name":"Телевизор","w":100,"h":4},{"id":"laptop","name":"Ноутбук","w":60,"h":6},{"id":"phones","name":"Зарядка телефонов","w":20,"h":3},{"id":"pump","name":"Насос для воды","w":750,"h":1},{"id":"freezer","name":"Морозильник","w":150,"h":8},{"id":"ac","name":"Кондиционер","w":1000,"h":6},{"id":"micro","name":"Микроволновка","w":1000,"h":0.5},{"id":"showcase","name":"Холодильная витрина","w":300,"h":12},{"id":"cash","name":"Касса и терминал","w":50,"h":12},{"id":"carfridge","name":"Автохолодильник","w":60,"h":8},{"id":"tools","name":"Электроинструмент","w":1000,"h":1}],"models":[{"id":"v6000","name":"Marstek V6000","line":"home","wh":15000,"upTo":false,"w":6000,"capacity":"15 кВт·ч","power":"6 кВт","url":"models/v6000.html","img":"img/sm/v6000-1.webp","alt":"Напольный накопитель Marstek V6000 с чёрной стеклянной панелью"},{"id":"venus-x","name":"Marstek VENUS X","line":"home","wh":10000,"upTo":false,"w":6000,"capacity":"10 кВт·ч","power":"3,6 или 6 кВт","url":"models/venus-x.html","img":"img/sm/venus-x-1.webp","alt":"Накопитель Marstek VENUS X: чёрная панель и серебристый торец"},{"id":"mars-i-se","name":"Marstek MARS I SE","line":"home","wh":10000,"upTo":false,"w":6000,"capacity":"10 кВт·ч","power":"до 6 кВт","url":"models/mars-i-se.html","img":"img/sm/mars-i-se-1.webp","alt":"Накопитель Marstek MARS I SE: высокий корпус с чёрной стеклянной панелью"},{"id":"venus-g","name":"Marstek VENUS G","line":"home","wh":30000,"upTo":true,"w":5000,"capacity":"до 30 кВт·ч","power":"5 кВт","url":"models/venus-g.html","img":"img/sm/venus-g-1.webp","alt":"Модульная система Marstek VENUS G из нескольких блоков"},{"id":"venus-e-mini","name":"Marstek VENUS E Mini","line":"balcony","wh":2000,"upTo":false,"w":1500,"capacity":"2 кВт·ч","power":"1,5 кВт","url":"models/venus-e-mini.html","img":"img/sm/venus-e-mini-2.webp","alt":"Настенная батарея Marstek VENUS E Mini"},{"id":"venus-e-4","name":"Marstek VENUS E 4.0","line":"balcony","wh":5000,"upTo":false,"w":3000,"capacity":"5 кВт·ч","power":"3 кВт","url":"models/venus-e-4.html","img":"img/sm/venus-e-4-1.webp","alt":"Батарея Marstek VENUS E 4.0 с дисплеем на чёрной панели"},{"id":"venus-e-max","name":"Marstek VENUS E Max","line":"balcony","wh":10000,"upTo":false,"w":3600,"capacity":"10 кВт·ч","power":"3,6 кВт","url":"models/venus-e-max.html","img":"img/sm/venus-e-max-1.webp","alt":"Настенный накопитель Marstek VENUS E Max"},{"id":"venus-d","name":"Marstek VENUS D","line":"balcony","wh":15360,"upTo":true,"w":2500,"capacity":"до 15,36 кВт·ч","power":"2,5 кВт","url":"models/venus-d.html","img":"img/sm/venus-d-1.webp","alt":"Marstek VENUS D: два штабеля из батарейных блоков"},{"id":"jupiter-c-plus","name":"Marstek JUPITER C Plus","line":"balcony","wh":10240,"upTo":true,"w":800,"capacity":"до 10,24 кВт·ч","power":"800 Вт","url":"models/jupiter-c-plus.html","img":"img/sm/jupiter-c-plus-1.webp","alt":"Marstek JUPITER C Plus из трёх блоков с экраном"},{"id":"m2200","name":"Marstek MERCURY M2200","line":"camping","wh":2240,"upTo":false,"w":2400,"capacity":"2 240 Вт·ч","power":"2 400 Вт","url":"models/m2200.html","img":"img/sm/m2200-4.webp","alt":"Переносная станция Marstek MERCURY M2200 с ручками"},{"id":"m1200","name":"Marstek MERCURY M1200","line":"camping","wh":1030,"upTo":false,"w":1800,"capacity":"1 030 Вт·ч","power":"1 800 Вт","url":"models/m1200.html","img":"img/sm/m1200-2.webp","alt":"Marstek MERCURY M1200 с двумя розетками на торце"}]}</script>
-<script src="calc.js" defer></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
