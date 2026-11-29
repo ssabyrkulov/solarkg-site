@@ -1,0 +1,109 @@
+{
+  "note": "Источник характеристик: marstekenergy.com, ноябрь 2026. price: null = цена по запросу.",
+  "products": [
+    {
+      "id": "v6000",
+      "name": "V6000",
+      "line": "home",
+      "capacity": "15 кВт·ч",
+      "power": "6 кВт",
+      "price": null
+    },
+    {
+      "id": "venus-x",
+      "name": "VENUS X",
+      "line": "home",
+      "capacity": "10 кВт·ч",
+      "power": "3,6 или 6 кВт",
+      "price": null
+    },
+    {
+      "id": "mars-i-se",
+      "name": "MARS I SE",
+      "line": "home",
+      "capacity": "10 кВт·ч",
+      "power": "до 6 кВт",
+      "price": null
+    },
+    {
+      "id": "venus-g",
+      "name": "VENUS G",
+      "line": "home",
+      "capacity": "до 30 кВт·ч",
+      "power": "5 кВт",
+      "price": null
+    },
+    {
+      "id": "venus-e-mini",
+      "name": "VENUS E Mini",
+      "line": "balcony",
+      "capacity": "2 кВт·ч",
+      "power": "1,5 кВт",
+      "price": null
+    },
+    {
+      "id": "venus-e-4",
+      "name": "VENUS E 4.0",
+      "line": "balcony",
+      "capacity": "5 кВт·ч",
+      "power": "3 кВт",
+      "price": null
+    },
+    {
+      "id": "venus-e-max",
+      "name": "VENUS E Max",
+      "line": "balcony",
+      "capacity": "10 кВт·ч",
+      "power": "3,6 кВт",
+      "price": null
+    },
+    {
+      "id": "venus-e-gen3",
+      "name": "VENUS E GEN 3.0",
+      "line": "balcony",
+      "capacity": null,
+      "power": "до 2,5 кВт",
+      "price": null
+    },
+    {
+      "id": "venus-d",
+      "name": "VENUS D",
+      "line": "balcony",
+      "capacity": "до 15,36 кВт·ч",
+      "power": "2,5 кВт",
+      "price": null
+    },
+    {
+      "id": "jupiter-c-plus",
+      "name": "JUPITER C Plus",
+      "line": "balcony",
+      "capacity": "до 10,24 кВт·ч",
+      "power": "800 Вт",
+      "price": null
+    },
+    {
+      "id": "m2200",
+      "name": "MERCURY M2200",
+      "line": "camping",
+      "capacity": "2 240 Вт·ч",
+      "power": "2 400 Вт",
+      "price": null
+    },
+    {
+      "id": "m1200",
+      "name": "MERCURY M1200",
+      "line": "camping",
+      "capacity": "1 030 Вт·ч",
+      "power": "1 800 Вт",
+      "price": null
+    },
+    {
+      "id": "v500",
+      "name": "Solar Generator V500",
+      "line": "camping",
+      "capacity": null,
+      "power": "500 Вт",
+      "price": null
+    }
+  ]
+}
