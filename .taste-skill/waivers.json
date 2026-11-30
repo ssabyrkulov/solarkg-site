@@ -1,0 +1,27 @@
+[
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "Шрифт Geist задан владельцем (первая пара раздачи без кириллицы). Проверка подставляет h1 длиной maxChars; настоящие h1 всех страниц измерены и занимают две строки на 390 и 320."
+  },
+  {
+    "check": "phone-number",
+    "target": "+996 551 88 44 55",
+    "reason": "Номер WhatsApp дал владелец Solar.kg в этой сессии как контакт компании; это не выдуманный номер."
+  },
+  {
+    "check": "card-layout",
+    "target": "section#home > div.wrap > div.grid.grid--top",
+    "reason": "Каталог: четыре модели одной линейки показаны одинаковыми карточками по рецепту line-up (sections-library.md); разные карточки для моделей одного ряда сбили бы сравнение."
+  },
+  {
+    "check": "card-layout",
+    "target": "section#balcony > div.wrap > div.grid.grid--top",
+    "reason": "Каталог: шесть батарей одной линейки в плитках line-up (sections-library.md), одинаковых по замыслу рецепта для сравнения моделей."
+  },
+  {
+    "check": "card-layout",
+    "target": "section#scenarios > div.wrap > div.grid.grid--top",
+    "reason": "Четыре сценария (дом, дача, бизнес, кемпинг) равноправны и сравниваются между собой, поэтому показаны одинаковыми карточками; фото установок владелец пришлёт позже."
+  }
+]

@@ -1,0 +1,605 @@
+{
+ "note": "EcoFlow: линейка для сети 230 В (магазин eu.ecoflow.com и сайт ecoflow.com/eu, ноябрь 2026). Цены в сомах ориентировочные: евро × 105 с округлением, владелец уточнит. Фото: EcoFlow, по дилерскому договору владельца.",
+ "products": [
+  {
+   "id": "river-260-gen4",
+   "name": "RIVER 260 Gen4",
+   "line": "portable",
+   "capacity": "256 Вт·ч",
+   "power": "300 Вт",
+   "wh": 256,
+   "w": 300,
+   "upTo": false,
+   "eur": 229,
+   "price_kgs": 23900,
+   "photos": [
+    {
+     "file": "river-260-gen4-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "river-260-gen4-1.webp",
+     "role": "life",
+     "w": 654,
+     "h": 560
+    },
+    {
+     "file": "river-260-gen4-2.webp",
+     "role": "life",
+     "w": 654,
+     "h": 560
+    },
+    {
+     "file": "river-260-gen4-3.webp",
+     "role": "life",
+     "w": 654,
+     "h": 560
+    }
+   ]
+  },
+  {
+   "id": "river-2",
+   "name": "RIVER 2",
+   "line": "portable",
+   "capacity": "256 Вт·ч",
+   "power": "300 Вт",
+   "wh": 256,
+   "w": 300,
+   "upTo": false,
+   "eur": 189,
+   "price_kgs": 19900,
+   "photos": [
+    {
+     "file": "river-2-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "river-2-1.webp",
+     "role": "life",
+     "w": 1356,
+     "h": 1356
+    },
+    {
+     "file": "river-2-2.webp",
+     "role": "life",
+     "w": 1356,
+     "h": 1356
+    }
+   ]
+  },
+  {
+   "id": "river-2-max",
+   "name": "RIVER 2 Max",
+   "line": "portable",
+   "capacity": "512 Вт·ч",
+   "power": "500 Вт",
+   "wh": 512,
+   "w": 500,
+   "upTo": false,
+   "eur": 399,
+   "price_kgs": 41900,
+   "photos": [
+    {
+     "file": "river-2-max-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "river-2-max-1.webp",
+     "role": "life",
+     "w": 1356,
+     "h": 1356
+    },
+    {
+     "file": "river-2-max-2.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 927
+    }
+   ]
+  },
+  {
+   "id": "river-2-pro",
+   "name": "RIVER 2 Pro",
+   "line": "portable",
+   "capacity": "768 Вт·ч",
+   "power": "800 Вт",
+   "wh": 768,
+   "w": 800,
+   "upTo": false,
+   "eur": 549,
+   "price_kgs": 57900,
+   "photos": [
+    {
+     "file": "river-2-pro-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "river-2-pro-1.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 927
+    }
+   ]
+  },
+  {
+   "id": "river-3",
+   "name": "RIVER 3",
+   "line": "portable",
+   "capacity": "245 Вт·ч",
+   "power": "300 Вт",
+   "wh": 245,
+   "w": 300,
+   "upTo": false,
+   "eur": 249,
+   "price_kgs": 25900,
+   "photos": [
+    {
+     "file": "river-3-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "river-3-1.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "river-3-2.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    }
+   ]
+  },
+  {
+   "id": "river-3-plus",
+   "name": "RIVER 3 Plus",
+   "line": "portable",
+   "capacity": "286 Вт·ч, до 858 Вт·ч",
+   "power": "600 Вт",
+   "wh": 858,
+   "w": 600,
+   "upTo": true,
+   "eur": 299,
+   "price_kgs": 30900,
+   "photos": [
+    {
+     "file": "river-3-plus-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "river-3-plus-1.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 600
+    },
+    {
+     "file": "river-3-plus-2.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "river-3-plus-3.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 600
+    }
+   ]
+  },
+  {
+   "id": "trail-200",
+   "name": "TRAIL 200 DC",
+   "line": "portable",
+   "capacity": "192 Вт·ч",
+   "power": "220 Вт (DC)",
+   "wh": 192,
+   "w": 220,
+   "upTo": false,
+   "eur": 149,
+   "price_kgs": 15900,
+   "photos": [
+    {
+     "file": "trail-200-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "trail-200-1.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "trail-200-2.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    }
+   ]
+  },
+  {
+   "id": "trail-300",
+   "name": "TRAIL 300 DC",
+   "line": "portable",
+   "capacity": "288 Вт·ч",
+   "power": "300 Вт (DC)",
+   "wh": 288,
+   "w": 300,
+   "upTo": false,
+   "eur": 179,
+   "price_kgs": 18900,
+   "photos": [
+    {
+     "file": "trail-300-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "trail-300-1.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "trail-300-2.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    }
+   ]
+  },
+  {
+   "id": "delta-3-classic",
+   "name": "DELTA 3 Classic",
+   "line": "delta",
+   "capacity": "1 024 Вт·ч",
+   "power": "1 800 Вт",
+   "wh": 1024,
+   "w": 1800,
+   "upTo": false,
+   "eur": 499,
+   "price_kgs": 51900,
+   "photos": [
+    {
+     "file": "delta-3-classic-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "delta-3-classic-1.webp",
+     "role": "life",
+     "w": 1536,
+     "h": 1160
+    },
+    {
+     "file": "delta-3-classic-2.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "delta-3-classic-3.webp",
+     "role": "life",
+     "w": 654,
+     "h": 400
+    }
+   ]
+  },
+  {
+   "id": "delta-3-plus",
+   "name": "DELTA 3 Plus",
+   "line": "delta",
+   "capacity": "1 024 Вт·ч, до 5 кВт·ч",
+   "power": "1 800 Вт",
+   "wh": 5000,
+   "w": 1800,
+   "upTo": true,
+   "eur": 799,
+   "price_kgs": 83900,
+   "photos": [
+    {
+     "file": "delta-3-plus-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "delta-3-plus-1.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 757
+    },
+    {
+     "file": "delta-3-plus-2.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 600
+    },
+    {
+     "file": "delta-3-plus-3.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 600
+    }
+   ]
+  },
+  {
+   "id": "delta-2",
+   "name": "DELTA 2",
+   "line": "delta",
+   "capacity": "1 024 Вт·ч, до 3 кВт·ч",
+   "power": "1 800 Вт",
+   "wh": 3000,
+   "w": 1800,
+   "upTo": true,
+   "eur": 599,
+   "price_kgs": 62900,
+   "photos": [
+    {
+     "file": "delta-2-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "delta-2-1.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 667
+    },
+    {
+     "file": "delta-2-2.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 667
+    },
+    {
+     "file": "delta-2-3.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 675
+    }
+   ]
+  },
+  {
+   "id": "delta-2-max",
+   "name": "DELTA 2 Max",
+   "line": "delta",
+   "capacity": "2 048 Вт·ч, до 6 кВт·ч",
+   "power": "2 400 Вт",
+   "wh": 6000,
+   "w": 2400,
+   "upTo": true,
+   "eur": 1199,
+   "price_kgs": 125900,
+   "photos": [
+    {
+     "file": "delta-2-max-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "delta-2-max-1.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "delta-2-max-2.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 675
+    },
+    {
+     "file": "delta-2-max-3.webp",
+     "role": "life",
+     "w": 440,
+     "h": 740
+    }
+   ]
+  },
+  {
+   "id": "delta-3-max-plus",
+   "name": "DELTA 3 Max Plus",
+   "line": "delta",
+   "capacity": "2 048 Вт·ч, до 10 кВт·ч",
+   "power": "3 000 Вт",
+   "wh": 10000,
+   "w": 3000,
+   "upTo": true,
+   "eur": 1499,
+   "price_kgs": 156900,
+   "photos": [
+    {
+     "file": "delta-3-max-plus-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "delta-3-max-plus-1.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 906
+    },
+    {
+     "file": "delta-3-max-plus-2.webp",
+     "role": "life",
+     "w": 560,
+     "h": 400
+    },
+    {
+     "file": "delta-3-max-plus-3.webp",
+     "role": "life",
+     "w": 560,
+     "h": 400
+    }
+   ]
+  },
+  {
+   "id": "delta-pro",
+   "name": "DELTA Pro",
+   "line": "pro",
+   "capacity": "3,6 кВт·ч, до 25 кВт·ч",
+   "power": "3 600 Вт",
+   "wh": 25000,
+   "w": 3600,
+   "upTo": true,
+   "eur": 1699,
+   "price_kgs": 177900,
+   "photos": [
+    {
+     "file": "delta-pro-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "delta-pro-1.webp",
+     "role": "life",
+     "w": 1356,
+     "h": 1356
+    }
+   ]
+  },
+  {
+   "id": "delta-pro-3",
+   "name": "DELTA Pro 3",
+   "line": "pro",
+   "capacity": "4 096 Вт·ч, до 12 кВт·ч",
+   "power": "4 000 Вт",
+   "wh": 12000,
+   "w": 4000,
+   "upTo": true,
+   "eur": 2799,
+   "price_kgs": 293900,
+   "photos": [
+    {
+     "file": "delta-pro-3-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    }
+   ]
+  },
+  {
+   "id": "delta-pro-ultra",
+   "name": "DELTA Pro Ultra",
+   "line": "pro",
+   "capacity": "6 кВт·ч, до 30 кВт·ч",
+   "power": "6 900 Вт",
+   "wh": 30000,
+   "w": 6900,
+   "upTo": true,
+   "eur": 4999,
+   "price_kgs": 524900,
+   "photos": [
+    {
+     "file": "delta-pro-ultra-pack.webp",
+     "role": "pack",
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "file": "delta-pro-ultra-1.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "file": "delta-pro-ultra-2.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "file": "delta-pro-ultra-3.webp",
+     "role": "life",
+     "w": 768,
+     "h": 788
+    }
+   ]
+  },
+  {
+   "id": "stream-ultra-x",
+   "name": "STREAM Ultra X",
+   "line": "stream",
+   "capacity": "3,84 кВт·ч, до 23 кВт·ч",
+   "power": "2 300 Вт",
+   "wh": 23000,
+   "w": 2300,
+   "upTo": true,
+   "eur": 1070,
+   "price_kgs": 111900,
+   "photos": [
+    {
+     "file": "stream-ultra-x-pack.webp",
+     "role": "pack",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "stream-ultra-x-1.webp",
+     "role": "life",
+     "w": 1400,
+     "h": 1400
+    },
+    {
+     "file": "stream-ultra-x-2.webp",
+     "role": "life",
+     "w": 1600,
+     "h": 907
+    }
+   ]
+  },
+  {
+   "id": "stream-5000",
+   "name": "STREAM 5000",
+   "line": "stream",
+   "capacity": "5 кВт·ч, до 90 кВт·ч",
+   "power": "3 000 Вт",
+   "wh": 90000,
+   "w": 3000,
+   "upTo": true,
+   "eur": 1699,
+   "price_kgs": 177900,
+   "photos": [
+    {
+     "file": "stream-5000-pack.webp",
+     "role": "pack",
+     "w": 1000,
+     "h": 1000
+    },
+    {
+     "file": "stream-5000-1.webp",
+     "role": "life",
+     "w": 704,
+     "h": 469
+    },
+    {
+     "file": "stream-5000-2.webp",
+     "role": "life",
+     "w": 298,
+     "h": 190
+    }
+   ]
+  }
+ ]
+}

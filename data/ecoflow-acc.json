@@ -1,0 +1,74 @@
+[
+ {
+  "id": "panel-110",
+  "name": "Переносная солнечная панель 110 Вт",
+  "note": "Для RIVER и DELTA",
+  "price_kgs": 15900,
+  "file": "acc-panel-110.webp",
+  "w": 900,
+  "h": 900
+ },
+ {
+  "id": "panel-220",
+  "name": "Переносная солнечная панель 220 Вт",
+  "note": "Для DELTA и RIVER Pro",
+  "price_kgs": 36900,
+  "file": "acc-panel-220.webp",
+  "w": 900,
+  "h": 900
+ },
+ {
+  "id": "panel-400",
+  "name": "Переносная солнечная панель 400 Вт",
+  "note": "Для DELTA Max и DELTA Pro",
+  "price_kgs": 47900,
+  "file": "acc-panel-400.webp",
+  "w": 900,
+  "h": 900
+ },
+ {
+  "id": "panel-175r",
+  "name": "Жёсткая солнечная панель 175 Вт",
+  "note": "Ставится на крышу или навес",
+  "price_kgs": 12900,
+  "file": "acc-panel-175r.webp",
+  "w": 900,
+  "h": 902
+ },
+ {
+  "id": "alt-600",
+  "name": "Зарядное от генератора автомобиля 600 Вт",
+  "note": "Заряжает станцию в дороге",
+  "price_kgs": 25900,
+  "file": "acc-alt-600.webp",
+  "w": 900,
+  "h": 900
+ },
+ {
+  "id": "eb-delta3",
+  "name": "Дополнительная батарея DELTA 3",
+  "note": "Увеличивает ёмкость DELTA 3",
+  "price_kgs": 62900,
+  "file": "acc-eb-delta3.webp",
+  "w": 900,
+  "h": 900
+ },
+ {
+  "id": "eb-delta2",
+  "name": "Дополнительная батарея DELTA 2",
+  "note": "Увеличивает ёмкость DELTA 2",
+  "price_kgs": 51900,
+  "file": "acc-eb-delta2.webp",
+  "w": 900,
+  "h": 900
+ },
+ {
+  "id": "eb-river3p",
+  "name": "Дополнительная батарея RIVER 3 Plus",
+  "note": "Увеличивает ёмкость RIVER 3 Plus",
+  "price_kgs": 20900,
+  "file": "acc-eb-river3p.webp",
+  "w": 900,
+  "h": 900
+ }
+]

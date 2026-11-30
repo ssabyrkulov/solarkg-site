@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Solar.kg: накопители энергии Marstek в Кыргызстане</title>
-<meta name="description" content="Solar.kg, официальный представитель Marstek в Кыргызстане: 13 моделей накопителей энергии для дома, балкона и кемпинга, от 1 до 15 кВт·ч.">
+<title>Solar.kg: накопители Marstek и станции EcoFlow в Бишкеке</title>
+<meta name="description" content="Накопители Marstek и портативные станции EcoFlow для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Solar.kg: накопители энергии Marstek в Кыргызстане">
-<meta property="og:description" content="13 моделей накопителей энергии Marstek для дома, балкона и кемпинга, от 1 до 15 кВт·ч.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:title" content="Solar.kg: накопители Marstek и станции EcoFlow в Бишкеке">
+<meta property="og:description" content="Накопители Marstek и портативные станции EcoFlow для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp.">
+<meta property="og:image" content="https://ssabyrkulov.github.io/solarkg-site/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eeeeeb">
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="site.css?v=9ee5b52c">
 <style>
 :root {
   --p-bg: #eeeeeb; --p-surface: #e1e1dd; --p-ink: #1c1d1f; --p-muted: #5c5e62;
@@ -43,200 +44,505 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
-<style>
-  .cut { display:block; width:100%; height:var(--cut-h,340px); object-fit:contain; object-position:50% 100%; }
-  .hero__stage .cut { height:100%; width:100%; object-fit:contain !important; object-position:50% 100% !important; }
-  #lines .cut { --cut-h:360px; }
-  #home .cut, #balcony .cut { --cut-h:300px; }
-  #camp .cut { --cut-h:380px; }
-  .spec { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-  .spec th, .spec td { text-align:left; padding:8px 12px 8px 0; font-size:15px; border-bottom:1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); font-weight:400; }
-  .spec thead th { color:var(--p-muted); font-size:14px; }
-  .spec tbody th { font-weight:500; }
-  @media (max-width:639px) { .cut { --cut-h:220px !important; } .hero--product .hero__stage { max-height:210px; } #request .cut { --cut-h:150px !important; } .hero--product .hero__stage .cut { height:210px; } .spec th, .spec td { padding:10px 8px 10px 0; font-size:14px; } }
-</style>
 </head>
-<body>
+<body class="page-index store">
 <!-- type: product · site-kind tech · kind tech
-     deal: palette steel-orange, type geist (the first pairing has no Cyrillic), hero product, nav plain links (nav-cards dealt), footer-dark, close-photo, rhythm dark-band, buttons solid, mark arc
-     moments: iris-opens in #camp (the dark band) -->
-<header class="nav">
+     deal: palette steel-orange, type geist, hero product (dark banner), nav-cards, footer-dark, rhythm dark-band, buttons solid, mark arc
+     layout: плотная вёрстка магазина по образцу EcoFlow (решение владельца): секции по содержимому, не в экран
+     moments: iris-opens in #pick (the dark band)
+     client slots to come: photographs and videos of real installations (дом, дача, бизнес) -->
+<!-- @nav: общий блок, пишет tools/build.mjs -->
+<header class="nav nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Перейти к содержанию</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
     <nav class="nav__links" aria-label="Основное меню">
-      <div class="nav__item"><a class="nav__link" href="#home">Для дома</a></div>
-      <div class="nav__item"><a class="nav__link" href="#balcony">Для балкона</a></div>
-      <div class="nav__item"><a class="nav__link" href="#camp">Для кемпинга</a></div>
-      <div class="nav__item"><a class="nav__link" href="#specs">Характеристики</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="catalog.html">Marstek <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="catalog.html#home">
+              <div class="panel"><img srcset="img/sm/v6000-1.webp 420w, img/v6000-1.webp 557w" sizes="(max-width: 639px) 100vw, 420px" width="557" height="1200" class="frame__img" src="img/v6000-1.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Для дома: 4 модели</span>
+              <span class="t-small muted">От 10 до 30 кВт·ч на весь дом</span>
+            </a>
+            <a class="menu-card span-4" href="catalog.html#balcony">
+              <div class="panel"><img srcset="img/sm/venus-e-mini-2.webp 420w, img/venus-e-mini-2.webp 819w" sizes="(max-width: 639px) 100vw, 420px" width="819" height="1058" class="frame__img" src="img/venus-e-mini-2.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Для балкона: 6 моделей</span>
+              <span class="t-small muted">Включаются в обычную розетку</span>
+            </a>
+            <a class="menu-card span-4" href="catalog.html#camp">
+              <div class="panel"><img srcset="img/sm/m2200-4.webp 420w, img/m2200-4.webp 1200w" sizes="(max-width: 639px) 100vw, 420px" width="1200" height="949" class="frame__img" src="img/m2200-4.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Для кемпинга: 3 модели</span>
+              <span class="t-small muted">Переносные, с розетками на корпусе</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="ecoflow.html">EcoFlow <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="ecoflow.html#river">
+              <div class="panel"><img class="frame__img" src="img/sm/ef-river-260-gen4-pack.webp" alt="" loading="lazy" width="640" height="640"></div>
+              <span class="t-card">RIVER и TRAIL: 8 моделей</span>
+              <span class="t-small muted">Лёгкие станции для поездок и дачи</span>
+            </a>
+            <a class="menu-card span-3" href="ecoflow.html#delta">
+              <div class="panel"><img class="frame__img" src="img/sm/ef-delta-3-classic-pack.webp" alt="" loading="lazy" width="640" height="640"></div>
+              <span class="t-card">DELTA: 5 моделей</span>
+              <span class="t-small muted">Мощные станции на 1–10 кВт·ч</span>
+            </a>
+            <a class="menu-card span-3" href="ecoflow.html#pro">
+              <div class="panel"><img class="frame__img" src="img/sm/ef-delta-pro-pack.webp" alt="" loading="lazy" width="640" height="640"></div>
+              <span class="t-card">DELTA Pro: 3 модели</span>
+              <span class="t-small muted">Питание всего дома при отключениях</span>
+            </a>
+            <a class="menu-card span-3" href="ecoflow.html#stream">
+              <div class="panel"><img class="frame__img" src="img/sm/ef-stream-ultra-x-pack.webp" alt="" loading="lazy" width="640" height="640"></div>
+              <span class="t-card">STREAM: 2 модели</span>
+              <span class="t-small muted">Батареи для солнечных панелей</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="podbor.html">Подбор</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Контакты</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#request">Запросить цену</a>
+      <a class="btn btn--primary" href="podbor.html">Подобрать <span class="nav-x">станцию</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
 </header>
+<!-- /@nav -->
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <h1 id="hero-h">Накопители Marstek в Кыргызстане</h1>
-          <p class="hero__lead">Solar.kg, официальный представитель в Бишкеке. 13 моделей накопителей энергии: от 1 до 15 кВт·ч.</p>
+  <section class="hero hero--banner hero--center hero--photo hero--slides" data-enter data-slides aria-roledescription="карусель" aria-labelledby="hero-h">
+    <div class="slide is-on" role="group" aria-roledescription="слайд" aria-label="1 из 6">
+      <picture><source media="(max-width: 639px)" srcset="img/hero/kitchen-m.webp"><img class="banner__bg slide__bg" src="img/hero/kitchen-2560.webp" alt="" aria-hidden="true" fetchpriority="high" data-source="client" data-subject="баннер EcoFlow"></picture>
+      <div class="wrap"><div class="hero-text hero__in">
+        <div class="hero__head">
+          <div>
+            <h1 id="hero-h">Marstek и EcoFlow: свет без перебоев</h1>
+            <p class="hero__lead">Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="ecoflow.html">Смотреть EcoFlow</a></div>
         </div>
-        <div class="btn-row"><a class="btn btn--primary" href="#request">Запросить цену</a><a class="btn btn--secondary" href="#specs">Сравнить модели</a></div>
+      </div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="слайд" aria-label="2 из 6" aria-hidden="true">
+      <picture><source media="(max-width: 639px)" srcset="img/hero/stream-m.webp"><img class="banner__bg slide__bg" src="img/hero/stream-2560.webp" alt="" aria-hidden="true" loading="lazy" data-source="client" data-subject="баннер EcoFlow"></picture>
+      <div class="wrap"><div class="hero-text hero__in">
+        <div class="hero__head">
+          <div>
+            <p class="slide__h">Солнце днём, свет вечером</p>
+            <p class="hero__lead">EcoFlow STREAM Ultra X: 3,84 кВт·ч. Копит энергию солнечных панелей с балкона или крыши и отдаёт её дому вечером.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn--primary" href="ecoflow/stream-ultra-x.html" tabindex="-1">Подробнее</a><a class="btn btn--secondary" href="podbor.html?s=dacha" tabindex="-1">Подобрать под себя</a></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="слайд" aria-label="3 из 6" aria-hidden="true">
+      <img aria-hidden="true" class="banner__bg slide__bg" src="img/v6000-life.webp" srcset="img/sm/v6000-life.webp 640w, img/v6000-life.webp 1600w" sizes="100vw" width="1600" height="1600" alt="" loading="lazy" data-source="client" data-subject="Marstek V6000 у дома с солнечными панелями во время грозы">
+      <div class="wrap"><div class="hero-text hero__in">
+        <div class="hero__head">
+          <div>
+            <p class="slide__h">Гроза отключила сеть, а дома светло</p>
+            <p class="hero__lead">Marstek V6000: 15 кВт·ч и 6 кВт в одном корпусе. Около 15 часов при нагрузке 1 кВт.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn--primary" href="models/v6000.html" tabindex="-1">Подробнее</a><a class="btn btn--secondary" href="podbor.html?s=home" tabindex="-1">Подобрать для дома</a></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="слайд" aria-label="4 из 6" aria-hidden="true">
+      <picture><source media="(max-width: 639px)" srcset="img/hero/river260-m.webp"><img class="banner__bg slide__bg" src="img/hero/river260-2560.webp" alt="" aria-hidden="true" loading="lazy" data-source="client" data-subject="баннер EcoFlow"></picture>
+      <div class="wrap"><div class="hero-text hero__in">
+        <div class="hero__head">
+          <div>
+            <p class="slide__h">Розетка, которая всегда с собой</p>
+            <p class="hero__lead">EcoFlow RIVER 260 Gen 4: 256 Вт·ч и 300 Вт. Телефоны, ноутбук и свет в поездке.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn--primary" href="ecoflow/river-260-gen4.html" tabindex="-1">Подробнее</a><a class="btn btn--secondary" href="podbor.html?s=camp" tabindex="-1">Подобрать для поездок</a></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="слайд" aria-label="5 из 6" aria-hidden="true">
+      <picture><source media="(max-width: 639px)" srcset="img/hero/home-solar-m.webp"><img class="banner__bg slide__bg" src="img/hero/home-solar-2560.webp" alt="" aria-hidden="true" loading="lazy" data-source="client" data-subject="баннер EcoFlow"></picture>
+      <div class="wrap"><div class="hero-text hero__in">
+        <div class="hero__head">
+          <div>
+            <p class="slide__h">Дом на солнечной энергии</p>
+            <p class="hero__lead">Панели, накопитель и инвертор: соберём систему под ваш дом и установим под ключ.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/996551884455" target="_blank" rel="noopener" tabindex="-1">Обсудить в WhatsApp</a><a class="btn btn--secondary" href="podbor.html?s=home" tabindex="-1">Подобрать накопитель</a></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="слайд" aria-label="6 из 6" aria-hidden="true">
+      <img aria-hidden="true" class="banner__bg slide__bg" src="img/ef/delta-pro-ultra-2.webp" srcset="img/sm/ef-delta-pro-ultra-2.webp 640w, img/ef/delta-pro-ultra-2.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" data-source="client" data-subject="EcoFlow DELTA Pro Ultra в работе">
+      <div class="wrap"><div class="hero-text hero__in">
+        <div class="hero__head">
+          <div>
+            <p class="slide__h">Весь дом при отключениях</p>
+            <p class="hero__lead">EcoFlow DELTA Pro Ultra: 6 кВт·ч и 6 900 Вт. Котёл, холодильник и свет работают, пока нет сети.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn--primary" href="ecoflow/delta-pro-ultra.html" tabindex="-1">Подробнее</a><a class="btn btn--secondary" href="podbor.html?s=home" tabindex="-1">Подобрать для дома</a></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="slides__nav">
+      <div class="wrap slides__bar">
+        <div class="slides__tabs" role="tablist" aria-label="Слайды"><button type="button" role="tab" class="slides__tab is-on" data-slide-to="0" aria-selected="true"><span class="slides__label">Solar.kg</span><span class="slides__line"></span></button><button type="button" role="tab" class="slides__tab" data-slide-to="1" aria-selected="false"><span class="slides__label">STREAM Ultra X</span><span class="slides__line"></span></button><button type="button" role="tab" class="slides__tab" data-slide-to="2" aria-selected="false"><span class="slides__label">Marstek V6000</span><span class="slides__line"></span></button><button type="button" role="tab" class="slides__tab" data-slide-to="3" aria-selected="false"><span class="slides__label">RIVER 260 Gen 4</span><span class="slides__line"></span></button><button type="button" role="tab" class="slides__tab" data-slide-to="4" aria-selected="false"><span class="slides__label">Солнечная станция</span><span class="slides__line"></span></button><button type="button" role="tab" class="slides__tab" data-slide-to="5" aria-selected="false"><span class="slides__label">DELTA Pro Ultra</span><span class="slides__line"></span></button></div>
+        <button class="slides__pause" type="button" data-slide-pause aria-label="Остановить слайд-шоу" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
       </div>
-      <div class="hero__stage">
-        <picture><source media="(max-width:639px)" srcset="img/lineup-s.webp"><img class="cut" src="img/lineup.webp" alt="Шесть накопителей Marstek в ряд: VENUS E Mini, VENUS E 4.0, VENUS E Max, V6000, MERCURY M2200 и V500" fetchpriority="high" data-source="client" data-subject="линейка накопителей Marstek"></picture>
-      </div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="section" id="lines" aria-labelledby="lines-h" style="--h:1;--hm:2">
+  <section class="section" id="use" aria-labelledby="use-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="lines-h">Три линейки накопителей. <span class="muted">Выбор зависит от того, где нужна энергия.</span></h2></div>
-      <div class="grid">
-        <a class="card card--row card--open span-4" href="#home">
-          <img class="cut " src="img/v6000-1.webp" alt="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью">
-          <h3>Дом</h3>
-          <p>Системы на 10 и 15 кВт·ч держат дом при отключении света и работают с солнечными панелями.</p>
+      <div class="section-head section-head--row"><h2 id="use-h">Накопитель для любой задачи</h2><a class="link" href="podbor.html">Подобрать за минуту</a></div>
+      <div class="uses">
+        <a class="use use--photo use--big m-zoom" href="podbor.html?s=home">
+          <img class="use__photo frame__img" src="img/ef/delta-2-1.webp" srcset="img/sm/ef-delta-2-1.webp 640w, img/ef/delta-2-1.webp 1600w" sizes="(max-width: 639px) 100vw, 720px" width="1600" height="667" alt="EcoFlow DELTA 2 в работе" loading="lazy" data-source="client" data-subject="EcoFlow DELTA 2 в работе">
+          <span class="use__text"><h3>Дом</h3><span>Холодильник, котёл и роутер работают при отключениях.</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
         </a>
-        <a class="card card--row card--open span-4" href="#balcony">
-          <img class="cut " src="img/venus-e-max-1.webp" alt="Настенный накопитель Marstek VENUS E Max" loading="lazy" data-source="client" data-subject="Настенный накопитель Marstek VENUS E Max">
-          <h3>Балкон и квартира</h3>
-          <p>Батареи от 2 до 10 кВт·ч включаются в обычную розетку, без переделки проводки.</p>
+        <a class="use use--photo use--small m-zoom" href="podbor.html?s=dacha">
+          <img class="use__photo frame__img" src="img/ef/delta-3-plus-2.webp" srcset="img/sm/ef-delta-3-plus-2.webp 640w, img/ef/delta-3-plus-2.webp 1600w" sizes="(max-width: 639px) 50vw, 360px" width="1600" height="600" alt="EcoFlow DELTA 3 Plus в работе" loading="lazy" data-source="client" data-subject="EcoFlow DELTA 3 Plus в работе">
+          <span class="use__text"><h3>Дача</h3><span>Свет, насос и зарядка там, где сеть слабая.</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
         </a>
-        <a class="card card--row card--open span-4" href="#camp">
-          <img class="cut " src="img/m2200-4.webp" alt="Переносная станция Marstek MERCURY M2200 с ручками" loading="lazy" data-source="client" data-subject="Переносная станция Marstek MERCURY M2200 с ручками">
-          <h3>Кемпинг и дача</h3>
-          <p>Переносные станции с розетками на 1 800 и 2 400 Вт заряжаются от сети и от панелей.</p>
+        <a class="use use--photo use--small m-zoom" href="podbor.html?s=biz">
+          <img class="use__photo frame__img" src="img/stock/biz.webp" srcset="img/sm/stock-biz.webp 640w, img/stock/biz.webp 1280w" sizes="(max-width: 639px) 50vw, 360px" width="1280" height="853" alt="Холодильные витрины с продуктами в магазине" loading="lazy" data-source="stand-in" data-subject="Холодильные витрины с продуктами в магазине">
+          <span class="use__text"><h3>Бизнес</h3><span>Касса, витрина и камеры не встают.</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
+        </a>
+        <a class="use use--photo use--small m-zoom" href="podbor.html?s=camp">
+          <img class="use__photo frame__img" src="img/ef/delta-3-classic-1.webp" srcset="img/sm/ef-delta-3-classic-1.webp 640w, img/ef/delta-3-classic-1.webp 1536w" sizes="(max-width: 639px) 50vw, 360px" width="1536" height="1160" alt="EcoFlow DELTA 3 Classic в работе" loading="lazy" data-source="client" data-subject="EcoFlow DELTA 3 Classic в работе">
+          <span class="use__text"><h3>Кемпинг</h3><span>Розетка на 2 400 Вт в багажнике.</span></span>
+          <span class="use__go" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="home" aria-labelledby="home-h" style="--h:1;--hm:2">
+  <section class="story" id="story" aria-labelledby="story-h">
+    <img class="story__bg" src="img/story-songkol.webp" srcset="img/sm/story-songkol.webp 900w, img/story-songkol.webp 1276w" sizes="100vw" width="1276" height="768" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap story__in">
+      <h2 id="story-h">Свет там, где нет сети</h2>
+      <p>Юрта на Сон-Куле, дача в горах, кошара на джайлоо: солнечные панели и накопитель дают свет за сотни километров от города.</p>
+      <a class="btn story__btn" href="story.html">Смотреть, как это устроено →</a>
+    </div>
+  </section>
+
+  <section class="g4" aria-label="Модели Marstek">
+    <a class="g4__tile m-zoom" href="models/v6000.html">
+      <img class="g4__img frame__img" src="img/v6000-life2.webp" srcset="img/sm/v6000-life2.webp 640w, img/v6000-life2.webp 1600w" sizes="(max-width: 639px) 100vw, 50vw" width="1600" height="1600" alt="Marstek V6000 на кухне рядом с духовкой" loading="lazy" data-source="client" data-subject="Marstek V6000 на кухне рядом с духовкой">
+      <span class="g4__text"><span class="g4__h">Marstek V6000</span><span class="g4__sub">15 кВт·ч и 6 кВт: около 15 часов при нагрузке 1 кВт</span><span class="g4__more">Подробнее →</span></span>
+    </a>
+    <a class="g4__tile m-zoom" href="models/venus-e-max.html">
+      <img class="g4__img frame__img" src="img/venus-e-max-life.webp" srcset="img/sm/venus-e-max-life.webp 640w, img/venus-e-max-life.webp 1600w" sizes="(max-width: 639px) 100vw, 50vw" width="1600" height="1600" alt="Marstek VENUS E Max на стене кухни рядом с холодильником" loading="lazy" data-source="client" data-subject="Marstek VENUS E Max на стене кухни рядом с холодильником">
+      <span class="g4__text"><span class="g4__h">Marstek VENUS E Max</span><span class="g4__sub">10 кВт·ч для квартиры и дачи, в обычную розетку</span><span class="g4__more">Подробнее →</span></span>
+    </a>
+    <a class="g4__tile m-zoom" href="models/venus-x.html">
+      <img class="g4__img frame__img" src="img/venus-x-life.webp" srcset="img/sm/venus-x-life.webp 640w, img/venus-x-life.webp 1600w" sizes="(max-width: 639px) 100vw, 50vw" width="1600" height="1600" alt="Marstek VENUS X в гараже у дома с солнечными панелями" loading="lazy" data-source="client" data-subject="Marstek VENUS X в гараже у дома с солнечными панелями">
+      <span class="g4__text"><span class="g4__h">Marstek VENUS X</span><span class="g4__sub">Резерв для дома и солнечных панелей</span><span class="g4__more">Подробнее →</span></span>
+    </a>
+    <a class="g4__tile m-zoom" href="models/m2200.html">
+      <img class="g4__img frame__img" src="img/m2200-life.webp" srcset="img/sm/m2200-life.webp 640w, img/m2200-life.webp 1600w" sizes="(max-width: 639px) 100vw, 50vw" width="1600" height="1600" alt="Семья на пикнике у фургона, рядом станция Marstek MERCURY M2200" loading="lazy" data-source="client" data-subject="Семья на пикнике у фургона, рядом станция Marstek MERCURY M2200">
+      <span class="g4__text"><span class="g4__h">Marstek MERCURY M2200</span><span class="g4__sub">Переносная станция для дачи и поездок</span><span class="g4__more">Подробнее →</span></span>
+    </a>
+  </section>
+
+  <section class="section ground-inverse" id="pick" aria-labelledby="pick-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
-      <div class="section-head"><h2 id="home-h">Накопители для дома. <span class="muted">Четыре системы от 10 кВт·ч.</span></h2></div>
-      <div class="grid grid--top">
-        <ul class="rows span-6">
-          <li><span class="rows__name">V6000</span><p>15 кВт·ч и инвертор 6 кВт в одном корпусе с защитой IP65. Около 15 часов при нагрузке 1 кВт.</p><span class="rows__value">15 кВт·ч</span></li>
-          <li><span class="rows__name">VENUS X</span><p>Подключается к уже стоящим панелям, работает тише 30 дБ.</p><span class="rows__value">10 кВт·ч</span></li>
-          <li><span class="rows__name">MARS I SE</span><p>Однофазная система с резервным питанием всего дома.</p><span class="rows__value">10 кВт·ч</span></li>
-          <li><span class="rows__name">VENUS G</span><p>Блоки ставятся друг на друга, ёмкость наращивается по мере надобности.</p><span class="rows__value">до 30 кВт·ч</span></li>
-        </ul>
-        <div class="span-6 start-7"><div class="grid">
-          <div class="span-4"><img class="cut " src="img/v6000-4.webp" alt="Marstek V6000 сбоку: стеклянная панель и алюминиевый корпус" loading="lazy" data-source="client" data-subject="Marstek V6000 сбоку: стеклянная панель и алюминиевый корпус"></div>
-          <div class="span-4"><img class="cut " src="img/venus-x-1.webp" alt="Накопитель Marstek VENUS X" loading="lazy" data-source="client" data-subject="Накопитель Marstek VENUS X"></div>
-          <div class="span-4"><img class="cut " src="img/venus-g-1.webp" alt="Модульная система Marstek VENUS G из нескольких блоков" loading="lazy" data-source="client" data-subject="Модульная система Marstek VENUS G из нескольких блоков"></div>
-        </div></div>
+      <div class="grid grid--middle">
+        <div class="span-6 stack-4">
+          <h2 id="pick-h">Подбор станции за 3 шага</h2>
+          <p class="t-lead">Отметьте, что должно работать без сети. Покажем подходящую модель и сколько часов она продержит ваши приборы.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a></div>
+        </div>
+        <ol class="pick__steps span-6 start-7">
+          <li><span class="steps__n">1</span><b>Где</b><span>дом, дача, бизнес или кемпинг</span></li>
+          <li><span class="steps__n">2</span><b>Приборы</b><span>холодильник, котёл, свет и другие</span></li>
+          <li><span class="steps__n">3</span><b>Результат</b><span>модель, часы работы, расчёт в WhatsApp</span></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section ground-surface" id="balcony" aria-labelledby="balcony-h" style="--h:1;--hm:2">
+  <section class="g4" aria-label="Модели EcoFlow">
+    <a class="g4__tile m-zoom" href="ecoflow/delta-pro-ultra.html">
+      <img class="g4__img frame__img" src="img/ef/delta-pro-ultra-1.webp" srcset="img/sm/ef-delta-pro-ultra-1.webp 640w, img/ef/delta-pro-ultra-1.webp 1600w" sizes="(max-width: 639px) 100vw, 50vw" width="1600" height="900" alt="EcoFlow DELTA Pro Ultra" loading="lazy" data-source="client" data-subject="EcoFlow DELTA Pro Ultra в работе">
+      <span class="g4__text"><span class="g4__h">EcoFlow DELTA Pro Ultra</span><span class="g4__sub">Весь дом при отключениях: 6 900 Вт</span><span class="g4__more">Подробнее →</span></span>
+    </a>
+    <a class="g4__tile m-zoom" href="ecoflow/stream-ultra-x.html">
+      <img class="g4__img frame__img" src="img/ef/stream-ultra-x-1.webp" srcset="img/sm/ef-stream-ultra-x-1.webp 640w, img/ef/stream-ultra-x-1.webp 1400w" sizes="(max-width: 639px) 100vw, 50vw" width="1400" height="1400" alt="EcoFlow STREAM Ultra X" loading="lazy" data-source="client" data-subject="EcoFlow STREAM Ultra X в работе">
+      <span class="g4__text"><span class="g4__h">EcoFlow STREAM Ultra X</span><span class="g4__sub">Домашняя батарея для солнечных панелей</span><span class="g4__more">Подробнее →</span></span>
+    </a>
+    <a class="g4__tile m-zoom" href="ecoflow/delta-2-max.html">
+      <img class="g4__img frame__img" src="img/ef/delta-2-max-1.webp" srcset="img/sm/ef-delta-2-max-1.webp 640w, img/ef/delta-2-max-1.webp 1400w" sizes="(max-width: 639px) 100vw, 50vw" width="1400" height="1400" alt="EcoFlow DELTA 2 Max" loading="lazy" data-source="client" data-subject="EcoFlow DELTA 2 Max в работе">
+      <span class="g4__text"><span class="g4__h">EcoFlow DELTA 2 Max</span><span class="g4__sub">2 048 Вт·ч и 2 400 Вт для дома и дачи</span><span class="g4__more">Подробнее →</span></span>
+    </a>
+    <a class="g4__tile m-zoom" href="ecoflow/delta-3-plus.html">
+      <img class="g4__img frame__img" src="img/ef/delta-3-plus-1.webp" srcset="img/sm/ef-delta-3-plus-1.webp 640w, img/ef/delta-3-plus-1.webp 1600w" sizes="(max-width: 639px) 100vw, 50vw" width="1600" height="757" alt="EcoFlow DELTA 3 Plus" loading="lazy" data-source="client" data-subject="EcoFlow DELTA 3 Plus в работе">
+      <span class="g4__text"><span class="g4__h">EcoFlow DELTA 3 Plus</span><span class="g4__sub">Станция для дома, растёт до 5 кВт·ч</span><span class="g4__more">Подробнее →</span></span>
+    </a>
+  </section>
+
+
+  <section class="section coll" id="c-home" aria-labelledby="c-home-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="balcony-h">Батареи для балкона. <span class="muted">Шесть моделей, которые включаются в розетку.</span></h2></div>
       <div class="grid grid--top">
-        <ul class="rows span-6">
-          <li><span class="rows__name">VENUS E Mini</span><p>Плоский настенный корпус, резерв 1,5 кВт.</p><span class="rows__value">2 кВт·ч</span></li>
-          <li><span class="rows__name">VENUS E 4.0</span><p>Переключается на резерв быстрее 10 мс.</p><span class="rows__value">5 кВт·ч</span></li>
-          <li><span class="rows__name">VENUS E Max</span><p>Ячейки LFP на 10 000 циклов и больше.</p><span class="rows__value">10 кВт·ч</span></li>
-          <li><span class="rows__name">VENUS D</span><p>Четыре входа для панелей до 4 кВт, до шести блоков.</p><span class="rows__value">до 15,36 кВт·ч</span></li>
-          <li><span class="rows__name">JUPITER C Plus</span><p>Стоит на улице: IP65, сенсорный экран.</p><span class="rows__value">до 10,24 кВт·ч</span></li>
-        </ul>
-        <div class="span-6 start-7"><div class="grid">
-          <div class="span-4"><img class="cut " src="img/venus-e-mini-2.webp" alt="Настенная батарея Marstek VENUS E Mini" loading="lazy" data-source="client" data-subject="Настенная батарея Marstek VENUS E Mini"></div>
-          <div class="span-4"><img class="cut " src="img/venus-d-1.webp" alt="Marstek VENUS D: два штабеля из батарейных блоков" loading="lazy" data-source="client" data-subject="Marstek VENUS D: два штабеля из батарейных блоков"></div>
-          <div class="span-4"><img class="cut " src="img/jupiter-c-plus-1.webp" alt="Marstek JUPITER C Plus из трёх блоков с экраном" loading="lazy" data-source="client" data-subject="Marstek JUPITER C Plus из трёх блоков с экраном"></div>
-        </div></div>
+        <a class="coll__hero span-6 m-zoom" href="podbor.html?s=home">
+          <img class="coll__img frame__img" src="img/ef/delta-pro-ultra-3.webp" srcset="img/sm/ef-delta-pro-ultra-3.webp 640w, img/ef/delta-pro-ultra-3.webp 768w" sizes="(max-width: 639px) 100vw, 720px" width="768" height="788" alt="EcoFlow DELTA Pro Ultra в работе" loading="lazy" data-source="client" data-subject="EcoFlow DELTA Pro Ultra в работе">
+          <span class="coll__text"><h2 id="c-home-h">Резерв для дома</h2><span>Холодильник, котёл и свет при отключениях</span></span>
+        </a>
+        <div class="span-6 coll__grid">
+        <a class="tile ptile span-6" href="models/v6000.html">
+          <div class="tile__media"><img srcset="img/sm/v6000-1.webp 420w, img/v6000-1.webp 557w" sizes="(max-width: 639px) 100vw, 640px" width="557" height="1200" class="tile__cut" data-big src="img/v6000-1.webp" alt="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью"></div>
+          <div class="tile__head"><h3>Marstek V6000</h3></div>
+          <p class="tile__facts">15 кВт·ч · 6 кВт</p>
+          <p class="ptile__price ptile__ask">Узнать цену →</p>
+        </a>
+        <a class="tile ptile span-6" href="models/venus-x.html">
+          <div class="tile__media"><img srcset="img/sm/venus-x-1.webp 420w, img/venus-x-1.webp 571w" sizes="(max-width: 639px) 100vw, 640px" width="571" height="1200" class="tile__cut" data-big src="img/venus-x-1.webp" alt="Накопитель Marstek VENUS X: чёрная панель и серебристый торец" loading="lazy" data-source="client" data-subject="Накопитель Marstek VENUS X: чёрная панель и серебристый торец"></div>
+          <div class="tile__head"><h3>Marstek VENUS X</h3></div>
+          <p class="tile__facts">10 кВт·ч · 3,6 или 6 кВт</p>
+          <p class="ptile__price ptile__ask">Узнать цену →</p>
+        </a>
+        <a class="tile ptile span-6" href="ecoflow/delta-pro-3.html">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/delta-pro-3-pack.webp" srcset="img/sm/ef-delta-pro-3-pack.webp 640w, img/ef/delta-pro-3-pack.webp 1400w" sizes="(max-width: 639px) 50vw, 320px" width="1400" height="1400" alt="Станция EcoFlow DELTA Pro 3" loading="lazy" data-source="client" data-subject="Станция EcoFlow DELTA Pro 3"></div>
+          <div class="tile__head"><h3>EcoFlow DELTA Pro 3</h3></div>
+          <p class="tile__facts">4 096 Вт·ч, до 12 кВт·ч · 4 000 Вт</p>
+          <p class="ptile__price">≈ 293 900 сом</p>
+        </a>
+        <a class="tile ptile span-6" href="ecoflow/delta-3-plus.html">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/delta-3-plus-pack.webp" srcset="img/sm/ef-delta-3-plus-pack.webp 640w, img/ef/delta-3-plus-pack.webp 1400w" sizes="(max-width: 639px) 50vw, 320px" width="1400" height="1400" alt="Станция EcoFlow DELTA 3 Plus" loading="lazy" data-source="client" data-subject="Станция EcoFlow DELTA 3 Plus"></div>
+          <div class="tile__head"><h3>EcoFlow DELTA 3 Plus</h3></div>
+          <p class="tile__facts">1 024 Вт·ч, до 5 кВт·ч · 1 800 Вт</p>
+          <p class="ptile__price">≈ 83 900 сом</p>
+        </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="specs" aria-labelledby="specs-h" style="--h:1;--hm:2">
+  <section class="section coll" id="c-trip" aria-labelledby="c-trip-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="specs-h">Характеристики 13 моделей</h2></div>
-      <div class="grid grid--top"><div class="span-6"><table class="spec">
-        <thead><tr><th scope="col">Модель</th><th scope="col">Линейка</th><th scope="col">Ёмкость</th><th scope="col">Мощность</th></tr></thead>
-        <tbody><tr><th scope="row">V6000</th><td>Дом</td><td>15 кВт·ч</td><td>6 кВт</td></tr><tr><th scope="row">VENUS X</th><td>Дом</td><td>10 кВт·ч</td><td>3,6 или 6 кВт</td></tr><tr><th scope="row">MARS I SE</th><td>Дом</td><td>10 кВт·ч</td><td>до 6 кВт</td></tr><tr><th scope="row">VENUS G</th><td>Дом</td><td>до 30 кВт·ч</td><td>5 кВт</td></tr><tr><th scope="row">VENUS E Mini</th><td>Балкон</td><td>2 кВт·ч</td><td>1,5 кВт</td></tr><tr><th scope="row">VENUS E 4.0</th><td>Балкон</td><td>5 кВт·ч</td><td>3 кВт</td></tr><tr><th scope="row">VENUS E Max</th><td>Балкон</td><td>10 кВт·ч</td><td>3,6 кВт</td></tr><tr><th scope="row">VENUS E GEN 3.0</th><td>Балкон</td><td>по запросу</td><td>до 2,5 кВт</td></tr><tr><th scope="row">VENUS D</th><td>Балкон</td><td>до 15,36 кВт·ч</td><td>2,5 кВт</td></tr><tr><th scope="row">JUPITER C Plus</th><td>Балкон</td><td>до 10,24 кВт·ч</td><td>800 Вт</td></tr><tr><th scope="row">MERCURY M2200</th><td>Кемпинг</td><td>2 240 Вт·ч</td><td>2 400 Вт</td></tr><tr><th scope="row">MERCURY M1200</th><td>Кемпинг</td><td>1 030 Вт·ч</td><td>1 800 Вт</td></tr><tr><th scope="row">Solar Generator V500</th><td>Кемпинг</td><td>по запросу</td><td>500 Вт</td></tr></tbody>
-      </table></div>
-      <div class="span-6 start-7" style="--cut-h:520px"><img class="cut" src="img/mars-i-se-1.webp" alt="Накопитель Marstek MARS I SE: высокий корпус с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Накопитель Marstek MARS I SE: высокий корпус с чёрной стеклянной панелью"></div></div>
-    </div>
-  </section>
-
-  <section class="section ground-inverse" id="camp" aria-labelledby="camp-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}' style="--h:1;--hm:2">
-    <div class="wrap">
-      <div class="section-head"><h2 id="camp-h">Станции для кемпинга и дачи. <span class="muted">Розетка там, где нет сети.</span></h2></div>
       <div class="grid grid--top">
-        <div class="span-4"><img class="cut " src="img/m2200-2.webp" alt="Marstek MERCURY M2200: белый корпус, экран, розетки и вентиляторы сбоку" loading="lazy" data-source="client" data-subject="Marstek MERCURY M2200: белый корпус, экран, розетки и вентиляторы сбоку">
-          <h3>MERCURY M2200</h3><p>2 240 Вт·ч и розетки на 2 400 Вт. Ёмкость расширяется до 6 720 Вт·ч.</p></div>
-        <div class="span-4"><img class="cut " src="img/m1200-2.webp" alt="Marstek MERCURY M1200 с двумя розетками на торце" loading="lazy" data-source="client" data-subject="Marstek MERCURY M1200 с двумя розетками на торце">
-          <h3>MERCURY M1200</h3><p>1 030 Вт·ч и 1 800 Вт. Заряжается от сети и от панелей до 800 Вт.</p></div>
-        <div class="span-4"><img class="cut " src="img/v500-4.webp" alt="Солнечный генератор Marstek V500 с радиатором и разъёмами" loading="lazy" data-source="client" data-subject="Солнечный генератор Marstek V500 с радиатором и разъёмами">
-          <h3>Solar Generator V500</h3><p>500 Вт с защитой IP65: подключается к панелям и работает под дождём.</p></div>
+        <a class="coll__hero span-6 m-zoom" href="podbor.html?s=camp">
+          <img class="coll__img frame__img" src="img/ef/delta-2-2.webp" srcset="img/sm/ef-delta-2-2.webp 640w, img/ef/delta-2-2.webp 1600w" sizes="(max-width: 639px) 100vw, 720px" width="1600" height="667" alt="EcoFlow DELTA 2 в работе" loading="lazy" data-source="client" data-subject="EcoFlow DELTA 2 в работе">
+          <span class="coll__text"><h2 id="c-trip-h">Дача и поездки</h2><span>Розетка там, где нет сети</span></span>
+        </a>
+        <div class="span-6 coll__grid">
+        <a class="tile ptile span-6" href="ecoflow/river-3-plus.html">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/river-3-plus-pack.webp" srcset="img/sm/ef-river-3-plus-pack.webp 640w, img/ef/river-3-plus-pack.webp 1400w" sizes="(max-width: 639px) 50vw, 320px" width="1400" height="1400" alt="Станция EcoFlow RIVER 3 Plus" loading="lazy" data-source="client" data-subject="Станция EcoFlow RIVER 3 Plus"></div>
+          <div class="tile__head"><h3>EcoFlow RIVER 3 Plus</h3></div>
+          <p class="tile__facts">286 Вт·ч, до 858 Вт·ч · 600 Вт</p>
+          <p class="ptile__price">≈ 30 900 сом</p>
+        </a>
+        <a class="tile ptile span-6" href="ecoflow/delta-3-classic.html">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/delta-3-classic-pack.webp" srcset="img/sm/ef-delta-3-classic-pack.webp 640w, img/ef/delta-3-classic-pack.webp 1400w" sizes="(max-width: 639px) 50vw, 320px" width="1400" height="1400" alt="Станция EcoFlow DELTA 3 Classic" loading="lazy" data-source="client" data-subject="Станция EcoFlow DELTA 3 Classic"></div>
+          <div class="tile__head"><h3>EcoFlow DELTA 3 Classic</h3></div>
+          <p class="tile__facts">1 024 Вт·ч · 1 800 Вт</p>
+          <p class="ptile__price">≈ 51 900 сом</p>
+        </a>
+        <a class="tile ptile span-6" href="models/m2200.html">
+          <div class="tile__media"><img srcset="img/sm/m2200-4.webp 420w, img/m2200-4.webp 1200w" sizes="(max-width: 639px) 100vw, 640px" width="1200" height="949" class="tile__cut" data-big src="img/m2200-4.webp" alt="Переносная станция Marstek MERCURY M2200 с ручками" loading="lazy" data-source="client" data-subject="Переносная станция Marstek MERCURY M2200 с ручками"></div>
+          <div class="tile__head"><h3>Marstek MERCURY M2200</h3></div>
+          <p class="tile__facts">2 240 Вт·ч · 2 400 Вт</p>
+          <p class="ptile__price ptile__ask">Узнать цену →</p>
+        </a>
+        <a class="tile ptile span-6" href="models/m1200.html">
+          <div class="tile__media"><img srcset="img/sm/m1200-2.webp 420w, img/m1200-2.webp 1200w" sizes="(max-width: 639px) 100vw, 640px" width="1200" height="658" class="tile__cut" data-big src="img/m1200-2.webp" alt="Marstek MERCURY M1200 с двумя розетками на торце" loading="lazy" data-source="client" data-subject="Marstek MERCURY M1200 с двумя розетками на торце"></div>
+          <div class="tile__head"><h3>Marstek MERCURY M1200</h3></div>
+          <p class="tile__facts">1 030 Вт·ч · 1 800 Вт</p>
+          <p class="ptile__price ptile__ask">Узнать цену →</p>
+        </a>
+        </div>
       </div>
     </div>
   </section>
 
+  <section class="section coll" id="c-flat" aria-labelledby="c-flat-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <a class="coll__hero span-6 m-zoom" href="podbor.html?s=dacha">
+          <img class="coll__img frame__img" src="img/venus-e-max-life2.webp" srcset="img/sm/venus-e-max-life2.webp 640w, img/venus-e-max-life2.webp 1600w" sizes="(max-width: 639px) 100vw, 720px" width="1600" height="1600" alt="Marstek VENUS E Max на стене гостиной, рядом спит собака" loading="lazy" data-source="client" data-subject="Marstek VENUS E Max на стене гостиной, рядом спит собака">
+          <span class="coll__text"><h2 id="c-flat-h">Квартира и балкон</h2><span>Включаются в обычную розетку</span></span>
+        </a>
+        <div class="span-6 coll__grid">
+        <a class="tile ptile span-6" href="models/venus-e-max.html">
+          <div class="tile__media"><img srcset="img/sm/venus-e-max-1.webp 420w, img/venus-e-max-1.webp 714w" sizes="(max-width: 639px) 100vw, 640px" width="714" height="1200" class="tile__cut" data-big src="img/venus-e-max-1.webp" alt="Настенный накопитель Marstek VENUS E Max" loading="lazy" data-source="client" data-subject="Настенный накопитель Marstek VENUS E Max"></div>
+          <div class="tile__head"><h3>Marstek VENUS E Max</h3></div>
+          <p class="tile__facts">10 кВт·ч · 3,6 кВт</p>
+          <p class="ptile__price ptile__ask">Узнать цену →</p>
+        </a>
+        <a class="tile ptile span-6" href="models/venus-e-4.html">
+          <div class="tile__media"><img srcset="img/sm/venus-e-4-1.webp 420w, img/venus-e-4-1.webp 734w" sizes="(max-width: 639px) 100vw, 640px" width="734" height="894" class="tile__cut" data-big src="img/venus-e-4-1.webp" alt="Батарея Marstek VENUS E 4.0 с дисплеем на чёрной панели" loading="lazy" data-source="client" data-subject="Батарея Marstek VENUS E 4.0 с дисплеем на чёрной панели"></div>
+          <div class="tile__head"><h3>Marstek VENUS E 4.0</h3></div>
+          <p class="tile__facts">5 кВт·ч · 3 кВт</p>
+          <p class="ptile__price ptile__ask">Узнать цену →</p>
+        </a>
+        <a class="tile ptile span-6" href="ecoflow/stream-ultra-x.html">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/stream-ultra-x-pack.webp" srcset="img/sm/ef-stream-ultra-x-pack.webp 640w, img/ef/stream-ultra-x-pack.webp 1400w" sizes="(max-width: 639px) 50vw, 320px" width="1400" height="1400" alt="Станция EcoFlow STREAM Ultra X" loading="lazy" data-source="client" data-subject="Станция EcoFlow STREAM Ultra X"></div>
+          <div class="tile__head"><h3>EcoFlow STREAM Ultra X</h3></div>
+          <p class="tile__facts">3,84 кВт·ч, до 23 кВт·ч · 2 300 Вт</p>
+          <p class="ptile__price">≈ 111 900 сом</p>
+        </a>
+        <a class="tile ptile span-6" href="ecoflow/delta-2.html">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/delta-2-pack.webp" srcset="img/sm/ef-delta-2-pack.webp 640w, img/ef/delta-2-pack.webp 1400w" sizes="(max-width: 639px) 50vw, 320px" width="1400" height="1400" alt="Станция EcoFlow DELTA 2" loading="lazy" data-source="client" data-subject="Станция EcoFlow DELTA 2"></div>
+          <div class="tile__head"><h3>EcoFlow DELTA 2</h3></div>
+          <p class="tile__facts">1 024 Вт·ч, до 3 кВт·ч · 1 800 Вт</p>
+          <p class="ptile__price">≈ 62 900 сом</p>
+        </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner banner--photo" aria-labelledby="b-solar">
+    <img aria-hidden="true" class="banner__bg" src="img/ef/stream-ultra-x-2.webp" srcset="img/sm/ef-stream-ultra-x-2.webp 640w, img/ef/stream-ultra-x-2.webp 1600w" sizes="100vw" width="1600" height="907" alt="" loading="lazy" data-source="client" data-subject="EcoFlow STREAM Ultra X в работе">
+    <div class="wrap banner__in">
+      <h2 id="b-solar">Солнечные станции под ключ</h2>
+      <p class="banner__line">Панели, инверторы Deye, накопители Marstek и EcoFlow STREAM: ставим вместе, считаем под ваш дом.</p>
+      <div class="banner__links"><a class="link" href="https://wa.me/996551884455" target="_blank" rel="noopener">Обсудить станцию в WhatsApp</a><a class="link" href="podbor.html">Подобрать накопитель</a></div>
+    </div>
+  </section>
+
+  <section class="section run" id="runtime" aria-labelledby="runtime-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="runtime-h">Сколько проработает станция</h2><a class="link" href="podbor.html">Посчитать для своих приборов</a></div>
+      <div class="run__pick" role="group" aria-label="Модель"><button type="button" class="run__chip" data-run-col="1" aria-pressed="false">RIVER 3 Plus</button><button type="button" class="run__chip" data-run-col="2" aria-pressed="true">DELTA 3 Plus</button><button type="button" class="run__chip" data-run-col="3" aria-pressed="false">DELTA 2 Max</button><button type="button" class="run__chip" data-run-col="4" aria-pressed="false">DELTA Pro Ultra</button><button type="button" class="run__chip" data-run-col="5" aria-pressed="false">V6000</button></div>
+      <div class="run__scroll">
+        <table class="run__table" data-col="2">
+          <thead><tr><th scope="col"><span class="sr-only">Прибор</span></th><th scope="col"><a href="ecoflow/river-3-plus.html"><img class="run__img" src="img/ef/river-3-plus-pack.webp" srcset="img/sm/ef-river-3-plus-pack.webp 640w, img/ef/river-3-plus-pack.webp 1400w" sizes="120px" width="1400" height="1400" alt="Станция EcoFlow RIVER 3 Plus" loading="lazy" data-source="client" data-subject="Станция EcoFlow RIVER 3 Plus"><span class="run__name">EcoFlow RIVER 3 Plus</span><span class="run__cap">286 Вт·ч · 600 Вт</span></a></th><th scope="col"><a href="ecoflow/delta-3-plus.html"><img class="run__img" src="img/ef/delta-3-plus-pack.webp" srcset="img/sm/ef-delta-3-plus-pack.webp 640w, img/ef/delta-3-plus-pack.webp 1400w" sizes="120px" width="1400" height="1400" alt="Станция EcoFlow DELTA 3 Plus" loading="lazy" data-source="client" data-subject="Станция EcoFlow DELTA 3 Plus"><span class="run__name">EcoFlow DELTA 3 Plus</span><span class="run__cap">1 024 Вт·ч · 1,8 кВт</span></a></th><th scope="col"><a href="ecoflow/delta-2-max.html"><img class="run__img" src="img/ef/delta-2-max-pack.webp" srcset="img/sm/ef-delta-2-max-pack.webp 640w, img/ef/delta-2-max-pack.webp 1400w" sizes="120px" width="1400" height="1400" alt="Станция EcoFlow DELTA 2 Max" loading="lazy" data-source="client" data-subject="Станция EcoFlow DELTA 2 Max"><span class="run__name">EcoFlow DELTA 2 Max</span><span class="run__cap">2 048 Вт·ч · 2,4 кВт</span></a></th><th scope="col"><a href="ecoflow/delta-pro-ultra.html"><img class="run__img" src="img/ef/delta-pro-ultra-pack.webp" srcset="img/sm/ef-delta-pro-ultra-pack.webp 640w, img/ef/delta-pro-ultra-pack.webp 1200w" sizes="120px" width="1200" height="1200" alt="Станция EcoFlow DELTA Pro Ultra" loading="lazy" data-source="client" data-subject="Станция EcoFlow DELTA Pro Ultra"><span class="run__name">EcoFlow DELTA Pro Ultra</span><span class="run__cap">6 кВт·ч · 6,9 кВт</span></a></th><th scope="col"><a href="models/v6000.html"><img srcset="img/sm/v6000-1.webp 420w, img/v6000-1.webp 557w" sizes="(max-width: 639px) 100vw, 420px" width="557" height="1200" class="run__img" src="img/v6000-1.webp" alt="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью" loading="lazy" data-source="client" data-subject="Напольный накопитель Marstek V6000 с чёрной стеклянной панелью"><span class="run__name">Marstek V6000</span><span class="run__cap">15 кВт·ч · 6 кВт</span></a></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="run__ap"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm0 4h14m-4-3v6"/></svg><span>Холодильник</span><small>150 Вт</small></span></th><td>1,7 ч</td><td>6,1 ч</td><td>12 ч</td><td>36 ч</td><td>3,8 сут</td></tr>
+            <tr><th scope="row"><span class="run__ap"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 8c2-3-2-3 0-6m4.5 6c2-3-2-3 0-6M6 10h.01M6 14h.01M10 16v-4m4 4v-4m4 4v-4"/><path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3M5 20v2m14-2v2"/></g></svg><span>Котёл (насос)</span><small>100 Вт</small></span></th><td>2,6 ч</td><td>9,2 ч</td><td>18 ч</td><td>2,3 сут</td><td>5,6 сут</td></tr>
+            <tr><th scope="row"><span class="run__ap"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.01 18H6m4.01 0H10m5-8v4m2.84-6.83a4 4 0 0 0-5.66 0m8.48-2.83a8 8 0 0 0-11.31 0"/></g></svg><span>Роутер и камеры</span><small>30 Вт</small></span></th><td>8,6 ч</td><td>31 ч</td><td>2,6 сут</td><td>7,5 сут</td><td>19 сут</td></tr>
+            <tr><th scope="row"><span class="run__ap"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 2v5m2.829 8.998a3 3 0 1 1-5.658 0"/><path d="M20.92 14.606A1 1 0 0 1 20 16H4a1 1 0 0 1-.92-1.394l3-7A1 1 0 0 1 7 7h10a1 1 0 0 1 .92.606z"/></g></svg><span>Свет, 6 LED-ламп</span><small>60 Вт</small></span></th><td>4,3 ч</td><td>15 ч</td><td>31 ч</td><td>3,8 сут</td><td>9,4 сут</td></tr>
+            <tr><th scope="row"><span class="run__ap"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m17 2l-5 5l-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/></g></svg><span>Телевизор</span><small>100 Вт</small></span></th><td>2,6 ч</td><td>9,2 ч</td><td>18 ч</td><td>2,3 сут</td><td>5,6 сут</td></tr>
+            <tr><th scope="row"><span class="run__ap"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zm2.054 10.987H3.946"/></svg><span>Ноутбук</span><small>60 Вт</small></span></th><td>4,3 ч</td><td>15 ч</td><td>31 ч</td><td>3,8 сут</td><td>9,4 сут</td></tr>
+            <tr><th scope="row"><span class="run__ap"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 8c2-3-2-3 0-6m4.5 6c2-3-2-3 0-6M6 10h.01M6 14h.01M10 16v-4m4 4v-4m4 4v-4"/><path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3M5 20v2m14-2v2"/></g></svg><span>Обогреватель</span><small>1 000 Вт</small></span></th><td><span class="run__no">мощности мало</span></td><td>55 мин</td><td>1,8 ч</td><td>5,4 ч</td><td>14 ч</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="run__note">Один прибор от полностью заряженной батареи без доп. блоков, доступно 90% ёмкости. Холодильник и котёл включаются циклами, поэтому на деле работают дольше.</p>
+    </div>
+  </section>
+
+  <section class="section vs" id="vs" aria-labelledby="vs-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="vs-h">Станция, генератор или инвертор с АКБ</h2><p class="t-lead">Три способа пережить отключение света. Сравнили по тому, что важно дома.</p></div>
+      <div class="vs__scroll">
+        <table class="vs__table">
+          <thead><tr><th scope="col"><span class="sr-only">Что сравниваем</span></th>
+            <th scope="col" class="vs__best"><span class="vs__tag">Наш выбор</span><img class="vs__img" src="img/ef/delta-3-plus-pack.webp" srcset="img/sm/ef-delta-3-plus-pack.webp 640w, img/ef/delta-3-plus-pack.webp 1400w" sizes="160px" width="1400" height="1400" alt="Станция EcoFlow DELTA 3 Plus" loading="lazy" data-source="client" data-subject="Станция EcoFlow DELTA 3 Plus"><span class="vs__h">Станция EcoFlow или Marstek</span></th>
+            <th scope="col"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5m-4 16V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16m-1 0h13M3 9h11"/></svg><span class="vs__h">Бензиновый генератор</span></th>
+            <th scope="col"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 7l-3 5h4l-3 5m5.856-11H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935M22 14v-4M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"/></svg><span class="vs__h">Инвертор со свинцовыми АКБ</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Шум и выхлоп</th><td class="vs__best"><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>Тихо, без выхлопа: можно дома</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Шумит и дымит, только на улице</span></span></td><td><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>Тихо</span></span></td></tr>
+            <tr><th scope="row">Когда пропал свет</th><td class="vs__best"><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>Переключается сама, за доли секунды</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Нужно выйти, завести и подключить</span></span></td><td><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>Переключается сам</span></span></td></tr>
+            <tr><th scope="row">Батарея</th><td class="vs__best"><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>LiFePO4: тысячи циклов зарядки</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Батареи нет, работает, пока есть бензин</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Свинцовые АКБ: сотни циклов, боятся глубокого разряда</span></span></td></tr>
+            <tr><th scope="row">Обслуживание</th><td class="vs__best"><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>Не нужно</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Бензин, масло, фильтры</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Следить за АКБ и менять их</span></span></td></tr>
+            <tr><th scope="row">Солнечные панели</th><td class="vs__best"><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>Подключаются напрямую</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Нельзя</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Только с отдельным контроллером</span></span></td></tr>
+            <tr><th scope="row">Установка</th><td class="vs__best"><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>Включили в розетку, и работает</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Место на улице и проводка</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Монтаж мастером, место под АКБ</span></span></td></tr>
+            <tr><th scope="row">Перенести</th><td class="vs__best"><span class="vs__v vs__v--ok"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></svg><span>Переносные модели на ручках и колёсах</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Тяжёлый, вместе с канистрой</span></span></td><td><span class="vs__v vs__v--no"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg><span>Стоит на месте</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row"><a class="btn btn--primary" href="podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="https://wa.me/996551884455" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="why-h">Почему Solar.kg: 4 причины</h2></div>
+      <ul class="why">
+        <li><b>Официальный представитель</b><span>Marstek и Blue Carbon, партнёр EcoFlow</span></li>
+        <li><b>Дистрибьютор Deye</b><span>инверторы для солнечных станций</span></li>
+        <li><b>Установка под ключ</b><span>ставим накопители и солнечные станции</span></li>
+        <li><b>Расчёт в WhatsApp</b><span>модель и цена под ваши приборы</span></li>
+      </ul>
+    </div>
+  </section>
+
+<!-- @request: общий блок, пишет tools/build.mjs -->
   <section class="section" id="request" aria-labelledby="request-h" style="--h:1">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 stack-4">
           <h2 id="request-h">Заявка на цену</h2>
-          <p class="t-lead">Напишите, какая модель нужна и для чего. Цену и срок поставки в Бишкек пришлём ответным письмом.</p>
-          <div style="--cut-h:420px;max-width:420px"><img class="cut" src="img/venus-e-gen3-2.webp" alt="Накопитель Marstek VENUS E GEN 3.0 на ножках" loading="lazy" data-source="client" data-subject="Накопитель Marstek VENUS E GEN 3.0 на ножках"></div>
+          <p class="t-lead">Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.</p>
+          <div class="request__pic"><img srcset="img/sm/venus-e-gen3-2.webp 420w, img/venus-e-gen3-2.webp 734w" sizes="(max-width: 639px) 100vw, 640px" width="734" height="1019" class="cut" data-big src="img/venus-e-gen3-2.webp" alt="Накопитель Marstek VENUS E GEN 3.0 на ножках" loading="lazy" data-source="client" data-subject="Накопитель Marstek VENUS E GEN 3.0 на ножках"></div>
         </div>
-        <form class="form span-6 start-7" action="mailto:hello@solarkg.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Заявка отправлена. Ответим письмом." novalidate>
+        <form class="form span-6 start-7" action="https://wa.me/996551884455" method="get" target="_blank" data-wa novalidate>
           <div class="field"><label for="f-name">Имя</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Напишите, как к вам обращаться.</p></div>
-          <div class="field"><label for="f-email">Электронная почта</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Напишите адрес со знаком @.</p></div>
           <div class="field"><label for="f-model">Модель и задача</label>
             <input id="f-model" name="model" type="text" autocomplete="off" required aria-describedby="f-model-err">
             <p class="field__error" id="f-model-err" hidden>Напишите модель или что нужно запитать.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Отправить заявку</button></div>
+          <input type="hidden" name="text" value="">
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Отправить в WhatsApp</button></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
       </div>
     </div>
   </section>
+  <!-- /@request -->
 </main>
 
+<section class="awbar" aria-labelledby="awbar-h">
+  <div class="wrap">
+    <h2 class="awbar__h" id="awbar-h">Награды брендов, которые мы продаём</h2>
+    <div class="awbar__groups">
+      <div class="awbar__group"><p class="awbar__brand">Marstek</p><ul class="awbar__list awbar__list--mk"><li><img src="img/awards/mk-if-2026.webp" alt="iF Design Award 2026, Marstek VENUS E" title="iF Design Award 2026, Marstek VENUS E" loading="lazy" data-source="client" data-subject="iF Design Award 2026, Marstek VENUS E"></li><li><img src="img/awards/mk-reddot-2025.webp" alt="Red Dot 2025, Marstek SATURN-C B2500" title="Red Dot 2025, Marstek SATURN-C B2500" loading="lazy" data-source="client" data-subject="Red Dot 2025, Marstek SATURN-C B2500"></li><li><img src="img/awards/mk-solarprosumer.webp" alt="SolarProsumer Award 2025/26, Германия" title="SolarProsumer Award 2025/26, Германия" loading="lazy" data-source="client" data-subject="SolarProsumer Award 2025/26, Германия"></li><li><img src="img/awards/mk-if-2023.webp" alt="iF Design Award 2023" title="iF Design Award 2023" loading="lazy" data-source="client" data-subject="iF Design Award 2023"></li><li><img src="img/awards/mk-epda-2023.webp" alt="European Product Design Award 2023" title="European Product Design Award 2023" loading="lazy" data-source="client" data-subject="European Product Design Award 2023"></li><li><img src="img/awards/mk-ida-2023.webp" alt="IDA Design Awards 2023, почётное упоминание" title="IDA Design Awards 2023, почётное упоминание" loading="lazy" data-source="client" data-subject="IDA Design Awards 2023, почётное упоминание"></li></ul></div>
+      <div class="awbar__group"><p class="awbar__brand">EcoFlow</p><ul class="awbar__list awbar__list--ef"><li><img src="img/awards/ef-reddot.webp" alt="Red Dot ×10" title="Red Dot ×10" loading="lazy" data-source="client" data-subject="Red Dot"><span>×10</span></li><li><img src="img/awards/ef-if.webp" alt="iF Design Award ×9" title="iF Design Award ×9" loading="lazy" data-source="client" data-subject="iF Design Award"><span>×9</span></li><li><img src="img/awards/ef-ces.webp" alt="CES Innovation Awards ×6" title="CES Innovation Awards ×6" loading="lazy" data-source="client" data-subject="CES Innovation Awards"><span>×6</span></li><li><img src="img/awards/ef-time.webp" alt="TIME Best Inventions ×3" title="TIME Best Inventions ×3" loading="lazy" data-source="client" data-subject="TIME Best Inventions"><span>×3</span></li><li><img src="img/awards/ef-german.webp" alt="German Design Award" title="German Design Award" loading="lazy" data-source="client" data-subject="German Design Award"></li><li><img src="img/awards/ef-yanko.webp" alt="Yanko Design Award ×2" title="Yanko Design Award ×2" loading="lazy" data-source="client" data-subject="Yanko Design Award"><span>×2</span></li><li><img src="img/awards/ef-ux.webp" alt="UX Design Award" title="UX Design Award" loading="lazy" data-source="client" data-subject="UX Design Award"></li></ul></div>
+    </div>
+  </div>
+</section>
+<!-- @footer: общий блок, пишет tools/build.mjs -->
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
+    <div class="closing__cta">
       <div class="section-head--split">
-        <div><h2 id="close-h">Цена на накопитель Marstek</h2><p class="t-lead">Поставка в Бишкек от официального представителя.</p></div>
-        <a class="btn btn--primary" href="#request">Запросить цену<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Цена на Marstek и EcoFlow</h2><p class="t-lead">Поставка в Бишкек, подбор и установка от Solar.kg.</p></div>
+        <a class="btn btn--primary" href="https://wa.me/996551884455" target="_blank" rel="noopener">Написать в WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="img/m1200-inside.jpg" alt="Станция Marstek в разрезе: платы, конденсаторы и батарейные ячейки внутри корпуса" loading="lazy" data-source="client" data-subject="внутреннее устройство станции Marstek"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
-          <p class="footer__lede">Официальный представитель Marstek в Кыргызстане. Бишкек.</p>
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
+          <p class="footer__lede">Официальный представитель Marstek и Blue Carbon, дистрибьютор Deye. Бишкек.</p>
         </div>
-        <div class="span-2 start-9 footer__col"><h3>Линейки</h3><ul><li><a href="#home">Для дома</a></li><li><a href="#balcony">Для балкона</a></li><li><a href="#camp">Для кемпинга</a></li></ul></div>
-        <div class="span-2 start-11 footer__col"><h3>Модели</h3><ul><li><a href="#specs">Характеристики</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="index.html">Главная</a></li><li><a href="catalog.html">Marstek</a></li><li><a href="ecoflow.html">EcoFlow</a></li><li><a href="podbor.html">Подбор</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Линейки</h3><ul><li><a href="catalog.html#home">Для дома</a></li><li><a href="catalog.html#balcony">Для балкона</a></li><li><a href="catalog.html#camp">Для кемпинга</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Контакты</h3><ul><li><a href="https://wa.me/996551884455" target="_blank" rel="noopener">WhatsApp +996 551 88 44 55</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Solar.kg</span>
         <div class="socials"></div>
-        <span class="credits">Фотографии продуктов: Marstek. Названия и логотипы принадлежат их владельцам.</span>
+        <span class="credits">Фотографии продуктов: Marstek. Фото EcoFlow: EcoFlow. Фото Marstek в интерьере: Marstek. Фото сценариев с Wikimedia Commons: Kjetil Ree (CC BY-SA 3.0). Названия и логотипы принадлежат их владельцам.</span>
       </div>
     </div>
   </div>
 </footer>
+<div class="mbar" aria-label="Быстрая связь">
+  <a class="mbar__wa" href="https://wa.me/996551884455?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Solar.kg." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></svg><span>WhatsApp</span></a>
+  <a class="mbar__alt" href="podbor.html">Подобрать станцию</a>
+</div>
+<!-- /@footer -->
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script src="site.js?v=b927ced0" defer></script>
 </body>
 </html>
