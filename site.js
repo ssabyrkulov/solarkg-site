@@ -20,47 +20,47 @@ document.addEventListener('change', (e) => {
   for (const a of document.querySelectorAll('[data-bundle-wa]')) a.href = `${box.dataset.wa}?text=${encodeURIComponent(text)}`;
 });
 
-// Слайд-шоу на первом экране главной: листается само каждые 6 секунд, пауза при наведении и фокусе,
-// без автопрокрутки при «уменьшить движение». Стрелки, точки и свайп на телефоне.
+// Слайд-шоу на первом экране главной: вкладки с названиями внизу (как у EcoFlow), полоска отсчёта,
+// кнопка паузы. Пауза при наведении и фокусе; при «уменьшить движение» само не листается. Свайп на телефоне.
 (() => {
   const box = document.querySelector('[data-slides]');
   if (!box) return;
   const slides = [...box.querySelectorAll('.slide')];
-  const dots = [...box.querySelectorAll('[data-slide-to]')];
+  const tabs = [...box.querySelectorAll('[data-slide-to]')];
+  const pauseBtn = box.querySelector('[data-slide-pause]');
   const MS = 6000;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, timer = null, hold = false;
+  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, timer = null, hover = false;
   box.style.setProperty('--slide-ms', `${MS}ms`);
+  function sync() {
+    box.classList.toggle('is-stopped', stopped);
+    box.classList.toggle('is-paused', hover && !stopped);
+    if (pauseBtn) { pauseBtn.setAttribute('aria-pressed', String(stopped)); pauseBtn.setAttribute('aria-label', stopped ? 'Запустить слайд-шоу' : 'Остановить слайд-шоу'); }
+  }
   function show(n) {
     cur = (n + slides.length) % slides.length;
     slides.forEach((s, i) => {
       const on = i === cur;
       s.classList.toggle('is-on', on);
-      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      s.setAttribute('aria-hidden', String(!on));
       for (const a of s.querySelectorAll('a')) { if (on) a.removeAttribute('tabindex'); else a.tabIndex = -1; }
-      if (on) { const img = s.querySelector('img[loading="lazy"]'); if (img) img.loading = 'eager'; }
+      if (on) for (const img of s.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager';
     });
-    dots.forEach((d, i) => {
-      d.classList.toggle('is-on', i === cur);
-      if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-      const bar = d.querySelector('span'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    tabs.forEach((t, i) => {
+      t.classList.toggle('is-on', i === cur); t.setAttribute('aria-selected', String(i === cur));
+      const bar = t.querySelector('.slides__line'); bar.style.display = 'none'; void bar.offsetWidth; bar.style.display = '';
     });
     plan();
   }
-  function plan() {
-    clearTimeout(timer);
-    if (!still && !hold) timer = setTimeout(() => show(cur + 1), MS);
-  }
-  function pause(p) { hold = p; box.classList.toggle('is-paused', p); if (p) clearTimeout(timer); else plan(); }
+  function plan() { clearTimeout(timer); sync(); if (!stopped && !hover) timer = setTimeout(() => show(cur + 1), MS); }
   box.addEventListener('click', (e) => {
-    const d = e.target.closest('[data-slide-to]'); if (d) show(+d.dataset.slideTo);
-    if (e.target.closest('[data-slide-next]')) show(cur + 1);
-    if (e.target.closest('[data-slide-prev]')) show(cur - 1);
+    const t = e.target.closest('[data-slide-to]'); if (t) show(+t.dataset.slideTo);
+    if (e.target.closest('[data-slide-pause]')) { stopped = !stopped; if (!stopped) show(cur); else plan(); }
   });
-  box.addEventListener('mouseenter', () => pause(true));
-  box.addEventListener('mouseleave', () => pause(false));
-  box.addEventListener('focusin', () => pause(true));
-  box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) pause(false); });
+  box.addEventListener('mouseenter', () => { hover = true; plan(); });
+  box.addEventListener('mouseleave', () => { hover = false; show(cur); });
+  box.addEventListener('focusin', () => { hover = true; plan(); });
+  box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) { hover = false; plan(); } });
   let x0 = null;
   box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', (e) => {
@@ -68,6 +68,5 @@ document.addEventListener('change', (e) => {
     if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else plan(); });
-  if (still) dots.forEach((d) => d.querySelector('span').style.animation = 'none');
   plan();
 })();

@@ -561,10 +561,11 @@ function heroSlides(pre, efHero, dpu) {
   const d2m = EF.find((x) => x.id === 'delta-2-max'); const tr = EF.find((x) => x.id === 'trail-300');
   const bg = (p, ph, first) => efImg(p, ph, pre, 'banner__bg slide__bg', '100vw', !first).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ');
   const slides = [
-    { img: bg(efHero, efLife(efHero)[0], true), h: 'Marstek и EcoFlow: свет без перебоев', lead: 'Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.', a: ['podbor.html', 'Подобрать станцию'], b: ['ecoflow.html', 'Смотреть EcoFlow'] },
-    { img: bg(dpu, efLife(dpu)[1]), h: 'Весь дом при отключениях', lead: 'EcoFlow DELTA Pro Ultra: 6 кВт·ч и 6 900 Вт. Котёл, холодильник и свет работают, пока нет сети.', a: [efUrl(pre, dpu), 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'] },
-    { img: bg(d2m, efLife(d2m)[0]), h: 'Дача без генератора', lead: 'EcoFlow DELTA 2 Max: 2 048 Вт·ч и 2 400 Вт. Тихо, без бензина, заряжается от солнечной панели.', a: [efUrl(pre, d2m), 'Подробнее'], b: ['podbor.html?s=dacha', 'Подобрать для дачи'] },
-    { img: bg(tr, efLife(tr)[0]), h: 'Свет и зарядка в походе', lead: 'EcoFlow TRAIL 300 DC: 288 Вт·ч в рюкзаке. Фонари, телефоны и колонка на всю ночь.', a: [efUrl(pre, tr), 'Подробнее'], b: ['podbor.html?s=camp', 'Подобрать для поездок'] },
+    { img: bg(efHero, efLife(efHero)[0], true), h: 'Marstek и EcoFlow: свет без перебоев', lead: 'Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.', a: ['podbor.html', 'Подобрать станцию'], b: ['ecoflow.html', 'Смотреть EcoFlow'], tab: 'Solar.kg' },
+    { img: lifeImg('v6000-life', 'banner__bg slide__bg', '100vw', false).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" '), h: 'Гроза отключила сеть, а дома светло', lead: 'Marstek V6000: 15 кВт·ч и 6 кВт в одном корпусе. Около 15 часов при нагрузке 1 кВт.', a: ['models/v6000.html', 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'Marstek V6000' },
+    { img: bg(dpu, efLife(dpu)[1]), h: 'Весь дом при отключениях', lead: 'EcoFlow DELTA Pro Ultra: 6 кВт·ч и 6 900 Вт. Котёл, холодильник и свет работают, пока нет сети.', a: [efUrl(pre, dpu), 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'DELTA Pro Ultra' },
+    { img: bg(d2m, efLife(d2m)[0]), h: 'Дача без генератора', lead: 'EcoFlow DELTA 2 Max: 2 048 Вт·ч и 2 400 Вт. Тихо, без бензина, заряжается от солнечной панели.', a: [efUrl(pre, d2m), 'Подробнее'], b: ['podbor.html?s=dacha', 'Подобрать для дачи'], tab: 'DELTA 2 Max' },
+    { img: bg(tr, efLife(tr)[0]), h: 'Свет и зарядка в походе', lead: 'EcoFlow TRAIL 300 DC: 288 Вт·ч в рюкзаке. Фонари, телефоны и колонка на всю ночь.', a: [efUrl(pre, tr), 'Подробнее'], b: ['podbor.html?s=camp', 'Подобрать для поездок'], tab: 'TRAIL 300 DC' },
   ];
   return `  <section class="hero hero--banner hero--center hero--photo hero--slides" data-enter data-slides aria-roledescription="карусель" aria-labelledby="hero-h">
 ${slides.map((x, i) => `    <div class="slide${i === 0 ? ' is-on' : ''}" role="group" aria-roledescription="слайд" aria-label="${i + 1} из ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
@@ -580,20 +581,33 @@ ${slides.map((x, i) => `    <div class="slide${i === 0 ? ' is-on' : ''}" role="g
       </div></div>
     </div>`).join('\n')}
     <div class="slides__nav">
-      <button class="slides__arrow" type="button" data-slide-prev aria-label="Предыдущий слайд">‹</button>
-      <div class="slides__dots">${slides.map((x, i) => `<button type="button" class="slides__dot${i === 0 ? ' is-on' : ''}" data-slide-to="${i}" aria-label="Слайд ${i + 1}: ${esc(x.h)}"${i === 0 ? ' aria-current="true"' : ''}><span></span></button>`).join('')}</div>
-      <button class="slides__arrow" type="button" data-slide-next aria-label="Следующий слайд">›</button>
+      <div class="wrap slides__bar">
+        <div class="slides__tabs" role="tablist" aria-label="Слайды">${slides.map((x, i) => `<button type="button" role="tab" class="slides__tab${i === 0 ? ' is-on' : ''}" data-slide-to="${i}" aria-selected="${i === 0}"><span class="slides__label">${x.tab}</span><span class="slides__line"></span></button>`).join('')}</div>
+        <button class="slides__pause" type="button" data-slide-pause aria-label="Остановить слайд-шоу" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+      </div>
     </div>
   </section>`;
 }
 
-// сетка 2×2 из моделей Marstek: фото на тонированном фоне, крупное название сверху (как плитки EcoFlow ниже)
+// фото Marstek в интерьере с официального сайта marstekenergy.com (Solar.kg — официальный представитель)
+const MK_LIFE = {
+  'v6000-life': 'Marstek V6000 у дома с солнечными панелями во время грозы',
+  'v6000-life2': 'Marstek V6000 на кухне рядом с духовкой',
+  'venus-e-max-life': 'Marstek VENUS E Max на стене кухни рядом с холодильником',
+  'venus-e-max-life2': 'Marstek VENUS E Max на стене гостиной, рядом спит собака',
+  'venus-x-life': 'Marstek VENUS X в гараже у дома с солнечными панелями',
+  'm2200-life': 'Семья на пикнике у фургона, рядом станция Marstek MERCURY M2200',
+};
+function lifeImg(name, cls, sizes, lazy = true, pre = '') {
+  return `<img class="${cls}" src="${pre}img/${name}.webp" srcset="${pre}img/sm/${name}.webp 640w, ${pre}img/${name}.webp 1600w" sizes="${sizes}" width="1600" height="1600" alt="${esc(MK_LIFE[name])}"${lazy ? ' loading="lazy"' : ' fetchpriority="low"'} data-source="client" data-subject="${esc(MK_LIFE[name])}">`;
+}
+// сетка 2×2 из моделей Marstek в интерьере (как плитки EcoFlow ниже)
 function mkGrid(items) {
-  return `  <section class="g4 g4--mk" aria-label="Модели Marstek">
-${items.map(([id, tone, sub]) => {
-    const p = products.find((x) => x.id === id); const [img, alt] = PHOTOS[id][PHOTOS[id].length > 1 ? 1 : 0];
-    return `    <a class="g4__tile g4__tile--${tone} m-zoom" href="${modelUrl('', p)}">
-      <img class="g4__cut frame__img" data-big src="img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}">
+  return `  <section class="g4" aria-label="Модели Marstek">
+${items.map(([id, photo, sub]) => {
+    const p = products.find((x) => x.id === id);
+    return `    <a class="g4__tile m-zoom" href="${modelUrl('', p)}">
+      ${lifeImg(photo, 'g4__img frame__img', '(max-width: 639px) 100vw, 50vw')}
       <span class="g4__text"><span class="g4__h">${title(p)}</span><span class="g4__sub">${sub}</span><span class="g4__more">Подробнее ›</span></span>
     </a>`;
   }).join('\n')}
@@ -638,10 +652,10 @@ ${uses}
 ${storyBlock({ id: 'story', h: 'Свет там, где нет сети', line: 'Юрта на Сон-Куле, дача в горах, кошара на джайлоо: солнечные панели и накопитель дают свет за сотни километров от города.', cta: 'Смотреть, как это устроено ›', href: 'story.html', img: '<img class="story__bg" src="img/story-songkol.webp" srcset="img/sm/story-songkol.webp 900w, img/story-songkol.webp 1276w" sizes="100vw" width="1276" height="768" alt="" aria-hidden="true" loading="lazy">' })}
 
 ${mkGrid([
-  ['v6000', 'night', '15 кВт·ч и 6 кВт: около 15 часов при нагрузке 1 кВт'],
-  ['venus-e-max', 'warm', '10 кВт·ч для квартиры и дачи, в обычную розетку'],
-  ['venus-x', 'steel', 'Резерв для дома и солнечных панелей'],
-  ['m2200', 'sky', 'Переносная станция для дачи и поездок'],
+  ['v6000', 'v6000-life2', '15 кВт·ч и 6 кВт: около 15 часов при нагрузке 1 кВт'],
+  ['venus-e-max', 'venus-e-max-life', '10 кВт·ч для квартиры и дачи, в обычную розетку'],
+  ['venus-x', 'venus-x-life', 'Резерв для дома и солнечных панелей'],
+  ['m2200', 'm2200-life', 'Переносная станция для дачи и поездок'],
 ])}
 
   <section class="section ground-inverse" id="pick" aria-labelledby="pick-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
@@ -704,7 +718,7 @@ ${collectionBlock({ id: 'c-flat', h: 'Квартира и балкон', line: '
 ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.' })}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' + stockCredits(['biz']) + ' ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Фото Marstek в интерьере: Marstek. ' + stockCredits(['biz']) + ' ' })}
 
 ${scripts(pre)}`;
 }
@@ -915,7 +929,7 @@ ${faqSection({ id: 'faq', h: 'Частые вопросы', items: FAQ_EF.concat
 ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель EcoFlow нужна. Заявка откроется в WhatsApp, там же подтвердим цену, наличие и срок поставки в Бишкек.' }).replace(/<div class="request__pic">.*?<\/div>/s, `<div class="request__pic">${efImg(EF.find((p) => p.id === 'delta-2'), efPack(EF.find((p) => p.id === 'delta-2')), pre, 'cut')}</div>`)}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Фото Marstek в интерьере: Marstek. ' })}
 
 ${scripts(pre)}`;
 }
@@ -1010,7 +1024,7 @@ ${accSection(pre, ACC_BY_LINE[p.line], `Дополнения к ${efTitle(p)}`)}
 ${requestSection({ pre, model: efTitle(p), img: 'venus-e-gen3-2.webp', alt: '', lead: 'Модель уже вписана в форму. Заявка откроется в WhatsApp, там же подтвердим цену и срок поставки в Бишкек.', wide: true }).replace(/<div class="request__pic">.*?<\/div>/s, life[2] ? `<div class="request__pic">${efImg(p, life[2], pre, 'cut cut--cover')}</div>` : '')}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Фото Marstek в интерьере: Marstek. ' })}
 
 ${scripts(pre)}`;
 }
