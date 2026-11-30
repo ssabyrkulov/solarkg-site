@@ -620,6 +620,72 @@ ${items.map(([id, photo, sub]) => {
   </section>`;
 }
 
+// ---- «Сколько проработает»: модели × приборы (как у Jackery), часы из нашей ёмкости, 90% доступно ----
+const RUN_ITEMS = [
+  ['fridge', 'Холодильник', 150], ['boiler', 'Котёл (насос)', 100], ['router', 'Роутер и камеры', 30],
+  ['light', 'Свет, 6 LED-ламп', 60], ['tv', 'Телевизор', 100], ['laptop', 'Ноутбук', 60], ['heater', 'Обогреватель', 1000],
+];
+function runLong(wh, w, maxW) {
+  if (w > maxW) return '<span class="run__no">мощности мало</span>';
+  const h = (wh * 0.9) / w;
+  if (h < 1) return `${Math.max(5, Math.round(h * 60 / 5) * 5)} мин`;
+  if (h < 48) return `${(h < 10 ? Math.round(h * 10) / 10 : Math.round(h)).toLocaleString('ru-RU')} ч`;
+  const d = h / 24; return `${(d < 10 ? Math.round(d * 10) / 10 : Math.round(d)).toLocaleString('ru-RU')} сут`;
+}
+function runtimeSection(pre, id = 'runtime') {
+  const ef = (k) => { const q = EF.find((x) => x.id === k); return { name: q.name, brand: 'EcoFlow', url: efUrl(pre, q), wh: efBaseWh(q), w: q.w, img: efImg(q, efPack(q), pre, 'run__img', '120px'), cap: q.capacity.split(',')[0] }; };
+  const v = products.find((x) => x.id === 'v6000');
+  const cols = [ef('river-3-plus'), ef('delta-3-plus'), ef('delta-2-max'), ef('delta-pro-ultra'),
+    { name: 'V6000', brand: 'Marstek', url: modelUrl(pre, v), wh: capWh(v).wh, w: powW(v), img: `<img class="run__img" src="${pre}img/${PHOTOS.v6000[0][0]}" alt="${esc(PHOTOS.v6000[0][1])}" loading="lazy" data-source="client" data-subject="${esc(PHOTOS.v6000[0][1])}">`, cap: v.capacity }];
+  const fmtW = (w) => (w >= 1000 ? `${(w / 1000).toLocaleString('ru-RU')} кВт` : `${w} Вт`);
+  return `  <section class="section run" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="${id}-h">Сколько проработает станция</h2><a class="link" href="${pre}podbor.html">Посчитать для своих приборов</a></div>
+      <div class="run__scroll">
+        <table class="run__table">
+          <thead><tr><th scope="col"><span class="sr-only">Прибор</span></th>${cols.map((c) => `<th scope="col"><a href="${c.url}">${c.img}<span class="run__name">${c.brand} ${c.name}</span><span class="run__cap">${c.cap} · ${fmtW(c.w)}</span></a></th>`).join('')}</tr></thead>
+          <tbody>
+${RUN_ITEMS.map(([ic, n, w]) => `            <tr><th scope="row"><span class="run__ap">${ICON(ic)}<span>${n}</span><small>${w.toLocaleString('ru-RU')} Вт</small></span></th>${cols.map((c) => `<td>${runLong(c.wh, w, c.w)}</td>`).join('')}</tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+      <p class="run__note">Один прибор от полностью заряженной батареи без доп. блоков, доступно 90% ёмкости. Холодильник и котёл включаются циклами, поэтому на деле работают дольше.</p>
+    </div>
+  </section>`;
+}
+
+// ---- сравнение: станция против генератора и инвертора со свинцовыми АКБ (как у Jackery) ----
+const VS = [
+  ['Шум и выхлоп', ['ok', 'Тихо, без выхлопа: можно дома'], ['no', 'Шумит и дымит, только на улице'], ['ok', 'Тихо']],
+  ['Когда пропал свет', ['ok', 'Переключается сама, за доли секунды'], ['no', 'Нужно выйти, завести и подключить'], ['ok', 'Переключается сам']],
+  ['Батарея', ['ok', 'LiFePO4: тысячи циклов зарядки'], ['no', 'Батареи нет, работает, пока есть бензин'], ['no', 'Свинцовые АКБ: сотни циклов, боятся глубокого разряда']],
+  ['Обслуживание', ['ok', 'Не нужно'], ['no', 'Бензин, масло, фильтры'], ['no', 'Следить за АКБ и менять их']],
+  ['Солнечные панели', ['ok', 'Подключаются напрямую'], ['no', 'Нельзя'], ['no', 'Только с отдельным контроллером']],
+  ['Установка', ['ok', 'Включили в розетку, и работает'], ['no', 'Место на улице и проводка'], ['no', 'Монтаж мастером, место под АКБ']],
+  ['Перенести', ['ok', 'Переносные модели на ручках и колёсах'], ['no', 'Тяжёлый, вместе с канистрой'], ['no', 'Стоит на месте']],
+];
+function vsSection(pre) {
+  const st = EF.find((x) => x.id === 'delta-3-plus');
+  const mark = ([k, t]) => `<span class="vs__v vs__v--${k}">${ICON(k === 'ok' ? 'circle-check' : 'circle-alert')}<span>${t}</span></span>`;
+  return `  <section class="section vs" id="vs" aria-labelledby="vs-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="vs-h">Станция, генератор или инвертор с АКБ</h2><p class="t-lead">Три способа пережить отключение света. Сравнили по тому, что важно дома.</p></div>
+      <div class="vs__scroll">
+        <table class="vs__table">
+          <thead><tr><th scope="col"><span class="sr-only">Что сравниваем</span></th>
+            <th scope="col" class="vs__best"><span class="vs__tag">Наш выбор</span>${efImg(st, efPack(st), pre, 'vs__img', '160px')}<span class="vs__h">Станция EcoFlow или Marstek</span></th>
+            <th scope="col">${ICON('fuel')}<span class="vs__h">Бензиновый генератор</span></th>
+            <th scope="col">${ICON('battery-charging')}<span class="vs__h">Инвертор со свинцовыми АКБ</span></th></tr></thead>
+          <tbody>
+${VS.map(([k, a, b, c]) => `            <tr><th scope="row">${k}</th><td class="vs__best">${mark(a)}</td><td>${mark(b)}</td><td>${mark(c)}</td></tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row"><a class="btn btn--primary" href="${pre}podbor.html">Подобрать станцию</a><a class="btn btn--secondary" href="${WA_URL}" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
+    </div>
+  </section>`;
+}
+
 function homePage() {
   const pre = '';
   const uses = SCENARIOS.map((s, i) => {
@@ -708,6 +774,10 @@ ${collectionBlock({ id: 'c-flat', h: 'Квартира и балкон', line: '
       <div class="banner__links"><a class="link" href="${WA_URL}" target="_blank" rel="noopener">Обсудить станцию в WhatsApp</a><a class="link" href="podbor.html">Подобрать накопитель</a></div>
     </div>
   </section>
+
+${runtimeSection(pre)}
+
+${vsSection(pre)}
 
   <section class="section" id="why" aria-labelledby="why-h">
     <div class="wrap">
@@ -929,6 +999,8 @@ ${secs[3]}
 ${explainSection({ id: 'how', pre, imgHtml: (() => { const q = EF.find((x) => x.id === 'delta-3-max-plus'); return efImg(q, efLife(q)[1] || efLife(q)[0], pre, 'cut cut--cover'); })() })}
 
 ${compareTable({ id: 'compare', h: 'Сравнение 18 моделей EcoFlow', rows: efCompareRows(pre) })}
+
+${runtimeSection(pre)}
 
 ${faqSection({ id: 'faq', h: 'Частые вопросы', items: FAQ_EF.concat(FAQ_COMMON.slice(0, 2)) })}
 
