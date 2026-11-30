@@ -351,3 +351,38 @@ main > .story > .story__in { align-items:center; text-align:center; }
 @media (max-width:639px) { .day { grid-template-columns:1fr; } }
 .page-story .hero--photo .story__bg { object-position:50% 40%; }
 .bcard > p:not([class]) { color:var(--muted); }
+
+/* ---- слайд-шоу на первом экране главной ---- */
+.hero--slides { display:block; padding:0 !important; }
+.hero--slides::before { content:none; }
+.slide { position:absolute; inset:0; display:grid; align-content:center; opacity:0; visibility:hidden; transition:opacity .9s ease, visibility 0s linear .9s; }
+.slide.is-on { opacity:1; visibility:visible; transition:opacity .9s ease; z-index:1; }
+.slide::before { content:""; position:absolute; inset:0; z-index:1; background:radial-gradient(70% 60% at 50% 45%, rgb(0 0 0 / .6), rgb(0 0 0 / .3) 100%); }
+.slide > .wrap { position:relative; z-index:2; }
+.slide__bg { transform:scale(1.06); transition:transform 7s ease-out; }
+.slide.is-on .slide__bg { transform:scale(1); }
+.slide__h { font:500 var(--h1-size, clamp(40px, 6vw, 80px))/1.02 var(--font-display); letter-spacing:-0.03em; color:#fff; margin:0; max-width:16ch; text-wrap:balance; }
+.hero--slides h1 { max-width:16ch; text-wrap:balance; }
+.slides__nav { position:absolute; left:0; right:0; bottom:24px; z-index:3; display:flex; justify-content:center; align-items:center; gap:12px; }
+.slides__dots { display:flex; gap:8px; }
+.slides__dot { width:44px; height:24px; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center; }
+.slides__dot span { display:block; width:100%; height:3px; border-radius:2px; background:rgb(255 255 255 / .35); overflow:hidden; position:relative; }
+.slides__dot span::after { content:""; position:absolute; inset:0; background:#fff; transform:scaleX(0); transform-origin:left; }
+.slides__dot.is-on span::after { animation:slide-bar var(--slide-ms, 6s) linear forwards; }
+.hero--slides.is-paused .slides__dot.is-on span::after { animation-play-state:paused; }
+@keyframes slide-bar { to { transform:scaleX(1); } }
+.slides__arrow { width:40px; height:40px; border-radius:50%; border:1px solid rgb(255 255 255 / .45); background:rgb(0 0 0 / .25); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+.slides__arrow:hover { background:rgb(255 255 255 / .2); }
+.slides__dot:focus-visible, .slides__arrow:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+@media (max-width: 639px) { .slides__arrow { display:none; } .slides__nav { bottom:16px; } }
+@media (prefers-reduced-motion: reduce) { .slide, .slide.is-on { transition:none; } .slide__bg, .slide.is-on .slide__bg { transform:none; transition:none; } .slides__dot.is-on span::after { animation:none; transform:scaleX(1); } }
+
+/* ---- сетка Marstek 2×2: продукт на тонированном фоне ---- */
+.g4--mk .g4__tile::after { content:none; }
+.g4__tile--night { background:radial-gradient(80% 70% at 50% 75%, #3a4150 0%, #14171d 70%); }
+.g4__tile--warm  { background:radial-gradient(80% 70% at 50% 75%, #c9784a 0%, #5a2c17 75%); }
+.g4__tile--steel { background:radial-gradient(80% 70% at 50% 75%, #6f8197 0%, #26303c 75%); }
+.g4__tile--sky   { background:linear-gradient(180deg, #2c4a66 0%, #7fa7c4 100%); }
+.g4__cut { position:absolute; left:15%; top:34%; width:70%; height:60%; object-fit:contain; object-position:50% 100%; filter:drop-shadow(0 30px 40px rgb(0 0 0 / .45)); transition:transform .6s ease; }
+.g4--mk .g4__tile:hover .g4__cut { transform:scale(1.04); }
+@media (max-width: 639px) { .g4--mk { grid-template-columns:1fr 1fr; } .g4--mk .g4__text { top:16px; } .g4--mk .g4__h { font-size:18px; } .g4--mk .g4__sub, .g4--mk .g4__more { display:none; } .g4__cut { top:38%; height:56%; } }
