@@ -602,7 +602,7 @@ ${uses}
     </div>
   </section>
 
-${storyBlock({ id: 'story', h: 'Свет там, где нет сети', line: 'Юрта на Сон-Куле, дача в горах, кошара на джайлоо: станция и солнечная панель дают розетку за сотни километров от города.', cta: 'Подобрать станцию для дома без сети ›', href: 'podbor.html?s=camp', img: stockImg('camp', '', 'story__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ') })}
+${storyBlock({ id: 'story', h: 'Свет там, где нет сети', line: 'Юрта на Сон-Куле, дача в горах, кошара на джайлоо: солнечные панели и накопитель дают свет за сотни километров от города.', cta: 'Подобрать станцию для дома без сети ›', href: 'podbor.html?s=camp', img: '<img class="story__bg" src="img/story-songkol.webp" srcset="img/sm/story-songkol.webp 900w, img/story-songkol.webp 1276w" sizes="100vw" width="1276" height="768" alt="" aria-hidden="true" loading="lazy">' })}
 
 ${banner('v6000', 'dark', 'home', '15 кВт·ч и 6 кВт в одном корпусе: около 15 часов при нагрузке 1 кВт.')}
 
@@ -668,7 +668,7 @@ ${collectionBlock({ id: 'c-flat', h: 'Квартира и балкон', line: '
 ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.' })}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' + stockCredits(['biz', 'camp']) + ' ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' + stockCredits(['biz']) + ' ' })}
 
 ${scripts(pre)}`;
 }
