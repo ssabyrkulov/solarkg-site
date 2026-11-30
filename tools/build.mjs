@@ -3,10 +3,13 @@
 // только когда меняются data/products.json, фото или общие блоки.
 //   node tools/build.mjs
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// метка версии к site.css / site.js / calc.js: после правки браузер берёт свежий файл, а не старый из кэша
+const VER = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json'), 'utf8'));
 const products = data.products;
 
@@ -110,7 +113,7 @@ function head({ pre, title, desc, moment }) {
 <link rel="stylesheet" href="${pre}assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="${pre}assets/layout/layout.css">
 <link rel="stylesheet" href="${pre}assets/icons/icon.css">
-<link rel="stylesheet" href="${pre}site.css">
+<link rel="stylesheet" href="${pre}site.css?v=${VER('site.css')}">
 <style>
 :root {
   --p-bg: #eeeeeb; --p-surface: #e1e1dd; --p-ink: #1c1d1f; --p-muted: #5c5e62;
@@ -245,7 +248,7 @@ function footer({ pre, credits = '' }) {
 const scripts = (pre) => `<script type="module" src="${pre}assets/system.js"></script>
 <script type="module" src="${pre}assets/motion/motion.js"></script>
 <script type="module" src="${pre}assets/layout/layout.js"></script>
-<script src="${pre}site.js" defer></script>
+<script src="${pre}site.js?v=${VER('site.js')}" defer></script>
 </body>
 </html>
 `;
@@ -812,7 +815,7 @@ ${energySection(pre)}
 ${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Иконки: Lucide (ISC). ' + stockCredits(['biz']) + ' ' })}
 
 <script type="application/json" id="calc-data">${JSON.stringify(calcData(pre))}</script>
-<script src="calc.js" defer></script>
+<script src="calc.js?v=${VER('calc.js')}" defer></script>
 ${scripts(pre)}`;
 }
 // ---------- EcoFlow (data/ecoflow.json): каталог, страницы моделей, фото EcoFlow по дилерскому договору ----------
