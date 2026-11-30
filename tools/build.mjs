@@ -602,7 +602,7 @@ ${uses}
     </div>
   </section>
 
-${storyBlock({ id: 'story', h: 'Свет там, где нет сети', line: 'Юрта на Сон-Куле, дача в горах, кошара на джайлоо: солнечные панели и накопитель дают свет за сотни километров от города.', cta: 'Подобрать станцию для дома без сети ›', href: 'podbor.html?s=camp', img: '<img class="story__bg" src="img/story-songkol.webp" srcset="img/sm/story-songkol.webp 900w, img/story-songkol.webp 1276w" sizes="100vw" width="1276" height="768" alt="" aria-hidden="true" loading="lazy">' })}
+${storyBlock({ id: 'story', h: 'Свет там, где нет сети', line: 'Юрта на Сон-Куле, дача в горах, кошара на джайлоо: солнечные панели и накопитель дают свет за сотни километров от города.', cta: 'Смотреть, как это устроено ›', href: 'story.html', img: '<img class="story__bg" src="img/story-songkol.webp" srcset="img/sm/story-songkol.webp 900w, img/story-songkol.webp 1276w" sizes="100vw" width="1276" height="768" alt="" aria-hidden="true" loading="lazy">' })}
 
 ${banner('v6000', 'dark', 'home', '15 кВт·ч и 6 кВт в одном корпусе: около 15 часов при нагрузке 1 кВт.')}
 
@@ -1299,6 +1299,91 @@ function energySection(pre) {
   </section>`;
 }
 
+// ---------- страница-история «Свет в юрте на Сон-Куле» (сценарий, не кейс клиента) ----------
+function storyPage() {
+  const pre = '';
+  const d3 = EF.find((x) => x.id === 'delta-3-plus'); const d2m = EF.find((x) => x.id === 'delta-2-max');
+  const kit = (p, bundle, title, line) => { const b = EFX[p.id].bundles.find((x) => x.name.includes(bundle)) || EFX[p.id].bundles[0];
+    const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Интересует комплект для дома без сети: ${efTitle(p)} ${b.name} (на сайте ${kgs(b.price_kgs)}).`)}`;
+    return `        <div class="bcard span-6">
+          <span class="bcard__tag">${title}</span>
+          <div class="bcard__pic">${efImg(p, efPack(p), pre, 'bcard__img', '(max-width: 639px) 100vw, 600px')}</div>
+          <h3>${efTitle(p)}<span class="bcard__plus">${b.name}</span></h3>
+          <p>${line}</p>
+          <p class="bcard__price">${kgs(b.price_kgs)}</p>
+          <div class="btn-row"><a class="btn btn--primary" href="${wa}" target="_blank" rel="noopener">Обсудить комплект</a><a class="btn btn--secondary" href="${efUrl(pre, p)}">О модели</a></div>
+        </div>`; };
+  return `${head({ pre, title: 'Свет в юрте на Сон-Куле: как устроена станция без сети | Solar.kg', desc: 'Как солнечная панель и накопитель дают свет в юрте или доме далеко от сети: сколько энергии нужно, что работает ночью, какой комплект выбрать.', moment: 'iris-opens' })}
+<body class="page-story store">
+<!-- type: product · site-kind tech · kind tech
+     layout: страница-сценарий по образцу «историй» EcoFlow; кадр Сон-Куля сгенерирован владельцем как иллюстрация, это не кейс клиента -->
+${nav({ pre, current: 'story', action: ['podbor.html?s=camp', 'Подобрать <span class="nav-x">станцию</span>'] })}
+
+<main id="top">
+  <section class="hero hero--banner hero--center hero--photo" data-enter aria-labelledby="hero-h">
+    <img class="banner__bg story__bg" src="img/story-songkol.webp" srcset="img/sm/story-songkol.webp 900w, img/story-songkol.webp 1276w" sizes="100vw" width="1276" height="768" alt="" aria-hidden="true" fetchpriority="high">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Свет в юрте на Сон-Куле</h1>
+          <p class="hero__lead">3 000 метров над морем, ни одного столба вокруг. Как солнечная панель и накопитель дают свет, связь и холод в любой точке Кыргызстана.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#kits">Смотреть комплекты</a><a class="btn btn--secondary" href="#day">Как это работает</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="day" aria-labelledby="day-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="day-h">Сутки на станции без сети</h2></div>
+      <ol class="why day">
+        <li><b>Днём</b><span>Солнечная панель заряжает накопитель. Пока светит солнце, станция копит энергию на вечер.</span></li>
+        <li><b>Вечером</b><span>Накопитель отдаёт энергию в обычные розетки: свет в юрте, зарядка телефонов, автохолодильник.</span></li>
+        <li><b>Ночью</b><span>Тишина: ни генератора, ни бензина. Работает только то, что вы оставили включённым.</span></li>
+        <li><b>Утром</b><span>С первыми лучами панель снова заряжает батарею, и всё повторяется.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="need" aria-labelledby="need-h">
+    <div class="wrap">
+      <div class="grid grid--top energy">
+        <div class="span-6 stack-4">
+          <h2 id="need-h">Сколько энергии нужно юрте за сутки</h2>
+          <ul class="energy__list">
+            <li>${ICON('light')}<span>Свет, 6 LED-ламп: 60 Вт × 6 ч = <b>360 Вт·ч</b></span></li>
+            <li>${ICON('phones')}<span>Зарядка телефонов: 20 Вт × 3 ч = <b>60 Вт·ч</b></span></li>
+            <li>${ICON('carfridge')}<span>Автохолодильник: 60 Вт × 8 ч = <b>480 Вт·ч</b></span></li>
+            <li>${ICON('laptop')}<span>Ноутбук: 60 Вт × 2 ч = <b>120 Вт·ч</b></span></li>
+          </ul>
+          <p><b>1 020 Вт·ч</b> в сутки и <b>200 Вт</b>, если всё включено сразу.</p>
+          <p class="muted">Панель на 220 Вт в ясный день даёт примерно 0,8–1 кВт·ч, в горах солнца много, но в пасмурную погоду меньше. Поэтому ёмкость берут с запасом.</p>
+          <div class="btn-row"><a class="btn btn--secondary" href="podbor.html?s=camp">Посчитать для своих приборов</a></div>
+        </div>
+        <div class="span-6 start-7 energy__pic">${efImg(d3, efLife(d3)[1] || efLife(d3)[0], pre, 'cut cut--cover')}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kits" aria-labelledby="kits-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="kits-h">Два комплекта для дома без сети</h2></div>
+      <div class="grid grid--top">
+${kit(d3, '220 Вт', 'На сутки', '1 024 Вт·ч: почти весь набор выше за ночь, днём панель 220 Вт подзаряжает станцию.')}
+${kit(d2m, '400 Вт', 'С запасом', '2 048 Вт·ч: около двух суток без солнца, панель 400 Вт быстро возвращает заряд.')}
+      </div>
+      <p class="t-small muted">Цены ориентировочные. Комплект под ваш дом, юрту или кошару посчитаем в WhatsApp, Solar.kg ставит и солнечные станции под ключ.</p>
+    </div>
+  </section>
+
+${requestSection({ pre, model: 'Станция для дома без сети', img: 'venus-e-gen3-2.webp', alt: '', lead: 'Расскажите, где дом и что должно работать. Заявка откроется в WhatsApp, там же посчитаем комплект и цену.', wide: true }).replace(/<div class="request__pic">.*?<\/div>/s, '')}
+</main>
+
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Кадр Сон-Куля — иллюстрация. Иконки: Lucide (ISC). ' })}
+
+${scripts(pre)}`;
+}
+
 // ---------- фото: width/height и srcset (data/images.json пишет tools/images.py) ----------
 const IMG = JSON.parse(fs.readFileSync(path.join(root, 'data/images.json'), 'utf8'));
 function imgPass(html) {
@@ -1335,4 +1420,5 @@ if (missing.length) console.log('нет фото, страница не сдел
 write('index.html', homePage());
 write('podbor.html', podborPage());
 write('ecoflow.html', ecoflowPage());
+write('story.html', storyPage());
 for (const p of EF) write(`ecoflow/${p.id}.html`, efModel(p));

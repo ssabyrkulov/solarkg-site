@@ -346,3 +346,8 @@ main > :is(section, .section):not(.hero), footer.closing { height:auto !importan
 .store main > .story { min-height:min(86svh, 820px) !important; padding:96px 0 !important; }
 main > .story > .story__in { align-items:center; text-align:center; }
 @media (max-width:639px) { .store main > .story { min-height:560px !important; padding:72px 0 !important; } }
+.day { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+@media (max-width:1023px) { .day { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:639px) { .day { grid-template-columns:1fr; } }
+.page-story .hero--photo .story__bg { object-position:50% 40%; }
+.bcard > p:not([class]) { color:var(--muted); }
