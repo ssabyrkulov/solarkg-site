@@ -1,0 +1,28 @@
+{
+  "_note": "Только подтверждённые награды. Источники: блог marstekenergy.com, ces.tech, red-dot.org, PR Newswire. Год пишем, только если он подтверждён.",
+  "marstek": [
+    { "name": "iF Design Award 2026", "for": "VENUS E", "src": "https://marstekenergy.com/blogs/news/marstek-venus-e-wins-the-2026-if-design-award" },
+    { "name": "SolarProsumer Award 2025/26", "for": "накопители для розетки, Германия", "src": "https://marstekcloud.com/blogs/news/marstek-wins-the-solarprosumer-award-2025-2026-in-germany" },
+    { "name": "Red Dot 2025", "for": "SATURN-C B2500", "src": "https://marstekenergy.com/blogs/news/marstek-saturn-c-b2500-wins-red-dot-design-award-2025" },
+    { "name": "iF Design Award 2023", "for": "Marstek", "src": "https://marstekenergy.com/" },
+    { "name": "European Product Design Award 2023", "for": "Marstek", "src": "https://marstekenergy.com/" },
+    { "name": "IDA Design Awards 2023", "for": "почётное упоминание", "src": "https://marstekenergy.com/" }
+  ],
+  "ecoflow": [
+    { "name": "CES Innovation Awards 2024", "for": "DELTA Pro Ultra", "src": "https://www.ces.tech/ces-innovation-awards/2024/delta-pro-ultra-whole-house-battery-generator/" },
+    { "name": "Red Dot", "for": "DELTA 3 Series", "src": "https://www.red-dot.org/project/ecoflow-delta-3-series-79689" },
+    { "name": "Red Dot", "for": "DELTA Pro 3", "src": "https://www.red-dot.org/project/ecoflow-delta-pro-3-79685" },
+    { "name": "Red Dot", "for": "RIVER 3 Series", "src": "https://www.red-dot.org/project/ecoflow-river-3-series-79691" },
+    { "name": "Red Dot", "for": "DELTA 2 Series", "src": "https://www.red-dot.org/project/ecoflow-delta-2-series-62508" },
+    { "name": "Red Dot 2022", "for": "DELTA Pro", "src": "https://prnewswire.com/news-releases/ecoflow-delta-pro-ecosystem-wins-2022-red-dot-design-award-301514643.html" }
+  ],
+  "models": {
+    "venus-e-gen3": [0],
+    "delta-pro-ultra": [0],
+    "delta-3-plus": [1], "delta-3-classic": [1], "delta-3-max-plus": [1],
+    "delta-pro-3": [2],
+    "river-3": [3], "river-3-plus": [3],
+    "delta-2": [4], "delta-2-max": [4],
+    "delta-pro": [5]
+  }
+}

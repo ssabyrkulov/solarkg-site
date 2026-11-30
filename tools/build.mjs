@@ -761,6 +761,8 @@ ${gridTiles([
   { p: EF.find((x) => x.id === 'delta-3-plus'), ph: efLife(EF.find((x) => x.id === 'delta-3-plus'))[0], sub: 'Станция для дома, растёт до 5 кВт·ч' },
 ])}
 
+${awardsStrip({ id: 'awards', h: 'Награды Marstek и EcoFlow', items: [AW.marstek[0], AW.marstek[1], AW.ecoflow[0], AW.ecoflow[1]] })}
+
 ${collectionBlock({ id: 'c-home', h: 'Резерв для дома', line: 'Холодильник, котёл и свет при отключениях', link: 'podbor.html?s=home',
   photo: efImg(dpu, dpu.photos.find((x) => x.file === 'delta-pro-ultra-3.webp'), pre, 'coll__img frame__img', '(max-width: 639px) 100vw, 720px'),
   items: [mk('v6000'), mk('venus-x'), ef('delta-pro-3'), ef('delta-3-plus')] })}
@@ -906,6 +908,17 @@ const EF_LINES = {
   pro: { id: 'pro', word: 'DELTA Pro', short: 'Весь дом', h2: 'Резерв для всего дома: DELTA Pro', menu: 'Питание всего дома при отключениях' },
   stream: { id: 'stream', word: 'STREAM', short: 'STREAM', h2: 'Домашние батареи STREAM', menu: 'Батареи для солнечных панелей' },
 };
+const AW = JSON.parse(fs.readFileSync(path.join(root, 'data/awards.json'), 'utf8'));
+// лента наград: только подтверждённые награды производителей, с подписью, какая модель её получила
+function awardsStrip({ id, h, items }) {
+  return `  <section class="section awards" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <h2 class="awards__h" id="${id}-h">${h}</h2>
+      <ul class="awards__list">${items.map((a) => `<li class="award"><a href="${a.src}" target="_blank" rel="noopener">${ICON('award')}<b>${a.name}</b><span>${a.for}</span></a></li>`).join('')}</ul>
+    </div>
+  </section>`;
+}
+const awardBadge = (id, brand) => (AW.models[id] || []).map((i) => { const a = AW[brand][i]; return `<p class="pdp__award">${ICON('award')}<span>${a.name}${/Series/.test(a.for) ? ` — серия ${a.for.replace(' Series', '')}` : ''}</span></p>`; }).join('');
 const EFX = JSON.parse(fs.readFileSync(path.join(root, 'data/ecoflow-extra.json'), 'utf8'));
 const efTitle = (p) => `EcoFlow ${p.name}`;
 // базовая ёмкость одного блока (цена указана за него, без дополнительных батарей)
@@ -980,6 +993,8 @@ ${nav({ pre, current: 'ecoflow', action: ['podbor.html', 'Подобрать <sp
     </div></div>
   </section>
 
+${awardsStrip({ id: 'awards', h: 'Награды EcoFlow', items: AW.ecoflow })}
+
 ${secs[0]}
 
 ${photoBanner({ p: d3, ph: efLife(d3)[0], pre, id: 'b-d3', h: 'EcoFlow DELTA 3 Plus', line: '1 024 Вт·ч и 1 800 Вт, ёмкость растёт до 5 кВт·ч.', links: `<a class="link" href="${efUrl(pre, d3)}">Подробнее о DELTA 3 Plus</a><a class="link" href="podbor.html?s=home">Подобрать под себя</a>` })}
@@ -1048,7 +1063,7 @@ ${nav({ pre, current: 'ecoflow', action: [wa, 'Заказать'] })}
       </div>
       <div class="span-5 start-8 pdp__info stack-4">
         <p class="t-label"><a class="link" href="../ecoflow.html#${L.id}">EcoFlow · ${L.word}</a></p>
-        <h1 id="hero-h">${efTitle(p)}</h1>
+        <h1 id="hero-h">${efTitle(p)}</h1>${awardBadge(p.id, 'ecoflow')}
         <dl class="pdp__facts"><div><dt>Ёмкость</dt><dd>${p.capacity}</dd></div><div><dt>Мощность выхода</dt><dd>${p.power}</dd></div><div><dt>${p.upTo ? 'Один блок при 500 Вт' : 'При нагрузке 500 Вт'}</dt><dd>${500 > p.w ? 'не потянет' : hoursText(efBaseWh(p), 500, false)}</dd></div></dl>
         ${bundles.length > 1 ? `<fieldset class="pdp__bundles" data-bundles data-model="${esc(efTitle(p))}" data-wa="${WA_URL}"><legend class="t-label">Комплектация</legend>${bundles.map((b, i) => `<label class="pdp__bundle"><input type="radio" name="bundle" value="${i}" data-price="${kgs(b.price_kgs)}" data-name="${esc(b.name)}"${i === 0 ? ' checked' : ''}><span>${b.name}</span><b>${kgs(b.price_kgs)}</b></label>`).join('')}</fieldset>` : ''}
         <p class="pdp__price" data-bundle-price>${kgs(p.price_kgs)}</p>
@@ -1219,6 +1234,8 @@ ${nav({ pre, current: 'catalog', action: ['podbor.html', 'Подобрать <sp
     </div></div>
   </section>
 
+${awardsStrip({ id: 'awards', h: 'Награды Marstek', items: AW.marstek })}
+
 ${sec('home', 'Системы для частного дома: держат холодильник, котёл и свет при отключениях. Часы в карточках — при нагрузке 1 кВт.')}
 
 ${banner('v6000', 'dark', 'home', '15 кВт·ч и 6 кВт в одном корпусе: около 15 часов при нагрузке 1 кВт.')}
@@ -1275,7 +1292,7 @@ ${nav({ pre, current: 'catalog', action: [wa, 'Запросить цену'] })}
       </div>
       <div class="span-5 start-8 pdp__info stack-4">
         <p class="t-label"><a class="link" href="../catalog.html#${L.id}">Marstek · ${L.word}</a></p>
-        <h1 id="hero-h">${title(p)}</h1>
+        <h1 id="hero-h">${title(p)}</h1>${awardBadge(p.id, 'marstek')}
         <dl class="pdp__facts"><div><dt>Ёмкость</dt><dd>${p.capacity || 'уточним по запросу'}</dd></div><div><dt>Мощность выхода</dt><dd>${p.power}</dd></div><div><dt>При нагрузке ${L.loadWord}</dt><dd>${c ? (L.load > powW(p) ? 'не потянет' : hoursText(c.wh, L.load, c.upTo)) : 'уточним'}</dd></div></dl>
         <p class="pdp__price">Цена по запросу</p>
         <p class="t-small muted">Официальная поставка Marstek в Бишкек. Цену и наличие пришлём в WhatsApp.</p>
