@@ -70,3 +70,44 @@ document.addEventListener('change', (e) => {
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else plan(); });
   plan();
 })();
+
+// «Сколько проработает» на телефоне: кнопки моделей переключают столбец таблицы.
+(() => {
+  for (const sec of document.querySelectorAll('.run')) {
+    const table = sec.querySelector('.run__table'); const wrap = sec.querySelector('.run__scroll');
+    if (!table || !wrap) continue;
+    wrap.classList.add('is-pick');
+    sec.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-run-col]'); if (!b) return;
+      table.dataset.col = b.dataset.runCol;
+      for (const x of sec.querySelectorAll('[data-run-col]')) x.setAttribute('aria-pressed', String(x === b));
+    });
+  }
+})();
+
+// Откуда пришёл человек: метки рекламы (utm) запоминаем на время визита и дописываем в сообщение WhatsApp,
+// чтобы менеджер видел, какая реклама привела заявку.
+(() => {
+  const KEY = 'sk_src';
+  let src = '';
+  try {
+    const q = new URLSearchParams(location.search);
+    const parts = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean);
+    if (!parts.length && q.get('fbclid')) parts.push('facebook');
+    if (parts.length) sessionStorage.setItem(KEY, parts.join(' / ').slice(0, 80));
+    src = sessionStorage.getItem(KEY) || '';
+  } catch { /* без хранилища просто не помечаем */ }
+  if (!src) return;
+  const tag = ` [${src}]`;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href*="wa.me"]'); if (!a) return;
+    const u = new URL(a.href);
+    const t = u.searchParams.get('text') || 'Здравствуйте! Пишу с сайта Solar.kg.';
+    if (!t.endsWith(tag)) a.href = `${u.origin}${u.pathname}?text=${encodeURIComponent(t + tag)}`;
+  }, true);
+  document.addEventListener('submit', (e) => {
+    const f = e.target.closest('form[data-wa]'); if (!f || !f.elements.text) return;
+    // обработчик выше уже собрал текст (он зарегистрирован раньше), дописываем метку
+    if (!f.elements.text.value.endsWith(tag)) f.elements.text.value += tag;
+  }, true);
+})();

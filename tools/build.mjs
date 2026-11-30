@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // метка версии к site.css / site.js / calc.js: после правки браузер берёт свежий файл, а не старый из кэша
+const SITE_URL = 'https://ssabyrkulov.github.io/solarkg-site/'; // адрес сайта для превью ссылок; сменить при переезде на свой домен
 const VER = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json'), 'utf8'));
 const products = data.products;
@@ -98,7 +99,7 @@ function head({ pre, title, desc, moment }) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${pre}share.jpg">
+<meta property="og:image" content="${SITE_URL}share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${pre}favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eeeeeb">
@@ -213,7 +214,8 @@ function requestSection({ pre, model = '', img, alt, lead, wide = false }) {
   <!-- /@request -->`;
 }
 
-function footer({ pre, credits = '' }) {
+function footer({ pre, credits = '', bar = null }) {
+  const B = bar || { wa: `${WA_URL}?text=${encodeURIComponent('Здравствуйте! Пишу с сайта Solar.kg.')}`, alt: [`${pre}podbor.html`, 'Подобрать станцию'] };
   const lines = Object.values(LINES).map((L) => `<li><a href="${pre}catalog.html#${L.id}">${L.word}</a></li>`).join('');
   return `<!-- @footer: общий блок, пишет tools/build.mjs -->
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
@@ -242,6 +244,10 @@ function footer({ pre, credits = '' }) {
     </div>
   </div>
 </footer>
+<div class="mbar" aria-label="Быстрая связь">
+  <a class="mbar__wa" href="${B.wa}" target="_blank" rel="noopener">${ICON('message-circle')}<span>WhatsApp</span></a>
+  <a class="mbar__alt" href="${B.alt[0]}">${B.alt[1]}</a>
+</div>
 <!-- /@footer -->`;
 }
 
@@ -510,7 +516,7 @@ function productTile(p, pre) {
           <div class="tile__media"><img class="tile__cut" data-big src="${pre}img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
           <div class="tile__head"><h3>${title(p)}</h3></div>
           <p class="tile__facts">${metaLine(p)}</p>
-          <p class="ptile__price">Цена по запросу</p>
+          <p class="ptile__price ptile__ask">Узнать цену →</p>
         </a>`;
 }
 
@@ -546,7 +552,7 @@ function gridTiles(items) {
   return `  <section class="g4" aria-label="Модели EcoFlow">
 ${items.map(({ p, ph, sub }) => `    <a class="g4__tile m-zoom" href="${efUrl('', p)}">
       ${efImg(p, ph, '', 'g4__img frame__img', '(max-width: 639px) 100vw, 50vw').replace(/alt="[^"]*"/, `alt="${esc(efTitle(p))}"`)}
-      <span class="g4__text"><span class="g4__h">${efTitle(p)}</span><span class="g4__sub">${sub}</span><span class="g4__more">Подробнее ›</span></span>
+      <span class="g4__text"><span class="g4__h">${efTitle(p)}</span><span class="g4__sub">${sub}</span><span class="g4__more">Подробнее →</span></span>
     </a>`).join('\n')}
   </section>`;
 }
@@ -614,7 +620,7 @@ ${items.map(([id, photo, sub]) => {
     const p = products.find((x) => x.id === id);
     return `    <a class="g4__tile m-zoom" href="${modelUrl('', p)}">
       ${lifeImg(photo, 'g4__img frame__img', '(max-width: 639px) 100vw, 50vw')}
-      <span class="g4__text"><span class="g4__h">${title(p)}</span><span class="g4__sub">${sub}</span><span class="g4__more">Подробнее ›</span></span>
+      <span class="g4__text"><span class="g4__h">${title(p)}</span><span class="g4__sub">${sub}</span><span class="g4__more">Подробнее →</span></span>
     </a>`;
   }).join('\n')}
   </section>`;
@@ -641,8 +647,9 @@ function runtimeSection(pre, id = 'runtime') {
   return `  <section class="section run" id="${id}" aria-labelledby="${id}-h">
     <div class="wrap">
       <div class="section-head section-head--row"><h2 id="${id}-h">Сколько проработает станция</h2><a class="link" href="${pre}podbor.html">Посчитать для своих приборов</a></div>
+      <div class="run__pick" role="group" aria-label="Модель">${cols.map((c, i) => `<button type="button" class="run__chip" data-run-col="${i + 1}" aria-pressed="${i === 1}">${c.name}</button>`).join('')}</div>
       <div class="run__scroll">
-        <table class="run__table">
+        <table class="run__table" data-col="2">
           <thead><tr><th scope="col"><span class="sr-only">Прибор</span></th>${cols.map((c) => `<th scope="col"><a href="${c.url}">${c.img}<span class="run__name">${c.brand} ${c.name}</span><span class="run__cap">${c.cap} · ${fmtW(c.w)}</span></a></th>`).join('')}</tr></thead>
           <tbody>
 ${RUN_ITEMS.map(([ic, n, w]) => `            <tr><th scope="row"><span class="run__ap">${ICON(ic)}<span>${n}</span><small>${w.toLocaleString('ru-RU')} Вт</small></span></th>${cols.map((c) => `<td>${runLong(c.wh, w, c.w)}</td>`).join('')}</tr>`).join('\n')}
@@ -721,7 +728,7 @@ ${uses}
     </div>
   </section>
 
-${storyBlock({ id: 'story', h: 'Свет там, где нет сети', line: 'Юрта на Сон-Куле, дача в горах, кошара на джайлоо: солнечные панели и накопитель дают свет за сотни километров от города.', cta: 'Смотреть, как это устроено ›', href: 'story.html', img: '<img class="story__bg" src="img/story-songkol.webp" srcset="img/sm/story-songkol.webp 900w, img/story-songkol.webp 1276w" sizes="100vw" width="1276" height="768" alt="" aria-hidden="true" loading="lazy">' })}
+${storyBlock({ id: 'story', h: 'Свет там, где нет сети', line: 'Юрта на Сон-Куле, дача в горах, кошара на джайлоо: солнечные панели и накопитель дают свет за сотни километров от города.', cta: 'Смотреть, как это устроено →', href: 'story.html', img: '<img class="story__bg" src="img/story-songkol.webp" srcset="img/sm/story-songkol.webp 900w, img/story-songkol.webp 1276w" sizes="100vw" width="1276" height="768" alt="" aria-hidden="true" loading="lazy">' })}
 
 ${mkGrid([
   ['v6000', 'v6000-life2', '15 кВт·ч и 6 кВт: около 15 часов при нагрузке 1 кВт'],
@@ -750,7 +757,7 @@ ${mkGrid([
 ${gridTiles([
   { p: dpu, ph: efLife(dpu)[0], sub: 'Весь дом при отключениях: 6 900 Вт' },
   { p: sux, ph: efLife(sux)[0], sub: 'Домашняя батарея для солнечных панелей' },
-  { p: efHero, ph: efLife(efHero)[1] || efLife(efHero)[0], sub: '2 048 Вт·ч и 3 000 Вт для кухни и мастерской' },
+  { p: EF.find((x) => x.id === 'delta-2-max'), ph: efLife(EF.find((x) => x.id === 'delta-2-max'))[0], sub: '2 048 Вт·ч и 2 400 Вт для дома и дачи' },
   { p: EF.find((x) => x.id === 'delta-3-plus'), ph: efLife(EF.find((x) => x.id === 'delta-3-plus'))[0], sub: 'Станция для дома, растёт до 5 кВт·ч' },
 ])}
 
@@ -763,7 +770,7 @@ ${collectionBlock({ id: 'c-trip', h: 'Дача и поездки', line: 'Роз
   items: [ef('river-3-plus'), ef('delta-3-classic'), mk('m2200'), mk('m1200')] })}
 
 ${collectionBlock({ id: 'c-flat', h: 'Квартира и балкон', line: 'Включаются в обычную розетку', link: 'podbor.html?s=dacha',
-  photo: efImg(sux, efLife(sux)[0], pre, 'coll__img frame__img', '(max-width: 639px) 100vw, 720px'),
+  photo: lifeImg('venus-e-max-life2', 'coll__img frame__img', '(max-width: 639px) 100vw, 720px'),
   items: [mk('venus-e-max'), mk('venus-e-4'), ef('stream-ultra-x'), ef('delta-2')] })}
 
   <section class="banner banner--photo" aria-labelledby="b-solar">
@@ -866,6 +873,7 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
           <p class="res__h">Мы подобрали станцию под ваши приборы</p>
           <h2 id="result-h" data-r-name>Marstek VENUS X</h2>
           <p class="res__big"><span data-r-hours>…</span> <span class="calc__unit">часов работы ваших приборов</span></p>
+          <div class="btn-row"><a class="btn btn--primary" data-r-wa href="${WA_URL}" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a><a class="btn btn--secondary" data-r-url href="models/venus-x.html">О модели</a><a class="btn btn--secondary" href="#podbor" data-restart>Назад к приборам</a></div>
           <dl class="res__facts">
             <div><dt>Ёмкость</dt><dd data-r-cap>…</dd></div>
             <div><dt>Мощность</dt><dd data-r-pow>…</dd></div>
@@ -873,7 +881,6 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
             <div><dt>Цена</dt><dd data-r-price>по запросу</dd></div>
           </dl>
           <p class="res__more" data-r-more></p>
-          <div class="btn-row"><a class="btn btn--primary" data-r-wa href="${WA_URL}" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a><a class="btn btn--secondary" data-r-url href="models/venus-x.html">О модели</a><a class="btn btn--secondary" href="#podbor" data-restart>Назад к приборам</a></div>
           <p class="t-small muted">Расчёт примерный: 90% ёмкости, без пусковых токов.</p>
         </div>
       </div>
@@ -885,7 +892,7 @@ ${accSection(pre, ['panel-110', 'panel-220', 'panel-400', 'alt-600'])}
 ${energySection(pre)}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Иконки: Lucide (ISC). ' + stockCredits(['biz']) + ' ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Иконки: Lucide (ISC). ' + stockCredits(['biz']) + ' ', bar: { wa: WA_URL, alt: ['#result', 'Мой результат'] } })}
 
 <script type="application/json" id="calc-data">${JSON.stringify(calcData(pre))}</script>
 <script src="calc.js?v=${VER('calc.js')}" defer></script>
@@ -1065,8 +1072,6 @@ ${(() => { const bl = ben.slice(life[0] ? 1 : 0).slice(0, 3); return bl.map((b, 
     </div>
   </section>` : ''}
 
-${bundleCards(p, pre)}
-
 ${roomsSection({ title: efTitle(p), wh: efBaseWh(p), maxW: p.w, bgHtml: life[1] ? efImg(p, life[1], pre, 'rooms__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ') : '' })}
 
   <section class="section ground-inverse" id="specs" aria-labelledby="specs-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
@@ -1102,7 +1107,7 @@ ${accSection(pre, ACC_BY_LINE[p.line], `Дополнения к ${efTitle(p)}`)}
 ${requestSection({ pre, model: efTitle(p), img: 'venus-e-gen3-2.webp', alt: '', lead: 'Модель уже вписана в форму. Заявка откроется в WhatsApp, там же подтвердим цену и срок поставки в Бишкек.', wide: true }).replace(/<div class="request__pic">.*?<\/div>/s, life[2] ? `<div class="request__pic">${efImg(p, life[2], pre, 'cut cut--cover')}</div>` : '')}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ', bar: { wa, alt: ['../podbor.html', 'Подобрать'] } })}
 
 ${scripts(pre)}`;
 }
@@ -1316,7 +1321,7 @@ ${sib.map((q) => productTile(q, pre)).join('\n')}
 ${requestSection({ pre, model: title(p), img: (ph[1] || ph[0])[0], alt: (ph[1] || ph[0])[1], lead: 'Модель уже вписана в форму. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.', wide: true })}
 </main>
 
-${footer({ pre })}
+${footer({ pre, bar: { wa, alt: ['../podbor.html', 'Подобрать'] } })}
 
 ${scripts(pre)}`;
 }
