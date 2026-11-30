@@ -526,6 +526,28 @@ function banner(id, tone, scenario, line) {
   </section>`;
 }
 
+
+// история во всю ширину (как «TITAN Powers the World's Loneliest House»): своя сцена, не чужой кейс
+function storyBlock({ id, h, line, cta, href, img }) {
+  return `  <section class="story" id="${id}" aria-labelledby="${id}-h">
+    ${img}
+    <div class="wrap story__in">
+      <h2 id="${id}-h">${h}</h2>
+      <p>${line}</p>
+      <a class="btn story__btn" href="${href}">${cta}</a>
+    </div>
+  </section>`;
+}
+// сетка 2×2 из фото-плиток моделей (как на главной EcoFlow)
+function gridTiles(items) {
+  return `  <section class="g4" aria-label="Модели EcoFlow">
+${items.map(({ p, ph, sub }) => `    <a class="g4__tile m-zoom" href="${efUrl('', p)}">
+      ${efImg(p, ph, '', 'g4__img frame__img', '(max-width: 639px) 100vw, 50vw').replace(/alt="[^"]*"/, `alt="${esc(efTitle(p))}"`)}
+      <span class="g4__text"><span class="g4__h">${efTitle(p)}</span><span class="g4__sub">${sub}</span><span class="g4__more">Подробнее ›</span></span>
+    </a>`).join('\n')}
+  </section>`;
+}
+
 // фото плиток задач: EcoFlow в жизни; для бизнеса у EcoFlow фото нет, там временное с Wikimedia
 const USE_PHOTO = { home: ['delta-2', 0], dacha: ['delta-3-plus', 1], camp: ['delta-3-classic', 0] };
 function useImg(id, sizes, cls = 'use__photo frame__img') {
@@ -580,6 +602,8 @@ ${uses}
     </div>
   </section>
 
+${storyBlock({ id: 'story', h: 'Свет там, где нет сети', line: 'Юрта на Сон-Куле, дача в горах, кошара на джайлоо: станция и солнечная панель дают розетку за сотни километров от города.', cta: 'Подобрать станцию для дома без сети ›', href: 'podbor.html?s=camp', img: stockImg('camp', '', 'story__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ') })}
+
 ${banner('v6000', 'dark', 'home', '15 кВт·ч и 6 кВт в одном корпусе: около 15 часов при нагрузке 1 кВт.')}
 
 ${banner('venus-e-max', 'light', 'dacha', '10 кВт·ч для квартиры, балкона и дачи: включается в обычную розетку.')}
@@ -601,7 +625,12 @@ ${banner('venus-e-max', 'light', 'dacha', '10 кВт·ч для квартиры
     </div>
   </section>
 
-${photoBanner({ p: dpu, ph: efLife(dpu)[0], pre, id: 'b-dpu', h: 'EcoFlow DELTA Pro Ultra', line: 'Весь дом при отключениях: 6 кВт·ч и 6 900 Вт, ёмкость растёт до 30 кВт·ч.', links: `<a class="link" href="${efUrl(pre, dpu)}">Подробнее о DELTA Pro Ultra</a><a class="link" href="podbor.html?s=home">Подобрать под себя</a>` })}
+${gridTiles([
+  { p: dpu, ph: efLife(dpu)[0], sub: 'Весь дом при отключениях: 6 900 Вт' },
+  { p: sux, ph: efLife(sux)[0], sub: 'Домашняя батарея для солнечных панелей' },
+  { p: efHero, ph: efLife(efHero)[1] || efLife(efHero)[0], sub: '2 048 Вт·ч и 3 000 Вт для кухни и мастерской' },
+  { p: EF.find((x) => x.id === 'delta-3-plus'), ph: efLife(EF.find((x) => x.id === 'delta-3-plus'))[0], sub: 'Станция для дома, растёт до 5 кВт·ч' },
+])}
 
 ${collectionBlock({ id: 'c-home', h: 'Резерв для дома', line: 'Холодильник, котёл и свет при отключениях', link: 'podbor.html?s=home',
   photo: efImg(dpu, efLife(dpu)[1], pre, 'coll__img frame__img', '(max-width: 639px) 100vw, 720px'),
@@ -639,7 +668,7 @@ ${collectionBlock({ id: 'c-flat', h: 'Квартира и балкон', line: '
 ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель нужна и что от неё питать. Заявка откроется в WhatsApp, там же пришлём цену и срок поставки в Бишкек.' })}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' + stockCredits(['biz']) + ' ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' + stockCredits(['biz', 'camp']) + ' ' })}
 
 ${scripts(pre)}`;
 }
