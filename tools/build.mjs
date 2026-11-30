@@ -214,10 +214,26 @@ function requestSection({ pre, model = '', img, alt, lead, wide = false }) {
   <!-- /@request -->`;
 }
 
+// полоса наград над подвалом на всех страницах: оригинальные логотипы с сайтов Marstek и EcoFlow (img/awards)
+const AW_MK = [['mk-if-2026', 'iF Design Award 2026, Marstek VENUS E'], ['mk-reddot-2025', 'Red Dot 2025, Marstek SATURN-C B2500'], ['mk-solarprosumer', 'SolarProsumer Award 2025/26, Германия'], ['mk-if-2023', 'iF Design Award 2023'], ['mk-epda-2023', 'European Product Design Award 2023'], ['mk-ida-2023', 'IDA Design Awards 2023, почётное упоминание']];
+const AW_EF = [['ef-reddot', 'Red Dot', '×10'], ['ef-if', 'iF Design Award', '×9'], ['ef-ces', 'CES Innovation Awards', '×6'], ['ef-time', 'TIME Best Inventions', '×3'], ['ef-german', 'German Design Award', ''], ['ef-yanko', 'Yanko Design Award', '×2'], ['ef-ux', 'UX Design Award', '']];
+function awardsBar(pre) {
+  return `<section class="awbar" aria-labelledby="awbar-h">
+  <div class="wrap">
+    <h2 class="awbar__h" id="awbar-h">Награды брендов, которые мы продаём</h2>
+    <div class="awbar__groups">
+      <div class="awbar__group"><p class="awbar__brand">Marstek</p><ul class="awbar__list awbar__list--mk">${AW_MK.map(([f, a]) => `<li><img src="${pre}img/awards/${f}.webp" alt="${esc(a)}" title="${esc(a)}" loading="lazy" data-source="client" data-subject="${esc(a)}"></li>`).join('')}</ul></div>
+      <div class="awbar__group"><p class="awbar__brand">EcoFlow</p><ul class="awbar__list awbar__list--ef">${AW_EF.map(([f, a, n]) => `<li><img src="${pre}img/awards/${f}.webp" alt="${esc(a)}${n ? ` ${n}` : ''}" title="${esc(a)}${n ? ` ${n}` : ''}" loading="lazy" data-source="client" data-subject="${esc(a)}">${n ? `<span>${n}</span>` : ''}</li>`).join('')}</ul></div>
+    </div>
+  </div>
+</section>
+`;
+}
+
 function footer({ pre, credits = '', bar = null }) {
   const B = bar || { wa: `${WA_URL}?text=${encodeURIComponent('Здравствуйте! Пишу с сайта Solar.kg.')}`, alt: [`${pre}podbor.html`, 'Подобрать станцию'] };
   const lines = Object.values(LINES).map((L) => `<li><a href="${pre}catalog.html#${L.id}">${L.word}</a></li>`).join('');
-  return `<!-- @footer: общий блок, пишет tools/build.mjs -->
+  return `${awardsBar(pre)}<!-- @footer: общий блок, пишет tools/build.mjs -->
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta">
@@ -761,7 +777,6 @@ ${gridTiles([
   { p: EF.find((x) => x.id === 'delta-3-plus'), ph: efLife(EF.find((x) => x.id === 'delta-3-plus'))[0], sub: 'Станция для дома, растёт до 5 кВт·ч' },
 ])}
 
-${awardsStrip({ id: 'awards', h: 'Награды Marstek и EcoFlow', items: [AW.marstek[0], AW.marstek[1], AW.ecoflow[0], AW.ecoflow[1]] })}
 
 ${collectionBlock({ id: 'c-home', h: 'Резерв для дома', line: 'Холодильник, котёл и свет при отключениях', link: 'podbor.html?s=home',
   photo: efImg(dpu, dpu.photos.find((x) => x.file === 'delta-pro-ultra-3.webp'), pre, 'coll__img frame__img', '(max-width: 639px) 100vw, 720px'),
@@ -993,7 +1008,6 @@ ${nav({ pre, current: 'ecoflow', action: ['podbor.html', 'Подобрать <sp
     </div></div>
   </section>
 
-${awardsStrip({ id: 'awards', h: 'Награды EcoFlow', items: AW.ecoflow })}
 
 ${secs[0]}
 
@@ -1234,7 +1248,6 @@ ${nav({ pre, current: 'catalog', action: ['podbor.html', 'Подобрать <sp
     </div></div>
   </section>
 
-${awardsStrip({ id: 'awards', h: 'Награды Marstek', items: AW.marstek })}
 
 ${sec('home', 'Системы для частного дома: держат холодильник, котёл и свет при отключениях. Часы в карточках — при нагрузке 1 кВт.')}
 
