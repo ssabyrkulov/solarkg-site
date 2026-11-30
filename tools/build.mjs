@@ -929,7 +929,7 @@ ${faqSection({ id: 'faq', h: 'Частые вопросы', items: FAQ_EF.concat
 ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: 'Накопитель Marstek VENUS E GEN 3.0 на ножках', lead: 'Напишите, какая модель EcoFlow нужна. Заявка откроется в WhatsApp, там же подтвердим цену, наличие и срок поставки в Бишкек.' }).replace(/<div class="request__pic">.*?<\/div>/s, `<div class="request__pic">${efImg(EF.find((p) => p.id === 'delta-2'), efPack(EF.find((p) => p.id === 'delta-2')), pre, 'cut')}</div>`)}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Фото Marstek в интерьере: Marstek. ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' })}
 
 ${scripts(pre)}`;
 }
@@ -1024,7 +1024,7 @@ ${accSection(pre, ACC_BY_LINE[p.line], `Дополнения к ${efTitle(p)}`)}
 ${requestSection({ pre, model: efTitle(p), img: 'venus-e-gen3-2.webp', alt: '', lead: 'Модель уже вписана в форму. Заявка откроется в WhatsApp, там же подтвердим цену и срок поставки в Бишкек.', wide: true }).replace(/<div class="request__pic">.*?<\/div>/s, life[2] ? `<div class="request__pic">${efImg(p, life[2], pre, 'cut cut--cover')}</div>` : '')}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Фото Marstek в интерьере: Marstek. ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' })}
 
 ${scripts(pre)}`;
 }
