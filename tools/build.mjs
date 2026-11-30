@@ -561,14 +561,17 @@ function useImg(id, sizes, cls = 'use__photo frame__img') {
 
 // первый экран главной: слайд-шоу из фото EcoFlow в жизни, у каждого слайда своя строка и кнопки (site.js листает)
 function heroSlides(pre, efHero, dpu) {
-  const d2m = EF.find((x) => x.id === 'delta-2-max'); const tr = EF.find((x) => x.id === 'trail-300');
-  const bg = (p, ph, first) => efImg(p, ph, pre, 'banner__bg slide__bg', '100vw', !first).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ');
+  // фото баннеров с главной EcoFlow (img/hero): широкое для компьютера и отдельное для телефона
+  const pic = (n, first) => `<picture><source media="(max-width: 639px)" srcset="${pre}img/hero/${n}-m.webp"><img class="banner__bg slide__bg" src="${pre}img/hero/${n}-2560.webp" alt="" aria-hidden="true"${first ? ' fetchpriority="high"' : ' loading="lazy"'} data-source="client" data-subject="баннер EcoFlow"></picture>`;
+  const bg = (p, ph) => efImg(p, ph, pre, 'banner__bg slide__bg', '100vw', true).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ');
+  const sux = EF.find((x) => x.id === 'stream-ultra-x'); const r260 = EF.find((x) => x.id === 'river-260-gen4');
   const slides = [
-    { img: bg(efHero, efLife(efHero)[0], true), h: 'Marstek и EcoFlow: свет без перебоев', lead: 'Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.', a: ['podbor.html', 'Подобрать станцию'], b: ['ecoflow.html', 'Смотреть EcoFlow'], tab: 'Solar.kg' },
-    { img: lifeImg('v6000-life', 'banner__bg slide__bg', '100vw', false).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" '), h: 'Гроза отключила сеть, а дома светло', lead: 'Marstek V6000: 15 кВт·ч и 6 кВт в одном корпусе. Около 15 часов при нагрузке 1 кВт.', a: ['models/v6000.html', 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'Marstek V6000' },
+    { img: pic('kitchen', true), h: 'Marstek и EcoFlow: свет без перебоев', lead: 'Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.', a: ['podbor.html', 'Подобрать станцию'], b: ['ecoflow.html', 'Смотреть EcoFlow'], tab: 'Solar.kg' },
+    { img: pic('stream'), h: 'Солнце днём, свет вечером', lead: 'EcoFlow STREAM Ultra X: 3,84 кВт·ч. Копит энергию солнечных панелей с балкона или крыши и отдаёт её дому вечером.', a: [efUrl(pre, sux), 'Подробнее'], b: ['podbor.html?s=dacha', 'Подобрать под себя'], tab: 'STREAM Ultra X' },
+    { img: lifeImg('v6000-life', 'banner__bg slide__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" '), h: 'Гроза отключила сеть, а дома светло', lead: 'Marstek V6000: 15 кВт·ч и 6 кВт в одном корпусе. Около 15 часов при нагрузке 1 кВт.', a: ['models/v6000.html', 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'Marstek V6000' },
+    { img: pic('river260'), h: 'Розетка, которая всегда с собой', lead: 'EcoFlow RIVER 260 Gen 4: 256 Вт·ч и 300 Вт. Телефоны, ноутбук и свет в поездке.', a: [efUrl(pre, r260), 'Подробнее'], b: ['podbor.html?s=camp', 'Подобрать для поездок'], tab: 'RIVER 260 Gen 4' },
+    { img: pic('home-solar'), h: 'Дом на солнечной энергии', lead: 'Панели, накопитель и инвертор: соберём систему под ваш дом и установим под ключ.', a: [WA_URL, 'Обсудить в WhatsApp'], b: ['podbor.html?s=home', 'Подобрать накопитель'], tab: 'Солнечная станция' },
     { img: bg(dpu, efLife(dpu)[1]), h: 'Весь дом при отключениях', lead: 'EcoFlow DELTA Pro Ultra: 6 кВт·ч и 6 900 Вт. Котёл, холодильник и свет работают, пока нет сети.', a: [efUrl(pre, dpu), 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'DELTA Pro Ultra' },
-    { img: bg(d2m, efLife(d2m)[0]), h: 'Дача без генератора', lead: 'EcoFlow DELTA 2 Max: 2 048 Вт·ч и 2 400 Вт. Тихо, без бензина, заряжается от солнечной панели.', a: [efUrl(pre, d2m), 'Подробнее'], b: ['podbor.html?s=dacha', 'Подобрать для дачи'], tab: 'DELTA 2 Max' },
-    { img: bg(tr, efLife(tr)[0]), h: 'Свет и зарядка в походе', lead: 'EcoFlow TRAIL 300 DC: 288 Вт·ч в рюкзаке. Фонари, телефоны и колонка на всю ночь.', a: [efUrl(pre, tr), 'Подробнее'], b: ['podbor.html?s=camp', 'Подобрать для поездок'], tab: 'TRAIL 300 DC' },
   ];
   return `  <section class="hero hero--banner hero--center hero--photo hero--slides" data-enter data-slides aria-roledescription="карусель" aria-labelledby="hero-h">
 ${slides.map((x, i) => `    <div class="slide${i === 0 ? ' is-on' : ''}" role="group" aria-roledescription="слайд" aria-label="${i + 1} из ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
@@ -579,7 +582,7 @@ ${slides.map((x, i) => `    <div class="slide${i === 0 ? ' is-on' : ''}" role="g
             ${i === 0 ? `<h1 id="hero-h">${x.h}</h1>` : `<p class="slide__h">${x.h}</p>`}
             <p class="hero__lead">${x.lead}</p>
           </div>
-          <div class="btn-row"><a class="btn btn--primary" href="${x.a[0]}"${i ? ' tabindex="-1"' : ''}>${x.a[1]}</a><a class="btn btn--secondary" href="${x.b[0]}"${i ? ' tabindex="-1"' : ''}>${x.b[1]}</a></div>
+          <div class="btn-row"><a class="btn btn--primary" href="${x.a[0]}"${x.a[0].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}${i ? ' tabindex="-1"' : ''}>${x.a[1]}</a><a class="btn btn--secondary" href="${x.b[0]}"${i ? ' tabindex="-1"' : ''}>${x.b[1]}</a></div>
         </div>
       </div></div>
     </div>`).join('\n')}
