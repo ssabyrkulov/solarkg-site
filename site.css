@@ -270,3 +270,58 @@ main > :is(section, .section):not(.hero), footer.closing { height:auto !importan
 .store main > .coll + .coll { padding-top:0 !important; }
 @media (max-width:1023px) { .coll__hero { min-height:320px; margin-bottom:var(--gutter); } }
 @media (max-width:639px) { .coll__hero { min-height:260px; } .coll__grid .tile__head h3 { font-size:15px; } }
+
+/* ---------- карточки приборов (подбор), комнаты, комплекты, энергия ---------- */
+.ico { width:28px; height:28px; flex:none; color:var(--ink); }
+.apls { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:var(--gutter); column-gap:var(--gutter); }
+.apl { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) !important; gap:12px; align-content:start; min-height:0; padding:16px; border:1px solid var(--line); border-radius:var(--r-md, 12px); background:var(--bg); color:var(--muted); border-bottom:1px solid var(--line) !important; }
+.apl.is-on { border-color:var(--action); box-shadow:inset 0 0 0 1px var(--action); color:var(--ink); }
+.apl__top { display:grid; gap:10px; cursor:pointer; }
+.apl__top input { position:absolute; top:14px; right:14px; width:20px; height:20px; margin:0; accent-color:var(--action); }
+.apl__name { font-weight:500; font-size:16px; color:var(--ink); display:flex; align-items:center; gap:10px; }
+.apl__nums { display:grid; grid-template-columns:1fr 1fr; gap:8px; border-top:1px solid var(--line); padding-top:12px; }
+.apl .calc__num { display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 4px; }
+.apl .calc__num .apl__k { grid-column:1 / -1; font-size:12px; }
+.apl .calc__num input { width:100%; }
+.apl--own { border-style:dashed; }
+.apl--own .field input { height:44px; }
+.wiz__sum { position:sticky; top:calc(var(--nav, 72px) + 8px); z-index:3; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 24px; font-size:18px; box-shadow:0 8px 24px -16px rgb(0 0 0 / .3); }
+.wiz__sum [data-r-need] { color:var(--action); font-size:28px; font-weight:500; }
+.res__h { font-size:15px; color:var(--muted); }
+.rooms { position:relative; overflow:hidden; color:#fff; --ink:#fff; --muted:rgb(255 255 255 / .8); }
+.rooms--photo .rooms__bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.rooms--photo::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgb(0 0 0 / .72), rgb(0 0 0 / .35)); }
+.rooms__in { position:relative; z-index:2; display:grid; gap:var(--s-5); }
+.rooms__in h2 { color:#fff; }
+.rooms__lead { color:rgb(255 255 255 / .8); margin-top:-12px; }
+.rooms__row { display:grid; grid-template-columns:200px 1fr; gap:var(--s-5); align-items:center; }
+.rooms__name { font:500 clamp(28px, 3vw, 44px)/1 var(--font-display); letter-spacing:-0.02em; color:#fff; }
+.rooms__cards { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:var(--gutter); list-style:none; margin:0; padding:0; }
+.rcard { display:grid; justify-items:center; gap:4px; padding:18px 10px; border-radius:var(--r-md, 12px); background:rgb(255 255 255 / .14); backdrop-filter:blur(6px); text-align:center; }
+.rcard .ico { color:#fff; width:32px; height:32px; margin-bottom:6px; }
+.rcard__n { font-weight:500; font-size:15px; } .rcard__w { font-size:13px; color:rgb(255 255 255 / .75); }
+.rcard b { font:500 28px/1.1 var(--font-display); }
+@media (max-width:1023px) { .rooms__row { grid-template-columns:1fr; } }
+@media (max-width:639px) { .rooms__cards { grid-template-columns:repeat(2, minmax(0, 1fr)); } .rcard b { font-size:22px; } }
+.bcard { position:relative; display:grid; gap:10px; align-content:start; padding:16px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--bg); }
+.bcard__tag { position:absolute; top:14px; left:14px; z-index:1; padding:4px 10px; border-radius:6px; background:var(--ink); color:var(--bg); font-size:13px; font-weight:500; }
+.bcard:nth-child(2) .bcard__tag { background:var(--action); color:#fff; }
+.bcard__pic { aspect-ratio:4 / 3; border-radius:var(--r-md, 12px); background:var(--surface); display:grid; place-items:center; }
+.bcard__img { width:70%; height:80%; object-fit:contain; }
+.bcard h3 { font-size:18px; display:grid; gap:2px; } .bcard__plus { font-size:14px; font-weight:400; color:var(--muted); }
+.bcard__price { font:500 24px/1.2 var(--font-display); }
+.bcard__run { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-block:10px; border-block:1px solid var(--line); font-size:14px; color:var(--muted); }
+.bcard__run b { color:var(--action); font-size:20px; } .bcard__run .ico { width:22px; height:22px; color:var(--muted); }
+.energy__box { padding:var(--s-6); border-radius:var(--r-lg); background:var(--surface); }
+.energy__pic .cut { height:100%; min-height:360px; }
+.energy__list { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.energy__list li { display:flex; align-items:center; gap:12px; }
+@media (max-width:639px) { .energy__box { padding:var(--s-5); } .energy__pic .cut { min-height:220px; } }
+@media (max-width:639px) {
+  .apls { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .apl { padding:12px; gap:8px; }
+  .apl__name { font-size:14px; } .apl .ico { width:24px; height:24px; }
+  .apl__nums { grid-template-columns:1fr; gap:6px; }
+  .apl .calc__num input { height:40px; }
+  .apl--own { grid-column:1 / -1; }
+}

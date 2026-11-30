@@ -649,12 +649,15 @@ function podborPage() {
   const sc = SCENARIOS.map((s, i) => {
     return `<label class="pk"><input type="radio" name="scenario" value="${s.id}"${i === 0 ? ' checked' : ''}><span class="pk__media">${useImg(s.id, '(max-width: 639px) 50vw, 320px', 'pk__photo')}</span><span class="pk__name">${s.word}</span><span class="pk__line">${s.line}</span></label>`;
   }).join('\n            ');
-  const rows = APPLIANCES.map(([id, name, w, h]) => `
-              <li class="calc__row" data-ap="${id}">
-                <label class="calc__name"><input type="checkbox" name="ap" value="${id}"${SCENARIOS[0].on.includes(id) ? ' checked' : ''}><span>${name}</span></label>
-                <label class="calc__num"><span class="sr-only">${name}: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="${w}" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">${name}: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="${h}" data-h><span aria-hidden="true">ч</span></label>
-              </li>`).join('');
+  const card = (id, name, w, h, on, icon) => `
+              <li class="calc__row apl" data-ap="${id}"${id.startsWith('own') ? ` data-name="${esc(name)}"` : ''}>
+                <label class="apl__top"><input type="checkbox" name="ap" value="${id}"${on ? ' checked' : ''}>${ICON(icon)}<span class="apl__name">${esc(name)}</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">${esc(name)}: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="${w}" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">${esc(name)}: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="${h}" data-h><span aria-hidden="true">ч</span></label>
+                </div>
+              </li>`;
+  const rows = APPLIANCES.map(([id, name, w, h]) => card(id, name, w, h, SCENARIOS[0].on.includes(id), id)).join('');
   return `${head({ pre, title: 'Подбор накопителя Marstek за 3 шага | Solar.kg', desc: 'Отметьте приборы, которые должны работать без сети: подберём накопитель Marstek и посчитаем, на сколько часов его хватит. Расчёт в WhatsApp.', moment: 'iris-opens' })}
 <body class="page-podbor store">
 <!-- type: product · site-kind tech · kind tech
@@ -681,9 +684,18 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
         <fieldset class="wiz__step" data-step="2">
           <legend><h2>Что подключаете?</h2></legend>
           <p class="muted">Мощность и часы в сутки примерные, их можно поправить.</p>
-          <ul class="calc__list">${rows}
+          <div class="wiz__sum" aria-live="polite">Энергия в сутки: <b data-r-need>…</b><span>Всё сразу: <b data-r-peak>…</b></span></div>
+          <ul class="calc__list apls">${rows}
+              <li class="apl apl--own">
+                <p class="apl__name">${ICON('custom')} Свой прибор</p>
+                <label class="field"><span>Название</span><input type="text" data-own-name placeholder="Например, обогреватель"></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="500" data-own-w aria-label="Свой прибор: мощность, Вт"><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="2" data-own-h aria-label="Свой прибор: часов в сутки"><span aria-hidden="true">ч</span></label>
+                </div>
+                <button class="btn btn--secondary" type="button" data-own-add>Добавить прибор</button>
+              </li>
           </ul>
-          <div class="wiz__sum" aria-live="polite">В сутки: <b data-r-need>…</b> · Всё сразу: <b data-r-peak>…</b></div>
           <div class="wiz__nav"><button class="btn btn--secondary" type="button" data-back>Назад</button><button class="btn btn--primary" type="button" data-next>Показать результат</button></div>
         </fieldset>
       </form>
@@ -696,6 +708,7 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
         <div class="span-5 res__pic"><img data-r-img src="img/venus-x-1.webp" alt="Накопитель Marstek VENUS X: чёрная панель и серебристый торец" width="571" height="1200"></div>
         <div class="span-7 start-6 stack-4">
           <p class="t-label res__tag" data-r-label>Рекомендуем</p>
+          <p class="res__h">Мы подобрали станцию под ваши приборы</p>
           <h2 id="result-h" data-r-name>Marstek VENUS X</h2>
           <p class="res__big"><span data-r-hours>…</span> <span class="calc__unit">часов работы ваших приборов</span></p>
           <dl class="res__facts">
@@ -705,15 +718,19 @@ ${nav({ pre, current: 'podbor', action: ['#result', 'Мой результат']
             <div><dt>Цена</dt><dd data-r-price>по запросу</dd></div>
           </dl>
           <p class="res__more" data-r-more></p>
-          <div class="btn-row"><a class="btn btn--primary" data-r-wa href="${WA_URL}" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a><a class="btn btn--secondary" data-r-url href="models/venus-x.html">О модели</a></div>
-          <p class="t-small muted">Расчёт примерный: 90% ёмкости, без пусковых токов. <a href="#podbor" data-restart>Изменить приборы</a></p>
+          <div class="btn-row"><a class="btn btn--primary" data-r-wa href="${WA_URL}" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a><a class="btn btn--secondary" data-r-url href="models/venus-x.html">О модели</a><a class="btn btn--secondary" href="#podbor" data-restart>Назад к приборам</a></div>
+          <p class="t-small muted">Расчёт примерный: 90% ёмкости, без пусковых токов.</p>
         </div>
       </div>
     </div>
   </section>
+
+${accSection(pre, ['panel-110', 'panel-220', 'panel-400', 'alt-600'])}
+
+${energySection(pre)}
 </main>
 
-${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. ' + stockCredits(['biz']) + ' ' })}
+${footer({ pre, credits: 'Фото EcoFlow: EcoFlow. Иконки: Lucide (ISC). ' + stockCredits(['biz']) + ' ' })}
 
 <script type="application/json" id="calc-data">${JSON.stringify(calcData(pre))}</script>
 <script src="calc.js" defer></script>
@@ -877,7 +894,7 @@ ${nav({ pre, current: 'ecoflow', action: [wa, 'Заказать'] })}
     </div></div>
   </section>
 
-${life[0] ? photoBanner({ p, ph: life[0], pre, id: 'b-life', h: ben[0] ? ben[0].h : `${efTitle(p)} в деле`, line: ben[0] ? ben[0].p : `${p.capacity} и выход ${p.power}: дом, дача, поездки.`, links: `<a class="link" href="#runtime">Сколько проработает</a><a class="link" href="${wa}" target="_blank" rel="noopener">Заказать</a>` }) : ''}
+${life[0] ? photoBanner({ p, ph: life[0], pre, id: 'b-life', h: ben[0] ? ben[0].h : `${efTitle(p)} в деле`, line: ben[0] ? ben[0].p : `${p.capacity} и выход ${p.power}: дом, дача, поездки.`, links: `<a class="link" href="#rooms">Сколько проработает</a><a class="link" href="${wa}" target="_blank" rel="noopener">Заказать</a>` }) : ''}
 
 ${ben.length > 1 ? `  <section class="section" id="why" aria-labelledby="why-h">
     <div class="wrap">
@@ -891,18 +908,9 @@ ${(() => { const bl = ben.slice(life[0] ? 1 : 0).slice(0, 3); return bl.map((b, 
     </div>
   </section>` : ''}
 
-  <section class="section" id="runtime" aria-labelledby="runtime-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 stack-4">
-          <h2 id="runtime-h">Сколько часов проработает ${efTitle(p)}</h2>
-          <p class="t-lead">Время работы — ёмкость, делённая на нагрузку, без учёта потерь${p.upTo ? ', для полной комплектации с дополнительными батареями' : ''}.</p>
-          <table class="spec spec--big"><thead><tr><th scope="col">Нагрузка</th><th scope="col">Время работы</th></tr></thead><tbody>${efRuntimeRows(p)}</tbody></table>
-        </div>
-        <div class="span-6 start-7 pic">${life[1] ? efImg(p, life[1], pre, 'cut cut--cover') : efImg(p, efPack(p), pre, 'cut')}</div>
-      </div>
-    </div>
-  </section>
+${bundleCards(p, pre)}
+
+${roomsSection({ title: efTitle(p), wh: efBaseWh(p), maxW: p.w, bgHtml: life[1] ? efImg(p, life[1], pre, 'rooms__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ') : '' })}
 
   <section class="section ground-inverse" id="specs" aria-labelledby="specs-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
@@ -931,6 +939,8 @@ ${sib.map((q) => efTile(q, pre)).join('\n')}
       </div>
     </div>
   </section>` : ''}
+
+${accSection(pre, ACC_BY_LINE[p.line], `Дополнения к ${efTitle(p)}`)}
 
 ${requestSection({ pre, model: efTitle(p), img: 'venus-e-gen3-2.webp', alt: '', lead: 'Модель уже вписана в форму. Заявка откроется в WhatsApp, там же подтвердим цену и срок поставки в Бишкек.', wide: true }).replace(/<div class="request__pic">.*?<\/div>/s, life[2] ? `<div class="request__pic">${efImg(p, life[2], pre, 'cut cut--cover')}</div>` : '')}
 </main>
@@ -1112,18 +1122,13 @@ ${nav({ pre, current: 'catalog', action: [wa, 'Запросить цену'] })}
     </div></div>
   </section>
 
-  <section class="section" id="runtime" aria-labelledby="runtime-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 stack-4">
-          <h2 id="runtime-h">Сколько часов проработает ${title(p)}</h2>
-          <p class="t-lead">${c ? 'Время работы — ёмкость, делённая на нагрузку, без учёта потерь. На деле выйдет немного меньше.' : `Ёмкость этой модели уточним вместе с ценой. Ниже видно, какую нагрузку выдержит выход ${p.power}.`}</p>
-          <table class="spec spec--big"><thead><tr><th scope="col">Нагрузка</th><th scope="col">Время работы</th></tr></thead><tbody>${runtimeRows(p)}</tbody></table>
-        </div>
-        <div class="span-6 start-7 pic"><img class="cut" data-big src="../img/${(ph[1] || ph[0])[0]}" alt="${esc((ph[1] || ph[0])[1])}" loading="lazy" data-source="client" data-subject="${esc((ph[1] || ph[0])[1])}"></div>
-      </div>
-    </div>
-  </section>
+${c ? roomsSection({ title: title(p), wh: c.wh, maxW: powW(p) }).replace('studio studio--dark', 'studio studio--blue') : `  <section class="section" id="runtime" aria-labelledby="runtime-h">
+    <div class="wrap"><div class="grid grid--top"><div class="span-6 stack-4">
+      <h2 id="runtime-h">Какую нагрузку потянет ${title(p)}</h2>
+      <p class="t-lead">Ёмкость этой модели уточним вместе с ценой. Выход ${p.power}.</p>
+      <table class="spec spec--big"><thead><tr><th scope="col">Нагрузка</th><th scope="col">Время работы</th></tr></thead><tbody>${runtimeRows(p)}</tbody></table>
+    </div></div></div>
+  </section>`}
 
   <section class="section ground-inverse" id="specs" aria-labelledby="specs-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
@@ -1169,6 +1174,101 @@ const FAQ_EF = [
   ['Чем DELTA отличается от DELTA Pro?', 'DELTA — станции на 1–2 кВт·ч для дома, дачи и поездок. DELTA Pro рассчитаны на весь дом: от 3,6 до 6 кВт·ч в одном блоке и мощность 3,6–6,9 кВт.'],
   ['Как заряжаются станции EcoFlow?', 'От розетки, от солнечных панелей и от автомобиля. RIVER 3 Plus и DELTA 3 можно заряжать и от генератора.'],
 ];
+
+// ---------- иконки приборов (Lucide, ISC: пакет @iconify-json/lucide 1.2.100, img/icons/) ----------
+const ICON = (id) => { try { return fs.readFileSync(path.join(root, 'img/icons', `${id}.svg`), 'utf8').replace(/ width="\d+" height="\d+"/, '').replace('<svg ', '<svg class="ico" aria-hidden="true" focusable="false" '); } catch { return ''; } };
+const ACC = JSON.parse(fs.readFileSync(path.join(root, 'data/ecoflow-acc.json'), 'utf8'));
+
+// время работы одного прибора от батареи (90% ёмкости)
+function runFor(wh, w, maxW) {
+  if (w > maxW) return 'не потянет';
+  const h = (wh * 0.9) / w;
+  if (h < 1) return `${Math.max(5, Math.round(h * 60 / 5) * 5)} мин`;
+  return `${(h < 10 ? Math.round(h * 10) / 10 : Math.round(h)).toLocaleString('ru-RU')} ч`;
+}
+const ROOMS = [
+  { id: 'kitchen', name: 'Кухня', items: [['fridge', 'Холодильник', 150], ['kettle', 'Электрочайник', 2000], ['micro', 'Микроволновка', 1000], ['fan', 'Вытяжка', 50]] },
+  { id: 'living', name: 'Гостиная', items: [['tv', 'Телевизор', 100], ['router', 'Роутер', 30], ['light', 'Свет, 6 LED-ламп', 60], ['laptop', 'Ноутбук', 60]] },
+];
+// комнаты: карточки приборов с часами поверх фото (или на тёмном студийном фоне)
+function roomsSection({ title, wh, maxW, bgHtml = '' }) {
+  return `  <section class="rooms${bgHtml ? ' rooms--photo' : ' studio studio--dark'}" id="rooms" aria-labelledby="rooms-h">
+    ${bgHtml}
+    <div class="wrap rooms__in">
+      <h2 id="rooms-h">Сколько проработает ${title}</h2>
+      <p class="rooms__lead">Один прибор от полностью заряженной батареи, мощность примерная.</p>
+${ROOMS.map((r) => `      <div class="rooms__row"><p class="rooms__name">${r.name}</p><ul class="rooms__cards">${r.items.map(([ic, n, w]) => `<li class="rcard">${ICON(ic)}<span class="rcard__n">${n}</span><span class="rcard__w">${w.toLocaleString('ru-RU')} Вт</span><b>${runFor(wh, w, maxW)}</b></li>`).join('')}</ul></div>`).join('\n')}
+    </div>
+  </section>`;
+}
+// комплекты карточками: Базовый / Хит / Максимум
+function bundleCards(p, pre) {
+  const b = (EFX[p.id] || {}).bundles || [];
+  if (b.length < 3) return '';
+  const pick = [[b[0], 'Базовый'], [b[1], 'Хит'], [b[b.length - 1], 'Максимум']];
+  const set = 150 + 30 + 60 + 20; const h = (efBaseWh(p) * 0.9) / set;
+  const hh = h < 1 ? `${Math.round(h * 60)} мин` : `${Math.floor(h)} ч`;
+  return `  <section class="section" id="bundles" aria-labelledby="bundles-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="bundles-h">Выберите комплект ${efTitle(p)}</h2></div>
+      <div class="grid grid--top">
+${pick.map(([x, tag]) => { const more = x.name !== 'Только станция'; const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать ${efTitle(p)}${more ? ' ' + x.name : ''} (на сайте ${kgs(x.price_kgs)}). Есть в наличии?`)}`;
+  return `        <div class="bcard span-4">
+          <span class="bcard__tag">${tag}</span>
+          <div class="bcard__pic">${efImg(p, efPack(p), pre, 'bcard__img', '(max-width: 639px) 100vw, 400px')}</div>
+          <h3>${efTitle(p)}${more ? `<span class="bcard__plus">${x.name}</span>` : ''}</h3>
+          <p class="bcard__price">${kgs(x.price_kgs)}</p>
+          <p class="bcard__run"><b>${hh}${more ? '+' : ''}</b> работы: ${ICON('fridge')}${ICON('router')}${ICON('light')}${ICON('phones')}<span class="sr-only">холодильник, роутер, свет и телефон</span></p>
+          <a class="btn btn--secondary" href="${wa}" target="_blank" rel="noopener">Заказать комплект</a>
+        </div>`; }).join('\n')}
+      </div>
+      <p class="t-small muted">Часы — для холодильника, роутера, света и зарядки телефона вместе (около 260 Вт) от одной станции. Солнечная панель подзаряжает её днём.</p>
+    </div>
+  </section>`;
+}
+// популярные дополнения EcoFlow
+function accSection(pre, ids, h = 'Популярные дополнения') {
+  const items = ids.map((id) => ACC.find((a) => a.id === id)).filter(Boolean);
+  return `  <section class="section" id="addons" aria-labelledby="addons-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="addons-h">${h}</h2><a class="link" href="${WA_URL}" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
+      <div class="grid grid--top">
+${items.map((a) => { const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать EcoFlow: ${a.name} (на сайте ${kgs(a.price_kgs)}).`)}`;
+  return `        <a class="tile ptile span-3" href="${wa}" target="_blank" rel="noopener">
+          <div class="tile__media"><img class="tile__cut" src="${pre}img/ef/${a.file}" srcset="${pre}img/sm/ef-${a.file} 640w, ${pre}img/ef/${a.file} ${a.w}w" sizes="(max-width: 639px) 50vw, 320px" width="${a.w}" height="${a.h}" alt="EcoFlow: ${esc(a.name)}" loading="lazy" data-source="client" data-subject="${esc(a.name)}"></div>
+          <div class="tile__head"><h3>EcoFlow: ${a.name}</h3></div>
+          <p class="tile__facts">${a.note}</p>
+          <p class="ptile__price">${kgs(a.price_kgs)}</p>
+        </a>`; }).join('\n')}
+      </div>
+    </div>
+  </section>`;
+}
+const ACC_BY_LINE = { portable: ['panel-110', 'panel-220', 'eb-river3p', 'alt-600'], delta: ['panel-220', 'panel-400', 'eb-delta3', 'eb-delta2'], pro: ['panel-400', 'panel-175r', 'alt-600', 'panel-220'], stream: ['panel-175r', 'panel-400', 'panel-220', 'panel-110'] };
+
+// «Сколько энергии вам нужно?» — разбор на примере
+function energySection(pre) {
+  const q = EF.find((x) => x.id === 'river-3-plus');
+  return `  <section class="section" id="energy" aria-labelledby="energy-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="energy-h">Сколько энергии вам нужно?</h2></div>
+      <div class="grid grid--top energy">
+        <div class="span-6 energy__pic">${efImg(q, efLife(q)[0], pre, 'cut cut--cover')}</div>
+        <div class="span-6 start-7 stack-4 energy__box">
+          <h3>Пример: холодильник, свет и роутер ночью</h3>
+          <ul class="energy__list">
+            <li>${ICON('fridge')}<span>Холодильник: 150 Вт × 8 ч = <b>1 200 Вт·ч</b></span></li>
+            <li>${ICON('light')}<span>Свет: 60 Вт × 6 ч = <b>360 Вт·ч</b></span></li>
+            <li>${ICON('router')}<span>Роутер: 30 Вт × 12 ч = <b>360 Вт·ч</b></span></li>
+          </ul>
+          <p><b>240 Вт</b> — мощность, если всё включено сразу: станции нужен выход не меньше.</p>
+          <p><b>1 920 Вт·ч</b> — энергия за ночь. Берите ёмкость с запасом 10–20%: часть энергии тратит сама станция.</p>
+          <p class="muted">Холодильник работает циклами, поэтому 8 часов из 24. Насос и холодильник при включении берут больше на секунду: проверьте пиковую мощность станции.</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
 
 // ---------- фото: width/height и srcset (data/images.json пишет tools/images.py) ----------
 const IMG = JSON.parse(fs.readFileSync(path.join(root, 'data/images.json'), 'utf8'));

@@ -139,84 +139,123 @@
         <fieldset class="wiz__step" data-step="2">
           <legend><h2>Что подключаете?</h2></legend>
           <p class="muted">Мощность и часы в сутки примерные, их можно поправить.</p>
-          <ul class="calc__list">
-              <li class="calc__row" data-ap="fridge">
-                <label class="calc__name"><input type="checkbox" name="ap" value="fridge" checked><span>Холодильник</span></label>
-                <label class="calc__num"><span class="sr-only">Холодильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="150" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Холодильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
+          <div class="wiz__sum" aria-live="polite">Энергия в сутки: <b data-r-need>…</b><span>Всё сразу: <b data-r-peak>…</b></span></div>
+          <ul class="calc__list apls">
+              <li class="calc__row apl" data-ap="fridge">
+                <label class="apl__top"><input type="checkbox" name="ap" value="fridge" checked><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm0 4h14m-4-3v6"/></svg><span class="apl__name">Холодильник</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Холодильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="150" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Холодильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="boiler">
-                <label class="calc__name"><input type="checkbox" name="ap" value="boiler" checked><span>Котёл (насос)</span></label>
-                <label class="calc__num"><span class="sr-only">Котёл (насос): мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="100" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Котёл (насос): часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="24" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="boiler">
+                <label class="apl__top"><input type="checkbox" name="ap" value="boiler" checked><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 8c2-3-2-3 0-6m4.5 6c2-3-2-3 0-6M6 10h.01M6 14h.01M10 16v-4m4 4v-4m4 4v-4"/><path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3M5 20v2m14-2v2"/></g></svg><span class="apl__name">Котёл (насос)</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Котёл (насос): мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="100" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Котёл (насос): часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="24" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="light">
-                <label class="calc__name"><input type="checkbox" name="ap" value="light" checked><span>Свет, 6 LED-ламп</span></label>
-                <label class="calc__num"><span class="sr-only">Свет, 6 LED-ламп: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Свет, 6 LED-ламп: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="light">
+                <label class="apl__top"><input type="checkbox" name="ap" value="light" checked><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 2v5m2.829 8.998a3 3 0 1 1-5.658 0"/><path d="M20.92 14.606A1 1 0 0 1 20 16H4a1 1 0 0 1-.92-1.394l3-7A1 1 0 0 1 7 7h10a1 1 0 0 1 .92.606z"/></g></svg><span class="apl__name">Свет, 6 LED-ламп</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Свет, 6 LED-ламп: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Свет, 6 LED-ламп: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="router">
-                <label class="calc__name"><input type="checkbox" name="ap" value="router" checked><span>Роутер и камеры</span></label>
-                <label class="calc__num"><span class="sr-only">Роутер и камеры: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="30" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Роутер и камеры: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="24" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="router">
+                <label class="apl__top"><input type="checkbox" name="ap" value="router" checked><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.01 18H6m4.01 0H10m5-8v4m2.84-6.83a4 4 0 0 0-5.66 0m8.48-2.83a8 8 0 0 0-11.31 0"/></g></svg><span class="apl__name">Роутер и камеры</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Роутер и камеры: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="30" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Роутер и камеры: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="24" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="tv">
-                <label class="calc__name"><input type="checkbox" name="ap" value="tv" checked><span>Телевизор</span></label>
-                <label class="calc__num"><span class="sr-only">Телевизор: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="100" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Телевизор: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="4" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="tv">
+                <label class="apl__top"><input type="checkbox" name="ap" value="tv" checked><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m17 2l-5 5l-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/></g></svg><span class="apl__name">Телевизор</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Телевизор: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="100" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Телевизор: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="4" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="laptop">
-                <label class="calc__name"><input type="checkbox" name="ap" value="laptop"><span>Ноутбук</span></label>
-                <label class="calc__num"><span class="sr-only">Ноутбук: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Ноутбук: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="laptop">
+                <label class="apl__top"><input type="checkbox" name="ap" value="laptop"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zm2.054 10.987H3.946"/></svg><span class="apl__name">Ноутбук</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Ноутбук: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Ноутбук: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="phones">
-                <label class="calc__name"><input type="checkbox" name="ap" value="phones"><span>Зарядка телефонов</span></label>
-                <label class="calc__num"><span class="sr-only">Зарядка телефонов: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="20" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Зарядка телефонов: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="3" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="phones">
+                <label class="apl__top"><input type="checkbox" name="ap" value="phones"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></g></svg><span class="apl__name">Зарядка телефонов</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Зарядка телефонов: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="20" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Зарядка телефонов: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="3" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="pump">
-                <label class="calc__name"><input type="checkbox" name="ap" value="pump"><span>Насос для воды</span></label>
-                <label class="calc__num"><span class="sr-only">Насос для воды: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="750" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Насос для воды: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="1" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="pump">
+                <label class="apl__top"><input type="checkbox" name="ap" value="pump"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M7 16.3c2.2 0 4-1.83 4-4.05c0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></g></svg><span class="apl__name">Насос для воды</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Насос для воды: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="750" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Насос для воды: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="1" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="freezer">
-                <label class="calc__name"><input type="checkbox" name="ap" value="freezer"><span>Морозильник</span></label>
-                <label class="calc__num"><span class="sr-only">Морозильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="150" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Морозильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="freezer">
+                <label class="apl__top"><input type="checkbox" name="ap" value="freezer"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 20l-1.25-2.5L6 18m4-14L8.75 6.5L6 6m8 14l1.25-2.5L18 18M14 4l1.25 2.5L18 6"/><path d="m17 21l-3-6h-4m7-12l-3 6l1.5 3M2 12h6.5L10 9m10 1l-1.5 2l1.5 2"/><path d="M22 12h-6.5L14 15M4 10l1.5 2L4 14m3 7l3-6l-1.5-3M7 3l3 6h4"/></g></svg><span class="apl__name">Морозильник</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Морозильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="150" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Морозильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="ac">
-                <label class="calc__name"><input type="checkbox" name="ap" value="ac"><span>Кондиционер</span></label>
-                <label class="calc__num"><span class="sr-only">Кондиционер: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Кондиционер: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="ac">
+                <label class="apl__top"><input type="checkbox" name="ap" value="ac"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12m-8 0H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 8h12M6.6 15.572A2 2 0 1 0 10 17v-5"/></svg><span class="apl__name">Кондиционер</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Кондиционер: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Кондиционер: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="micro">
-                <label class="calc__name"><input type="checkbox" name="ap" value="micro"><span>Микроволновка</span></label>
-                <label class="calc__num"><span class="sr-only">Микроволновка: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Микроволновка: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="0.5" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="micro">
+                <label class="apl__top"><input type="checkbox" name="ap" value="micro"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="15" x="2" y="4" rx="2"/><rect width="8" height="7" x="6" y="8" rx="1"/><path d="M18 8v7M6 19v2m12-2v2"/></g></svg><span class="apl__name">Микроволновка</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Микроволновка: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Микроволновка: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="0.5" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="showcase">
-                <label class="calc__name"><input type="checkbox" name="ap" value="showcase"><span>Холодильная витрина</span></label>
-                <label class="calc__num"><span class="sr-only">Холодильная витрина: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="300" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Холодильная витрина: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="12" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="showcase">
+                <label class="apl__top"><input type="checkbox" name="ap" value="showcase"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5m8.774-10.69a1.12 1.12 0 0 0-1.549 0a2.5 2.5 0 0 1-3.451 0a1.12 1.12 0 0 0-1.548 0a2.5 2.5 0 0 1-3.452 0a1.12 1.12 0 0 0-1.549 0a2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></g></svg><span class="apl__name">Холодильная витрина</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Холодильная витрина: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="300" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Холодильная витрина: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="12" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="cash">
-                <label class="calc__name"><input type="checkbox" name="ap" value="cash"><span>Касса и терминал</span></label>
-                <label class="calc__num"><span class="sr-only">Касса и терминал: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="50" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Касса и терминал: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="12" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="cash">
+                <label class="apl__top"><input type="checkbox" name="ap" value="cash"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></g></svg><span class="apl__name">Касса и терминал</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Касса и терминал: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="50" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Касса и терминал: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="12" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="carfridge">
-                <label class="calc__name"><input type="checkbox" name="ap" value="carfridge"><span>Автохолодильник</span></label>
-                <label class="calc__num"><span class="sr-only">Автохолодильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Автохолодильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="carfridge">
+                <label class="apl__top"><input type="checkbox" name="ap" value="carfridge"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></g></svg><span class="apl__name">Автохолодильник</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Автохолодильник: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="60" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Автохолодильник: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" data-h><span aria-hidden="true">ч</span></label>
+                </div>
               </li>
-              <li class="calc__row" data-ap="tools">
-                <label class="calc__name"><input type="checkbox" name="ap" value="tools"><span>Электроинструмент</span></label>
-                <label class="calc__num"><span class="sr-only">Электроинструмент: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
-                <label class="calc__num"><span class="sr-only">Электроинструмент: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="1" data-h><span aria-hidden="true">ч</span></label>
+              <li class="calc__row apl" data-ap="tools">
+                <label class="apl__top"><input type="checkbox" name="ap" value="tools"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 18a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H5a3 3 0 0 1-3-3a1 1 0 0 1 1-1zm3-8H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1l-.81 3.242a1 1 0 0 1-.97.758H8m6-10h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-3m4-2h4M5 10l-2 8m4 0l2-8"/></svg><span class="apl__name">Электроинструмент</span></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><span class="sr-only">Электроинструмент: мощность, Вт</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="1000" data-w><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><span class="sr-only">Электроинструмент: часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="1" data-h><span aria-hidden="true">ч</span></label>
+                </div>
+              </li>
+              <li class="apl apl--own">
+                <p class="apl__name"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></svg> Свой прибор</p>
+                <label class="field"><span>Название</span><input type="text" data-own-name placeholder="Например, обогреватель"></label>
+                <div class="apl__nums">
+                  <label class="calc__num"><span class="apl__k">Мощность</span><input type="number" inputmode="numeric" min="1" max="10000" step="10" value="500" data-own-w aria-label="Свой прибор: мощность, Вт"><span aria-hidden="true">Вт</span></label>
+                  <label class="calc__num"><span class="apl__k">Часов в сутки</span><input type="number" inputmode="decimal" min="0" max="24" step="0.5" value="2" data-own-h aria-label="Свой прибор: часов в сутки"><span aria-hidden="true">ч</span></label>
+                </div>
+                <button class="btn btn--secondary" type="button" data-own-add>Добавить прибор</button>
               </li>
           </ul>
-          <div class="wiz__sum" aria-live="polite">В сутки: <b data-r-need>…</b> · Всё сразу: <b data-r-peak>…</b></div>
           <div class="wiz__nav"><button class="btn btn--secondary" type="button" data-back>Назад</button><button class="btn btn--primary" type="button" data-next>Показать результат</button></div>
         </fieldset>
       </form>
@@ -229,6 +268,7 @@
         <div class="span-5 res__pic"><img srcset="img/sm/venus-x-1.webp 420w, img/venus-x-1.webp 571w" sizes="(max-width: 639px) 100vw, 420px" data-r-img src="img/venus-x-1.webp" alt="Накопитель Marstek VENUS X: чёрная панель и серебристый торец" width="571" height="1200"></div>
         <div class="span-7 start-6 stack-4">
           <p class="t-label res__tag" data-r-label>Рекомендуем</p>
+          <p class="res__h">Мы подобрали станцию под ваши приборы</p>
           <h2 id="result-h" data-r-name>Marstek VENUS X</h2>
           <p class="res__big"><span data-r-hours>…</span> <span class="calc__unit">часов работы ваших приборов</span></p>
           <dl class="res__facts">
@@ -238,8 +278,60 @@
             <div><dt>Цена</dt><dd data-r-price>по запросу</dd></div>
           </dl>
           <p class="res__more" data-r-more></p>
-          <div class="btn-row"><a class="btn btn--primary" data-r-wa href="https://wa.me/996551884455" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a><a class="btn btn--secondary" data-r-url href="models/venus-x.html">О модели</a></div>
-          <p class="t-small muted">Расчёт примерный: 90% ёмкости, без пусковых токов. <a href="#podbor" data-restart>Изменить приборы</a></p>
+          <div class="btn-row"><a class="btn btn--primary" data-r-wa href="https://wa.me/996551884455" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a><a class="btn btn--secondary" data-r-url href="models/venus-x.html">О модели</a><a class="btn btn--secondary" href="#podbor" data-restart>Назад к приборам</a></div>
+          <p class="t-small muted">Расчёт примерный: 90% ёмкости, без пусковых токов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="addons" aria-labelledby="addons-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="addons-h">Популярные дополнения</h2><a class="link" href="https://wa.me/996551884455" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
+      <div class="grid grid--top">
+        <a class="tile ptile span-3" href="https://wa.me/996551884455?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20EcoFlow%3A%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%BD%D0%B0%D1%8F%20%D1%81%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C%20110%20%D0%92%D1%82%20(%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5%20%E2%89%88%2015%C2%A0900%20%D1%81%D0%BE%D0%BC)." target="_blank" rel="noopener">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/acc-panel-110.webp" srcset="img/sm/ef-acc-panel-110.webp 640w, img/ef/acc-panel-110.webp 900w" sizes="(max-width: 639px) 50vw, 320px" width="900" height="900" alt="EcoFlow: Переносная солнечная панель 110 Вт" loading="lazy" data-source="client" data-subject="Переносная солнечная панель 110 Вт"></div>
+          <div class="tile__head"><h3>EcoFlow: Переносная солнечная панель 110 Вт</h3></div>
+          <p class="tile__facts">Для RIVER и DELTA</p>
+          <p class="ptile__price">≈ 15 900 сом</p>
+        </a>
+        <a class="tile ptile span-3" href="https://wa.me/996551884455?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20EcoFlow%3A%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%BD%D0%B0%D1%8F%20%D1%81%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C%20220%20%D0%92%D1%82%20(%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5%20%E2%89%88%2036%C2%A0900%20%D1%81%D0%BE%D0%BC)." target="_blank" rel="noopener">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/acc-panel-220.webp" srcset="img/sm/ef-acc-panel-220.webp 640w, img/ef/acc-panel-220.webp 900w" sizes="(max-width: 639px) 50vw, 320px" width="900" height="900" alt="EcoFlow: Переносная солнечная панель 220 Вт" loading="lazy" data-source="client" data-subject="Переносная солнечная панель 220 Вт"></div>
+          <div class="tile__head"><h3>EcoFlow: Переносная солнечная панель 220 Вт</h3></div>
+          <p class="tile__facts">Для DELTA и RIVER Pro</p>
+          <p class="ptile__price">≈ 36 900 сом</p>
+        </a>
+        <a class="tile ptile span-3" href="https://wa.me/996551884455?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20EcoFlow%3A%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%BD%D0%B0%D1%8F%20%D1%81%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C%20400%20%D0%92%D1%82%20(%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5%20%E2%89%88%2047%C2%A0900%20%D1%81%D0%BE%D0%BC)." target="_blank" rel="noopener">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/acc-panel-400.webp" srcset="img/sm/ef-acc-panel-400.webp 640w, img/ef/acc-panel-400.webp 900w" sizes="(max-width: 639px) 50vw, 320px" width="900" height="900" alt="EcoFlow: Переносная солнечная панель 400 Вт" loading="lazy" data-source="client" data-subject="Переносная солнечная панель 400 Вт"></div>
+          <div class="tile__head"><h3>EcoFlow: Переносная солнечная панель 400 Вт</h3></div>
+          <p class="tile__facts">Для DELTA Max и DELTA Pro</p>
+          <p class="ptile__price">≈ 47 900 сом</p>
+        </a>
+        <a class="tile ptile span-3" href="https://wa.me/996551884455?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20EcoFlow%3A%20%D0%97%D0%B0%D1%80%D1%8F%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%82%20%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8F%20600%20%D0%92%D1%82%20(%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5%20%E2%89%88%2025%C2%A0900%20%D1%81%D0%BE%D0%BC)." target="_blank" rel="noopener">
+          <div class="tile__media"><img class="tile__cut" src="img/ef/acc-alt-600.webp" srcset="img/sm/ef-acc-alt-600.webp 640w, img/ef/acc-alt-600.webp 900w" sizes="(max-width: 639px) 50vw, 320px" width="900" height="900" alt="EcoFlow: Зарядное от генератора автомобиля 600 Вт" loading="lazy" data-source="client" data-subject="Зарядное от генератора автомобиля 600 Вт"></div>
+          <div class="tile__head"><h3>EcoFlow: Зарядное от генератора автомобиля 600 Вт</h3></div>
+          <p class="tile__facts">Заряжает станцию в дороге</p>
+          <p class="ptile__price">≈ 25 900 сом</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="energy" aria-labelledby="energy-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="energy-h">Сколько энергии вам нужно?</h2></div>
+      <div class="grid grid--top energy">
+        <div class="span-6 energy__pic"><img class="cut cut--cover" src="img/ef/river-3-plus-1.webp" srcset="img/sm/ef-river-3-plus-1.webp 640w, img/ef/river-3-plus-1.webp 1600w" sizes="(max-width: 639px) 100vw, 640px" width="1600" height="600" alt="EcoFlow RIVER 3 Plus в работе" loading="lazy" data-source="client" data-subject="EcoFlow RIVER 3 Plus в работе"></div>
+        <div class="span-6 start-7 stack-4 energy__box">
+          <h3>Пример: холодильник, свет и роутер ночью</h3>
+          <ul class="energy__list">
+            <li><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm0 4h14m-4-3v6"/></svg><span>Холодильник: 150 Вт × 8 ч = <b>1 200 Вт·ч</b></span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 2v5m2.829 8.998a3 3 0 1 1-5.658 0"/><path d="M20.92 14.606A1 1 0 0 1 20 16H4a1 1 0 0 1-.92-1.394l3-7A1 1 0 0 1 7 7h10a1 1 0 0 1 .92.606z"/></g></svg><span>Свет: 60 Вт × 6 ч = <b>360 Вт·ч</b></span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.01 18H6m4.01 0H10m5-8v4m2.84-6.83a4 4 0 0 0-5.66 0m8.48-2.83a8 8 0 0 0-11.31 0"/></g></svg><span>Роутер: 30 Вт × 12 ч = <b>360 Вт·ч</b></span></li>
+          </ul>
+          <p><b>240 Вт</b> — мощность, если всё включено сразу: станции нужен выход не меньше.</p>
+          <p><b>1 920 Вт·ч</b> — энергия за ночь. Берите ёмкость с запасом 10–20%: часть энергии тратит сама станция.</p>
+          <p class="muted">Холодильник работает циклами, поэтому 8 часов из 24. Насос и холодильник при включении берут больше на секунду: проверьте пиковую мощность станции.</p>
         </div>
       </div>
     </div>
@@ -268,7 +360,7 @@
       <div class="footer__legal">
         <span>&copy; 2026 Solar.kg</span>
         <div class="socials"></div>
-        <span class="credits">Фотографии продуктов: Marstek. Фото EcoFlow: EcoFlow. Фото сценариев с Wikimedia Commons: Kjetil Ree (CC BY-SA 3.0). Названия и логотипы принадлежат их владельцам.</span>
+        <span class="credits">Фотографии продуктов: Marstek. Фото EcoFlow: EcoFlow. Иконки: Lucide (ISC). Фото сценариев с Wikimedia Commons: Kjetil Ree (CC BY-SA 3.0). Названия и логотипы принадлежат их владельцам.</span>
       </div>
     </div>
   </div>

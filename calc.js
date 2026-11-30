@@ -42,7 +42,7 @@
   }
   function selected() {
     return [...form.querySelectorAll('.calc__row')].filter((r) => r.querySelector('input[name="ap"]').checked).map((r) => {
-      const ap = D.appliances.find((a) => a.id === r.dataset.ap);
+      const ap = D.appliances.find((a) => a.id === r.dataset.ap) || { name: r.dataset.name || 'Свой прибор' };
       const w = Math.max(0, parseFloat(r.querySelector('[data-w]').value.replace(',', '.')) || 0);
       const h = Math.min(24, Math.max(0, parseFloat(r.querySelector('[data-h]').value.replace(',', '.')) || 0));
       return { name: ap.name, w, h };
@@ -99,6 +99,25 @@
       `${best ? `Подходит: ${best.name}.` : 'Нужна система побольше.'} Хочу узнать цену.`;
     const wa = $('[data-r-wa]'); if (wa) wa.href = `${D.wa}?text=${encodeURIComponent(text)}`;
   }
+
+  // свой прибор: новая карточка в списке, сразу отмечена
+  let own = 0;
+  const addBtn = form.querySelector('[data-own-add]');
+  if (addBtn) addBtn.addEventListener('click', () => {
+    const nameIn = form.querySelector('[data-own-name]');
+    const name = (nameIn.value || '').trim() || 'Свой прибор';
+    const w = form.querySelector('[data-own-w]').value || '500'; const h = form.querySelector('[data-own-h]').value || '1';
+    const tpl = form.querySelector('.calc__row');
+    const li = tpl.cloneNode(true); own += 1;
+    li.dataset.ap = `own${own}`; li.dataset.name = name;
+    const box = li.querySelector('input[name="ap"]'); box.value = `own${own}`; box.checked = true;
+    li.querySelector('.apl__name').textContent = name;
+    const ico = li.querySelector('.ico'); if (ico) ico.replaceWith(addBtn.closest('.apl--own').querySelector('.ico').cloneNode(true));
+    li.querySelector('[data-w]').value = w; li.querySelector('[data-h]').value = h;
+    for (const sr of li.querySelectorAll('.sr-only')) sr.textContent = sr.textContent.replace(/^[^:]+/, name);
+    addBtn.closest('.apl--own').before(li); nameIn.value = '';
+    update();
+  });
 
   form.addEventListener('input', update);
   form.addEventListener('change', (e) => { if (e.target.name === 'scenario') setScenario(e.target.value); else update(); });
