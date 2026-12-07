@@ -172,6 +172,7 @@ ${efMenuCards(pre)}
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="${pre}deye.html"${cur('deye')}>Deye</a></div>
       <div class="nav__item"><a class="nav__link" href="${pre}podbor.html"${cur('podbor')}>Подбор</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Контакты</a></div>
     </nav>
@@ -248,7 +249,7 @@ function footer({ pre, credits = '', bar = null }) {
           <a class="nav__logo" href="${pre}index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
           <p class="footer__lede">Официальный представитель Marstek и Blue Carbon, дистрибьютор Deye. Бишкек.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Marstek</a></li><li><a href="${pre}ecoflow.html">EcoFlow</a></li><li><a href="${pre}podbor.html">Подбор</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Marstek</a></li><li><a href="${pre}ecoflow.html">EcoFlow</a></li><li><a href="${pre}deye.html">Deye</a></li><li><a href="${pre}podbor.html">Подбор</a></li></ul></div>
         <div class="span-2 start-9 footer__col"><h3>Линейки</h3><ul>${lines}</ul></div>
         <div class="span-2 start-11 footer__col"><h3>Контакты</h3><ul><li><a href="${WA_URL}" target="_blank" rel="noopener">WhatsApp ${WA_SHOWN}</a></li></ul></div>
       </div>
@@ -487,9 +488,9 @@ const APPLIANCES = [
   ['cash', 'Касса и терминал', 50, 12], ['carfridge', 'Автохолодильник', 60, 8], ['tools', 'Электроинструмент', 1000, 1],
 ];
 const SCENARIOS = [
-  { id: 'home', word: 'Дом', photo: 'v6000', line: 'Холодильник, котёл и роутер работают при отключениях.', lines: ['home', 'balcony', 'ef-delta', 'ef-pro', 'ef-stream'], on: ['fridge', 'boiler', 'light', 'router', 'tv'] },
+  { id: 'home', word: 'Дом', photo: 'v6000', line: 'Холодильник, котёл и роутер работают при отключениях.', lines: ['home', 'balcony', 'ef-delta', 'ef-pro', 'ef-stream', 'deye'], on: ['fridge', 'boiler', 'light', 'router', 'tv'] },
   { id: 'dacha', word: 'Дача', photo: 'venus-e-max', line: 'Свет, насос и зарядка там, где сеть слабая.', lines: ['balcony', 'camping', 'home', 'ef-portable', 'ef-delta'], on: ['fridge', 'light', 'pump', 'phones'] },
-  { id: 'biz', word: 'Бизнес', photo: 'venus-g', line: 'Касса, витрина и камеры не встают.', lines: ['home', 'ef-delta', 'ef-pro'], on: ['showcase', 'cash', 'light', 'router'] },
+  { id: 'biz', word: 'Бизнес', photo: 'venus-g', line: 'Касса, витрина и камеры не встают.', lines: ['home', 'ef-delta', 'ef-pro', 'deye'], on: ['showcase', 'cash', 'light', 'router'] },
   { id: 'camp', word: 'Кемпинг', photo: 'm2200', line: 'Розетка на 2 400 Вт в багажнике.', lines: ['camping', 'ef-portable', 'ef-delta'], on: ['carfridge', 'phones', 'light', 'laptop'] },
 ];
 const POPULAR = ['v6000', 'venus-x', 'venus-g', 'venus-e-4', 'venus-e-max', 'venus-d', 'm2200', 'm1200'];
@@ -505,6 +506,9 @@ function calcData(pre) {
     })).concat(EF.filter((p) => !/DC/.test(p.power)).map((p) => ({
       id: p.id, name: efTitle(p), line: 'ef-' + p.line, wh: efBaseWh(p), upTo: false, w: p.w, capacity: p.capacity.split(',')[0], power: p.power,
       url: efUrl(pre, p), img: `${pre}img/ef/${efPack(p).file}`, alt: efAlt(p, efPack(p)), price: kgs(p.price_kgs),
+    }))).concat(DEYE.kits.map((k) => ({
+      id: k.id, name: `Deye: ${k.name}`, line: 'deye', wh: k.wh, upTo: false, w: k.w, capacity: `${fmtKwh(k.wh)} кВт·ч`, power: `${k.w / 1000} кВт, 3 фазы`,
+      url: `${pre}deye.html#${k.id}`, img: `${pre}img/deye/${deyeById(k.items[0][0]).img}.webp`, alt: `Комплект Deye «${k.name}»`, price: `${kitPrice(k).toLocaleString('ru-RU')} сом`,
     }))),
   };
 }
@@ -973,6 +977,108 @@ const efMenuCards = (pre) => Object.entries(EF_LINES).map(([k, L]) => {
               <span class="t-small muted">${L.menu}</span>
             </a>`;
 }).join('\n');
+
+// ---------- Deye: прайс Blue Carbon (data/deye.json), страница deye.html ----------
+const DEYE = JSON.parse(fs.readFileSync(path.join(root, 'data/deye.json'), 'utf8'));
+const deyeById = (id) => DEYE.models.find((m) => m.id === id);
+const kitPrice = (k) => k.items.reduce((t, [id, n]) => t + deyeById(id).price * n, 0);
+const fmtKwh = (wh) => (wh / 1000).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+const som = (n) => `${n.toLocaleString('ru-RU')} сом`;
+function deyeTile(m, pre) {
+  const tag = m.kind === 'hybrid' ? '<span class="dtag dtag--ok">Работает при отключениях</span>' : m.kind === 'grid' ? '<span class="dtag dtag--no">Без АКБ: при отключении тоже выключается</span>' : '<span class="dtag">Аккумулятор LiFePO4</span>';
+  const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Интересует Deye ${m.name} (на сайте ${som(m.price)}). Есть в наличии?`)}`;
+  return `        <article class="tile ptile dtile span-3" id="${m.id}">
+          <div class="tile__media"><img class="tile__cut" src="${pre}img/deye/${m.img}.webp" alt="Deye ${esc(m.name)}" loading="lazy" data-source="client" data-subject="Deye ${esc(m.name)}"></div>
+          <div class="tile__head"><h3>Deye ${m.name}</h3></div>
+          <p class="tile__facts">${m.desc}</p>
+          ${tag}
+          <p class="ptile__price">${som(m.price)}</p>
+          <a class="link" href="${wa}" target="_blank" rel="noopener">Узнать о наличии</a>
+        </article>`;
+}
+function deyePage() {
+  const pre = '';
+  const inv = DEYE.models.filter((m) => m.kind !== 'battery'); const bats = DEYE.models.filter((m) => m.kind === 'battery');
+  const kits = DEYE.kits.map((k) => {
+    const lines = k.items.map(([id, n]) => `<li>${n > 1 ? `${n} × ` : ''}Deye ${deyeById(id).name}<span>${som(deyeById(id).price * n)}</span></li>`).join('');
+    const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Интересует комплект Deye «${k.name}» (на сайте ${som(kitPrice(k))}). Хочу расчёт с панелями и монтажом.`)}`;
+    return `        <article class="kit span-4" id="${k.id}">
+          <div class="kit__pic"><img class="cut" src="${pre}img/deye/${deyeById(k.items[0][0]).img}.webp" alt="" loading="lazy"><img class="cut kit__bat" src="${pre}img/deye/${deyeById(k.items[1][0]).img}.webp" alt="" loading="lazy"></div>
+          <h3>${k.name}</h3>
+          <p class="kit__for">${k.for}</p>
+          <p class="kit__facts">${k.w / 1000} кВт · ${fmtKwh(k.wh)} кВт·ч</p>
+          <ul class="kit__list">${lines}</ul>
+          <p class="kit__price">${som(kitPrice(k))}</p>
+          <a class="btn btn--primary" href="${wa}" target="_blank" rel="noopener">Расчёт под ключ в WhatsApp</a>
+        </article>`;
+  }).join('\n');
+  const solarWa = `${WA_URL}?text=${encodeURIComponent('Здравствуйте! Хочу расчёт солнечной станции на Deye под ключ: панели, инвертор, аккумулятор и монтаж.')}`;
+  return `${head({ pre, title: 'Инверторы и аккумуляторы Deye в Бишкеке: цены | Solar.kg', desc: 'Гибридные и сетевые инверторы Deye 15–50 кВт и аккумуляторы LiFePO4 16 и 40 кВт·ч. Цены в сомах, гарантия 5 лет, расчёт солнечной станции под ключ в WhatsApp.' })}
+<body class="page-deye store">
+<!-- type: product · site-kind tech · kind tech
+     layout: каталог-прайс Deye (дистрибьютор Blue Carbon); фото из прайса владельца -->
+${nav({ pre, current: 'deye', action: [solarWa, 'Расчёт <span class="nav-x">станции</span>'] })}
+
+<main id="top">
+  <section class="hero hero--banner hero--center studio studio--dark" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Deye: инверторы и аккумуляторы</h1>
+          <p class="hero__lead">Трёхфазные системы 15–50 кВт для коттеджей, бизнеса и солнечных станций. Дистрибьютор Deye в Кыргызстане, гарантия 5 лет.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#kits">Готовые комплекты</a><a class="btn btn--secondary" href="${solarWa}" target="_blank" rel="noopener">Расчёт под ключ</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section dnote-sec" aria-labelledby="choose-h">
+    <div class="wrap">
+      <h2 id="choose-h" class="dnote__h">Гибридный или сетевой</h2>
+      <div class="dnote">
+        <div><b>Гибридный инвертор</b><span>работает с аккумулятором: при отключении дом или бизнес продолжает работать. Нужен для резерва.</span></div>
+        <div><b>Сетевой инвертор</b><span>без аккумулятора: только экономит на счетах днём. Когда пропадает свет, он тоже отключается.</span></div>
+        <div><b>Для частного дома с одной фазой</b><span>проще накопители <a href="catalog.html">Marstek</a>: V6000 или VENUS, включаются без проекта.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kits" aria-labelledby="kits-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="kits-h">Готовые комплекты</h2><a class="link" href="podbor.html?s=biz">Подобрать под приборы</a></div>
+      <div class="grid grid--top">
+${kits}
+      </div>
+      <p class="t-small muted kits__note">Цена комплекта — сумма по прайсу. Солнечные панели, монтаж и доставка по КР считаются отдельно.</p>
+    </div>
+  </section>
+
+  <section class="section" id="inverters" aria-labelledby="inv-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="inv-h">Инверторы Deye</h2></div>
+      <div class="grid grid--top">
+${inv.map((m) => deyeTile(m, pre)).join('\n')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="batteries" aria-labelledby="bat-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="bat-h">Аккумуляторы Deye</h2></div>
+      <div class="grid grid--top">
+${bats.map((m) => deyeTile(m, pre)).join('\n')}
+      </div>
+      <p class="t-small muted kits__note">SE-F16 (48 В) подходит к SUN-15K и SUN-20K, GB-L40 Lite (высоковольтный) — к SUN-30K и SUN-50K-SG02HP3.</p>
+    </div>
+  </section>
+
+${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: '', lead: 'Напишите, что нужно питать и сколько фаз в щите. Заявка откроется в WhatsApp: подберём инвертор, аккумулятор и панели, посчитаем монтаж.' }).replace(/<div class="request__pic">.*?<\/div>/s, `<div class="request__pic"><img class="cut" src="${pre}img/deye/sun-20k.webp" alt="Гибридные инверторы Deye" loading="lazy"></div>`)}
+</main>
+
+${footer({ pre, credits: 'Фото Deye: Deye. ' })}
+
+${scripts(pre)}`;
+}
 
 function ecoflowPage() {
   const pre = '';
@@ -1583,5 +1689,6 @@ if (missing.length) console.log('нет фото, страница не сдел
 write('index.html', homePage());
 write('podbor.html', podborPage());
 write('ecoflow.html', ecoflowPage());
+write('deye.html', deyePage());
 write('story.html', storyPage());
 for (const p of EF) write(`ecoflow/${p.id}.html`, efModel(p));

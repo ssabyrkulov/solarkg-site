@@ -56,10 +56,11 @@
     const need = items.reduce((t, a) => t + a.w * a.h, 0);   // Вт·ч в сутки
     const peak = items.reduce((t, a) => t + a.w, 0);         // Вт, всё сразу
     const pool = D.models.filter((m) => s.lines.includes(m.line)).sort((a, b) => a.wh - b.wh);
-    // резерв для всего дома (DELTA Pro) предлагаем, только когда остальные модели не тянут
+    // резерв для всего дома (DELTA Pro, комплекты Deye) предлагаем, только когда остальные модели не тянут
     const allFits = pool.filter((m) => m.w >= peak && m.wh * USABLE >= need);
-    const plain = allFits.filter((m) => m.line !== 'ef-pro');
-    const fits = plain.length ? plain.concat(allFits.filter((m) => m.line === 'ef-pro')) : allFits;
+    const big = (m) => m.line === 'ef-pro' || m.line === 'deye'; // большие системы — только если остальное не тянет
+    const plain = allFits.filter((m) => !big(m));
+    const fits = plain.length ? plain.concat(allFits.filter(big)) : allFits;
     const best = fits[0] || null;
     const shown = best || pool.filter((m) => m.w >= peak).pop() || pool[pool.length - 1];
 

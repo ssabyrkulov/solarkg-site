@@ -543,3 +543,22 @@ body:has(#request) .closing__cta { display:none; }
 .awbar__list--ef span { font-size:12px; color:rgb(255 255 255 / .6); line-height:1; }
 @media (max-width: 899px) { .awbar__groups { grid-template-columns:1fr; gap:28px; } }
 @media (max-width: 639px) { .awbar { padding:36px 0 28px; } .awbar__list--mk li { width:calc((100% - 20px) / 3); height:76px; } .awbar__list--ef { gap:6px 4px; } .awbar__list--ef li { width:calc((100% - 12px) / 4); } .awbar__list--ef img { max-width:70px; max-height:42px; } }
+
+/* ---- Deye ---- */
+.dtag { display:inline-block; align-self:start; justify-self:start; width:fit-content; font-size:12px; font-weight:500; padding:4px 10px; border-radius:999px; background:rgb(0 0 0 / .06); color:var(--ink); margin:2px 0 6px; }
+.dtag--ok { background:rgb(46 160 67 / .14); color:#1d6b2f; } .dtag--no { background:rgb(196 80 26 / .12); color:#9a3d12; }
+.dtile .link { margin-top:6px; font-size:14px; }
+.dnote { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }
+.dnote > div { background:#fff; border:1px solid rgb(0 0 0 / .08); border-radius:16px; padding:18px 20px; display:grid; gap:6px; }
+.dnote b { font-size:16px; } .dnote span { font-size:14px; color:var(--muted); line-height:1.45; }
+.dnote__h { font-size:clamp(20px, 2vw, 26px) !important; margin-bottom:18px; }
+.store main > .dnote-sec { padding:48px 0 !important; }
+.kit { background:#fff; border:1px solid rgb(0 0 0 / .08); border-radius:20px; padding:20px; display:grid; gap:8px; align-content:start; }
+.kit__pic { height:180px; display:flex; align-items:flex-end; justify-content:center; gap:12px; background:var(--surface, #f1f0ec); border-radius:14px; padding:12px; }
+.kit__pic img { height:100%; width:auto; max-width:60%; object-fit:contain; } .kit__pic .kit__bat { height:70%; }
+.kit h3 { margin:6px 0 0; } .kit__for { color:var(--muted); font-size:14px; margin:0; } .kit__facts { font-weight:600; margin:0; }
+.kit__list { list-style:none; margin:4px 0; padding:0; display:grid; gap:6px; font-size:13.5px; }
+.kit__list li { display:flex; justify-content:space-between; gap:12px; border-top:1px solid rgb(0 0 0 / .06); padding-top:6px; } .kit__list span { white-space:nowrap; color:var(--muted); }
+.kit__price { font:600 26px/1.1 var(--font-display, inherit); margin:4px 0 8px; }
+.kits__note { margin-top:16px; }
+@media (max-width: 899px) { .dnote { grid-template-columns:1fr; } }
