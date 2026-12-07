@@ -327,7 +327,7 @@ ${by(l).map((p) => item(p, pre)).join('\n')}
     </div>
   </section>`;
   };
-  return `${head({ pre, title: 'Каталог накопителей Marstek: 13 моделей | Solar.kg', desc: 'Каталог Solar.kg: 13 накопителей энергии Marstek для дома, балкона и кемпинга. Ёмкость, мощность и сколько часов проработает техника. Цена по запросу.', moment: 'iris-opens' })}
+  return `${head({ pre, title: 'Каталог накопителей Marstek: 13 моделей | Solar.kg', desc: 'Каталог Solar.kg: 13 накопителей энергии Marstek для дома, балкона и кемпинга. Ёмкость, мощность, сколько часов проработает техника, готовые комплекты с ценами.', moment: 'iris-opens' })}
 <body class="page-catalog store">
 <!-- type: product · site-kind tech · kind tech
      deal (как на главной): palette steel-orange, type geist, hero product, nav-cards, footer-dark, close-photo,
@@ -488,9 +488,9 @@ const APPLIANCES = [
   ['cash', 'Касса и терминал', 50, 12], ['carfridge', 'Автохолодильник', 60, 8], ['tools', 'Электроинструмент', 1000, 1],
 ];
 const SCENARIOS = [
-  { id: 'home', word: 'Дом', photo: 'v6000', line: 'Холодильник, котёл и роутер работают при отключениях.', lines: ['home', 'balcony', 'ef-delta', 'ef-pro', 'ef-stream', 'deye'], on: ['fridge', 'boiler', 'light', 'router', 'tv'] },
+  { id: 'home', word: 'Дом', photo: 'v6000', line: 'Холодильник, котёл и роутер работают при отключениях.', lines: ['home', 'balcony', 'ef-delta', 'ef-pro', 'ef-stream', 'mk-kit', 'deye'], on: ['fridge', 'boiler', 'light', 'router', 'tv'] },
   { id: 'dacha', word: 'Дача', photo: 'venus-e-max', line: 'Свет, насос и зарядка там, где сеть слабая.', lines: ['balcony', 'camping', 'home', 'ef-portable', 'ef-delta'], on: ['fridge', 'light', 'pump', 'phones'] },
-  { id: 'biz', word: 'Бизнес', photo: 'venus-g', line: 'Касса, витрина и камеры не встают.', lines: ['home', 'ef-delta', 'ef-pro', 'deye'], on: ['showcase', 'cash', 'light', 'router'] },
+  { id: 'biz', word: 'Бизнес', photo: 'venus-g', line: 'Касса, витрина и камеры не встают.', lines: ['home', 'ef-delta', 'ef-pro', 'mk-kit', 'deye'], on: ['showcase', 'cash', 'light', 'router'] },
   { id: 'camp', word: 'Кемпинг', photo: 'm2200', line: 'Розетка на 2 400 Вт в багажнике.', lines: ['camping', 'ef-portable', 'ef-delta'], on: ['carfridge', 'phones', 'light', 'laptop'] },
 ];
 const POPULAR = ['v6000', 'venus-x', 'venus-g', 'venus-e-4', 'venus-e-max', 'venus-d', 'm2200', 'm1200'];
@@ -502,10 +502,13 @@ function calcData(pre) {
     appliances: APPLIANCES.map(([id, name, w, h]) => ({ id, name, w, h })),
     models: products.filter((p) => capWh(p)).map((p) => ({
       id: p.id, name: `Marstek ${p.name}`, line: p.line, wh: capWh(p).wh, upTo: capWh(p).upTo, w: powW(p),
-      capacity: p.capacity, power: p.power, url: modelUrl(pre, p), img: `${pre}img/${PHOTOS[p.id][0][0]}`, alt: PHOTOS[p.id][0][1],
+      capacity: p.capacity, power: p.power, url: modelUrl(pre, p), img: `${pre}img/${PHOTOS[p.id][0][0]}`, alt: PHOTOS[p.id][0][1], price: p.price ? `${p.price.toLocaleString('ru-RU')} сом` : undefined,
     })).concat(EF.filter((p) => !/DC/.test(p.power)).map((p) => ({
       id: p.id, name: efTitle(p), line: 'ef-' + p.line, wh: efBaseWh(p), upTo: false, w: p.w, capacity: p.capacity.split(',')[0], power: p.power,
       url: efUrl(pre, p), img: `${pre}img/ef/${efPack(p).file}`, alt: efAlt(p, efPack(p)), price: kgs(p.price_kgs),
+    }))).concat(MKK.kits.filter((k) => k.id !== 'mk-6-15').map((k) => ({
+      id: k.id, name: `Marstek: ${k.name}`, line: 'mk-kit', wh: k.wh, upTo: false, w: k.w, capacity: `${fmtKwh(k.wh)} кВт·ч`, power: k.spec.split(' · ').slice(1).join(', ') || `${k.w / 1000} кВт`,
+      url: `${pre}catalog.html#${k.id}`, img: `${pre}img/${k.img}`, alt: `Комплект Marstek «${k.name}»`, price: `${k.price.toLocaleString('ru-RU')} сом`,
     }))).concat(DEYE.kits.map((k) => ({
       id: k.id, name: `Deye: ${k.name}`, line: 'deye', wh: k.wh, upTo: false, w: k.w, capacity: `${fmtKwh(k.wh)} кВт·ч`, power: `${k.w / 1000} кВт, 3 фазы`,
       url: `${pre}deye.html#${k.id}`, img: `${pre}img/deye/${deyeById(k.items[0][0]).img}.webp`, alt: `Комплект Deye «${k.name}»`, price: `${kitPrice(k).toLocaleString('ru-RU')} сом`,
@@ -536,7 +539,7 @@ function productTile(p, pre) {
           <div class="tile__media"><img class="tile__cut" data-big src="${pre}img/${img}" alt="${esc(alt)}" loading="lazy" data-source="client" data-subject="${esc(alt)}"></div>
           <div class="tile__head"><h3>${title(p)}</h3></div>
           <p class="tile__facts">${metaLine(p)}</p>
-          <p class="ptile__price ptile__ask">Узнать цену →</p>
+          ${p.price ? `<p class="ptile__price">${p.price.toLocaleString('ru-RU')} сом</p>` : '<p class="ptile__price ptile__ask">Узнать цену →</p>'}
         </a>`;
 }
 
@@ -979,6 +982,7 @@ const efMenuCards = (pre) => Object.entries(EF_LINES).map(([k, L]) => {
 }).join('\n');
 
 // ---------- Deye: прайс Blue Carbon (data/deye.json), страница deye.html ----------
+const MKK = JSON.parse(fs.readFileSync(path.join(root, 'data/marstek-kits.json'), 'utf8'));
 const DEYE = JSON.parse(fs.readFileSync(path.join(root, 'data/deye.json'), 'utf8'));
 const deyeById = (id) => DEYE.models.find((m) => m.id === id);
 const kitPrice = (k) => k.items.reduce((t, [id, n]) => t + deyeById(id).price * n, 0);
@@ -1355,6 +1359,24 @@ ${nav({ pre, current: 'catalog', action: ['podbor.html', 'Подобрать <sp
   </section>
 
 
+${(() => { const wa = (t) => `${WA_URL}?text=${encodeURIComponent(t)}`; return `  <section class="section" id="kits" aria-labelledby="kits-h">
+    <div class="wrap">
+      <div class="section-head section-head--row"><h2 id="kits-h">Готовые комплекты Marstek</h2><a class="link" href="podbor.html?s=home">Подобрать под приборы</a></div>
+      <div class="grid grid--top">
+${MKK.kits.map((k) => `        <article class="kit span-3" id="${k.id}">
+          <div class="kit__pic"><img class="cut" src="img/${k.img}" alt="${esc(k.what)}" loading="lazy"></div>
+          <h3>${k.name}</h3>
+          <p class="kit__facts">${k.spec}</p>
+          <p class="kit__for">${k.what}</p>
+          <p class="kit__price">${k.price.toLocaleString('ru-RU')} сом</p>
+          <a class="btn btn--primary" href="${wa(`Здравствуйте! Интересует комплект Marstek «${k.name}» (на сайте ${k.price.toLocaleString('ru-RU')} сом). Хочу расчёт с монтажом.`)}" target="_blank" rel="noopener">Заказать расчёт</a>
+        </article>`).join('\n')}
+      </div>
+      <ul class="kits__parts">${MKK.parts.map((x) => `<li><b>${x.name}</b><span>${x.desc}</span><em>${x.price.toLocaleString('ru-RU')} сом</em></li>`).join('')}</ul>
+      <p class="t-small muted kits__note">${MKK.note} Солнечные панели, монтаж и доставка по КР — отдельно.</p>
+    </div>
+  </section>`; })()}
+
 ${sec('home', 'Системы для частного дома: держат холодильник, котёл и свет при отключениях. Часы в карточках — при нагрузке 1 кВт.')}
 
 ${banner('v6000', 'dark', 'home', '15 кВт·ч и 6 кВт в одном корпусе: около 15 часов при нагрузке 1 кВт.')}
@@ -1413,8 +1435,8 @@ ${nav({ pre, current: 'catalog', action: [wa, 'Запросить цену'] })}
         <p class="t-label"><a class="link" href="../catalog.html#${L.id}">Marstek · ${L.word}</a></p>
         <h1 id="hero-h">${title(p)}</h1>${awardBadge(p.id, 'marstek')}
         <dl class="pdp__facts"><div><dt>Ёмкость</dt><dd>${p.capacity || 'уточним по запросу'}</dd></div><div><dt>Мощность выхода</dt><dd>${p.power}</dd></div><div><dt>При нагрузке ${L.loadWord}</dt><dd>${c ? (L.load > powW(p) ? 'не потянет' : hoursText(c.wh, L.load, c.upTo)) : 'уточним'}</dd></div></dl>
-        <p class="pdp__price">Цена по запросу</p>
-        <p class="t-small muted">Официальная поставка Marstek в Бишкек. Цену и наличие пришлём в WhatsApp.</p>
+        <p class="pdp__price">${p.price ? `${p.price.toLocaleString('ru-RU')} сом` : 'Цена по запросу'}</p>
+        <p class="t-small muted">${p.price ? 'Официальная поставка Marstek в Бишкек. Наличие и срок подтвердим в WhatsApp.' : 'Официальная поставка Marstek в Бишкек. Цену и наличие пришлём в WhatsApp.'}</p>
         <div class="btn-row"><a class="btn btn--primary" href="${wa}" target="_blank" rel="noopener">Запросить цену в WhatsApp</a><a class="btn btn--secondary" href="../podbor.html">Подобрать под приборы</a></div>
       </div>
     </div></div>

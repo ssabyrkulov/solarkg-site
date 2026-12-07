@@ -562,3 +562,9 @@ body:has(#request) .closing__cta { display:none; }
 .kit__price { font:600 26px/1.1 var(--font-display, inherit); margin:4px 0 8px; }
 .kits__note { margin-top:16px; }
 @media (max-width: 899px) { .dnote { grid-template-columns:1fr; } }
+.kits__parts { list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+.kits__parts li { background:#fff; border:1px solid rgb(0 0 0 / .08); border-radius:14px; padding:14px 16px; display:grid; gap:4px; }
+.kits__parts span { font-size:13px; color:var(--muted); } .kits__parts em { font-style:normal; font-weight:600; }
+@media (max-width: 899px) { .kits__parts { grid-template-columns:1fr; } }
+.kit h3 { font-size:20px !important; line-height:1.2; letter-spacing:-0.01em; }
+.kit .btn { margin-top:auto; }
