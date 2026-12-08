@@ -568,3 +568,14 @@ body:has(#request) .closing__cta { display:none; }
 @media (max-width: 899px) { .kits__parts { grid-template-columns:1fr; } }
 .kit h3 { font-size:20px !important; line-height:1.2; letter-spacing:-0.01em; }
 .kit .btn { margin-top:auto; }
+
+/* Blue Carbon: карточки станций с картинкой слева и характеристиками */
+.bckit { grid-template-columns:minmax(0, 2fr) minmax(0, 3fr); gap:20px; align-items:start; }
+.bckit__pic { height:360px; }
+.bckit__pic img { max-width:100%; }
+.bckit__body { display:grid; gap:8px; align-content:start; }
+.bckit .kit__list span { white-space:normal; text-align:right; }
+.bckit .btn { justify-self:start; }
+.bc-scene { padding-top:0 !important; padding-bottom:0 !important; }
+.bc-scene__img { width:100%; height:auto; border-radius:20px; display:block; }
+@media (max-width: 639px) { .bckit { grid-template-columns:1fr; } .bckit__pic { height:260px; } }

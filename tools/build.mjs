@@ -18,6 +18,8 @@ const products = data.products;
 const WA = '996551884455';
 const WA_URL = `https://wa.me/${WA}`;
 const WA_SHOWN = '+996 551 88 44 55';
+// офис для встреч (Санжар, 08.12.2026); шоурума нет — оборудование в офисе не выставлено
+const OFFICE = { addr: 'Бишкек, Жукеева-Пудовкина 87/2, блок 1, 3-й этаж, офис 1', hours: 'Пн–сб 10:00–18:00, встреча по записи', map: 'https://2gis.kg/bishkek/search/%D0%96%D1%83%D0%BA%D0%B5%D0%B5%D0%B2%D0%B0-%D0%9F%D1%83%D0%B4%D0%BE%D0%B2%D0%BA%D0%B8%D0%BD%D0%B0%2087%2F2' };
 
 // ---------- линейки ----------
 const LINES = {
@@ -173,6 +175,7 @@ ${efMenuCards(pre)}
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="${pre}deye.html"${cur('deye')}>Deye</a></div>
+      <div class="nav__item"><a class="nav__link" href="${pre}bluecarbon.html"${cur('bc')}>Blue Carbon</a></div>
       <div class="nav__item"><a class="nav__link" href="${pre}podbor.html"${cur('podbor')}>Подбор</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Контакты</a></div>
     </nav>
@@ -249,9 +252,9 @@ function footer({ pre, credits = '', bar = null }) {
           <a class="nav__logo" href="${pre}index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
           <p class="footer__lede">Официальный представитель Marstek и Blue Carbon, дистрибьютор Deye. Бишкек.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Marstek</a></li><li><a href="${pre}ecoflow.html">EcoFlow</a></li><li><a href="${pre}deye.html">Deye</a></li><li><a href="${pre}podbor.html">Подбор</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Marstek</a></li><li><a href="${pre}ecoflow.html">EcoFlow</a></li><li><a href="${pre}deye.html">Deye</a></li><li><a href="${pre}bluecarbon.html">Blue Carbon</a></li><li><a href="${pre}podbor.html">Подбор</a></li></ul></div>
         <div class="span-2 start-9 footer__col"><h3>Линейки</h3><ul>${lines}</ul></div>
-        <div class="span-2 start-11 footer__col"><h3>Контакты</h3><ul><li><a href="${WA_URL}" target="_blank" rel="noopener">WhatsApp ${WA_SHOWN}</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Контакты</h3><ul><li><a href="${WA_URL}" target="_blank" rel="noopener">WhatsApp ${WA_SHOWN}</a></li><li><a href="${OFFICE.map}" target="_blank" rel="noopener">${OFFICE.addr}</a></li><li>${OFFICE.hours}</li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Solar.kg</span>
@@ -1084,6 +1087,86 @@ ${footer({ pre, credits: 'Фото Deye: Deye. ' })}
 ${scripts(pre)}`;
 }
 
+// Blue Carbon: станции «всё в одном» и аккумуляторы со склада в Бишкеке (data/bluecarbon.json)
+const BC = JSON.parse(fs.readFileSync(path.join(root, 'data/bluecarbon.json'), 'utf8'));
+const stockLine = (n) => (n > 0 ? `<span class="dtag dtag--ok">В наличии в Бишкеке: ${n} шт.</span>` : '<span class="dtag">Под заказ</span>');
+function bcPage() {
+  const pre = '';
+  const wa = (t) => `${WA_URL}?text=${encodeURIComponent(t)}`;
+  const card = (x, span) => `        <article class="kit bckit span-${span}" id="${x.id}">
+          <div class="kit__pic bckit__pic"><img class="cut" src="${pre}img/bc/${x.img}" alt="Blue Carbon ${esc(x.name)}" loading="lazy" data-source="client" data-subject="Blue Carbon ${esc(x.name)}"></div>
+          <div class="bckit__body">
+            <h3>${x.name}</h3>
+            ${x.model ? `<p class="kit__facts">${x.model}</p>` : ''}
+            <p class="kit__for">${x.for || x.desc}</p>
+            <ul class="kit__list">${x.facts.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join('')}</ul>
+            ${stockLine(x.stock)}
+            <p class="kit__price">${som(x.price)}</p>
+            <a class="btn btn--primary" href="${wa(`Здравствуйте! Интересует Blue Carbon ${x.name} (на сайте ${som(x.price)}). Хочу расчёт с монтажом.`)}" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+          </div>
+        </article>`;
+  const ask = wa('Здравствуйте! Хочу подобрать станцию Blue Carbon для дома.');
+  return `${head({ pre, title: 'Станции Blue Carbon 6 и 12 кВт в Бишкеке: цены и наличие | Solar.kg', desc: 'Smart Power Station Blue Carbon: инвертор и аккумулятор LiFePO4 15 или 30 кВт·ч в одном корпусе. При отключении дом переходит на батарею за 10 мс. В наличии в Бишкеке.' })}
+<body class="page-bc store">
+<!-- type: product · site-kind tech · kind tech
+     layout: прайс Blue Carbon со склада; фото из каталога Blue Carbon -->
+${nav({ pre, current: 'bc', action: [ask, 'Подобрать <span class="nav-x">станцию</span>'] })}
+
+<main id="top">
+  <section class="hero hero--banner hero--center studio studio--dark" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Blue Carbon: свет в доме при отключениях</h1>
+          <p class="hero__lead">Инвертор и аккумулятор в одном корпусе. Пропал свет — дом за 10 мс переходит на батарею, котёл и холодильник не выключаются. Станции на складе в Бишкеке.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#stations">Станции и цены</a><a class="btn btn--secondary" href="${ask}" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section bc-scene" aria-label="Станция Blue Carbon в доме">
+    <div class="wrap"><picture><source media="(max-width:639px)" srcset="${pre}img/bc/house-night-m.webp"><img class="bc-scene__img" src="${pre}img/bc/house-night.webp" alt="Дом с солнечными панелями ночью: свет горит от станции Blue Carbon" loading="lazy" data-source="client" data-subject="дом со станцией Blue Carbon"></picture></div>
+  </section>
+
+  <section class="section dnote-sec" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="dnote__h">Как работает станция</h2>
+      <div class="dnote">
+        <div><b>Есть свет</b><span>дом питается от сети, станция заряжает аккумулятор. Днём заряжать могут и солнечные панели.</span></div>
+        <div><b>Свет пропал</b><span>за 10 мс станция переключает дом на аккумулятор. Компьютер и котёл не перезагружаются.</span></div>
+        <div><b>Чего она не делает</b><span>не отдаёт энергию в сеть и не берёт одновременно из сети и батареи. Если вечером выбивает лимит 3 кВт, нужна система с датчиком тока: <a href="limit.html">как решить лимит</a>.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stations" aria-labelledby="st-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="st-h">Станции Smart Power Station</h2></div>
+      <div class="grid grid--top">
+${BC.stations.map((x) => card(x, 6)).join('\n')}
+      </div>
+      <p class="t-small muted kits__note">Цена станции без солнечных панелей, монтажа и доставки по КР. Гарантия на аккумулятор — 10 лет или 6 000 циклов, на инвертор — 5 лет.</p>
+    </div>
+  </section>
+
+  <section class="section" id="batteries" aria-labelledby="bat-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="bat-h">Аккумуляторы</h2></div>
+      <div class="grid grid--top">
+${BC.batteries.map((x) => card(x, 6)).join('\n')}
+      </div>
+    </div>
+  </section>
+
+${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: '', lead: 'Напишите, что должно работать при отключении: котёл, насос, холодильник, свет. Заявка откроется в WhatsApp, подберём станцию и посчитаем монтаж.' }).replace(/<div class="request__pic">.*?<\/div>/s, `<div class="request__pic"><img class="cut" src="${pre}img/bc/station-6-15.webp" alt="Станция Blue Carbon 6 кВт" loading="lazy"></div>`)}
+</main>
+
+${footer({ pre, credits: 'Фото Blue Carbon: каталог Blue Carbon. ' })}
+
+${scripts(pre)}`;
+}
+
 function ecoflowPage() {
   const pre = '';
   const hero = EF.find((p) => p.id === 'delta-pro-ultra');
@@ -1363,7 +1446,7 @@ ${(() => { const wa = (t) => `${WA_URL}?text=${encodeURIComponent(t)}`; return `
     <div class="wrap">
       <div class="section-head section-head--row"><h2 id="kits-h">Готовые комплекты Marstek</h2><a class="link" href="podbor.html?s=home">Подобрать под приборы</a></div>
       <div class="grid grid--top">
-${MKK.kits.map((k) => `        <article class="kit span-3" id="${k.id}">
+${MKK.kits.map((k) => `        <article class="kit span-4" id="${k.id}">
           <div class="kit__pic"><img class="cut" src="img/${k.img}" alt="${esc(k.what)}" loading="lazy"></div>
           <h3>${k.name}</h3>
           <p class="kit__facts">${k.spec}</p>
@@ -1712,5 +1795,6 @@ write('index.html', homePage());
 write('podbor.html', podborPage());
 write('ecoflow.html', ecoflowPage());
 write('deye.html', deyePage());
+write('bluecarbon.html', bcPage());
 write('story.html', storyPage());
 for (const p of EF) write(`ecoflow/${p.id}.html`, efModel(p));
