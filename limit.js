@@ -11,6 +11,7 @@
   const fmt = (n, d = 1) => n.toLocaleString('ru-RU', { maximumFractionDigits: d });
   const kw = (w) => `${fmt(w / 1000, 2)} ${T.kw}`;
   const som = (n) => `${n.toLocaleString('ru-RU')} сом`;
+  const pay = (sum) => { const r = D.loan.rate / 100 / 12; return Math.round(sum * r / (1 - (1 + r) ** -D.loan.months)); };
   const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
   const plural = (n, [a, b, c]) => { const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return a; if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return b; return c; };
   const hoursText = (h) => { const r = Math.floor(h); return `${r} ${plural(r, T.h)}`; };
@@ -25,7 +26,7 @@
   function card(kind, title, line, m, note) {
     return `<div class="lrec lrec--${kind}">
       ${m ? `<img src="${m.img}" alt="" loading="lazy">` : ''}
-      <div><p class="lrec__k">${title}</p>${m ? `<h3><a href="${m.url}">${m.name}</a></h3>` : ''}<p>${line}</p>${note ? `<p class="t-small muted">${note}</p>` : ''}${m ? `<p class="lrec__p">${som(m.price)}</p>` : ''}</div>
+      <div><p class="lrec__k">${title}</p>${m ? `<h3><a href="${m.url}">${m.name}</a></h3>` : ''}<p>${line}</p>${note ? `<p class="t-small muted">${note}</p>` : ''}${m ? `<p class="lrec__p">${som(m.price)}</p>${m.kind ? `<p class="t-small muted">${fill(T.perMonth, { x: pay(m.price).toLocaleString('ru-RU') })}</p>` : ''}` : ''}</div>
     </div>`;
   }
 

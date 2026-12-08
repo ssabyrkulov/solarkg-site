@@ -1190,6 +1190,10 @@ const LIMIT_AP = [
   ['pump', 'Котёл (насос)', 'Казан (насос)', 100, 'base'], ['eheat', 'Электрокотёл отопления', 'Электр жылытуу казаны', 6000, 'heat'],
 ];
 const LIMIT_ON = ['kettle', 'heater', 'fridge', 'light'];
+// кредит «Тёплый дом» BAKAI Банка (условия подтвердил банк, 12.2026): 6% годовых, до 60 мес., до 1 млн сом,
+// частные дома Бишкека и прилегающих районов, накопители входят. Решение о кредите принимает банк.
+const LOAN = { rate: 6, months: 60 };
+const loanPay = (sum) => { const r = LOAN.rate / 100 / 12; return Math.round(sum * r / (1 - (1 + r) ** -LOAN.months)); };
 const LT = {
   ru: {
     file: 'limit.html', other: ['limit-ky.html', 'Кыргызча'], lang: 'ru',
@@ -1226,8 +1230,9 @@ const LT = {
       ['А если лимит отменят?', 'Батарея останется резервом: при отключении света котёл, холодильник и свет продолжат работать. С солнечными панелями дом днём берёт энергию от солнца.'],
       ['Какая гарантия?', 'Официальная гарантия производителя. На Marstek V6000 — 5 лет на всю систему. Срок по другим моделям менеджер назовёт при заказе.'],
       ['Работаете в регионах?', 'Да, по всему Кыргызстану. Доставку и монтаж в регионах считаем отдельно.'],
-      ['Можно оплатить частями?', 'Да, условия расскажет менеджер в WhatsApp.'],
+      ['Можно оплатить частями?', 'Да. По программе «Тёплый дом» BAKAI Банка: 6% годовых на срок до 5 лет, до 1 млн сом, для частных домов Бишкека и прилегающих районов. Например, VENUS E 4.0 — около {pay4} сом в месяц. Решение о кредите и точные условия — у банка, менеджер поможет с заявкой.'],
     ],
+    loan_h: 'От {pay4} сом в месяц', loan: '6% годовых на 5 лет по программе «Тёплый дом» BAKAI Банка. Для частных домов Бишкека и прилегающих районов. Решение о кредите принимает банк.', per: 'или {x} сом/мес', loan_more: 'Подробнее о кредите',
     req: 'Напишите, что включено вечером и бывают ли отключения. Заявка откроется в WhatsApp, менеджер посчитает ваш дом.',
     bar: 'Проверить дом', wa0: 'Здравствуйте! Вечером выбивает счётчик (лимит 3 кВт). Хочу расчёт.',
     js: {
@@ -1243,7 +1248,7 @@ const LT = {
       none: 'Станция не обязательна', noneL: 'Если свет отключают, отметьте часы ниже — подберём резерв.',
       order: 'Получить расчёт в WhatsApp', h: ['час', 'часа', 'часов'], about: 'около',
       msg: 'Здравствуйте! Проверил дом на лимит 3 кВт на сайте.\nВечером включено: {aps} — около {t}.\n{res}\nПри отключении держать: {hrs}.\nХочу расчёт. (с сайта: калькулятор лимита)',
-      msgOver: 'Перегруз {x}.', msgOk: 'В лимит укладываюсь.', msgRec: 'Подходит: {m}.', noHours: 'не нужно',
+      perMonth: 'или около {x} сом/мес в кредит: 6% на 5 лет, «Тёплый дом» BAKAI', msgOver: 'Перегруз {x}.', msgOk: 'В лимит укладываюсь.', msgRec: 'Подходит: {m}.', noHours: 'не нужно',
     },
   },
   ky: {
@@ -1281,8 +1286,9 @@ const LT = {
       ['Лимит алынып салынсачы?', 'Батарея резерв болуп калат: жарык өчкөндө казан, муздаткыч жана жарык иштей берет. Күн панелдери менен үй күндүз энергияны күндөн алат.'],
       ['Кепилдик кандай?', 'Өндүрүүчүнүн расмий кепилдиги. Marstek V6000 — бүт системага 5 жыл. Башка моделдердин мөөнөтүн менеджер заказда айтат.'],
       ['Региондордо иштейсиздерби?', 'Ооба, бүт Кыргызстан боюнча. Региондордо жеткирүү жана монтаж өзүнчө эсептелет.'],
-      ['Бөлүп төлөсө болобу?', 'Ооба, шарттарын менеджер WhatsAppта айтат.'],
+      ['Бөлүп төлөсө болобу?', 'Ооба. BAKAI Банктын «Тёплый дом» программасы боюнча: жылдык 6%, 5 жылга чейин, 1 млн сомго чейин, Бишкектин жана ага жакын райондордун жеке үйлөрү үчүн. Мисалы, VENUS E 4.0 — айына болжол менен {pay4} сом. Кредит боюнча чечимди жана так шарттарды банк берет, менеджер арызга жардам берет.'],
     ],
+    loan_h: 'Айына {pay4} сомдон', loan: 'BAKAI Банктын «Тёплый дом» программасы боюнча жылдык 6%, 5 жылга. Бишкектин жана ага жакын райондордун жеке үйлөрү үчүн. Кредит боюнча чечимди банк кабыл алат.', per: 'же айына {x} сом', loan_more: 'Кредит тууралуу',
     req: 'Кечинде эмне күйүп турарын жана жарык өчөбү, жазыңыз. Заявка WhatsAppта ачылат, менеджер үйүңүздү эсептейт.',
     bar: 'Үйдү текшерүү', wa0: 'Саламатсызбы! Кечинде эсептегич өчүрөт (3 кВт лимит). Эсеп керек.',
     js: {
@@ -1298,7 +1304,7 @@ const LT = {
       none: 'Станция милдеттүү эмес', noneL: 'Жарык өчсө, төмөндө саатты белгилеңиз — резерв тандайбыз.',
       order: 'WhatsAppта эсеп алуу', h: ['саат', 'саат', 'саат'], about: 'болжол менен',
       msg: 'Саламатсызбы! Сайттан үйдү 3 кВт лимитке текшердим.\nКечинде күйүп турат: {aps} — болжол менен {t}.\n{res}\nЖарык өчсө кармоо: {hrs}.\nЭсеп керек. (сайттан: лимит калькулятору)',
-      msgOver: 'Ашыкча {x}.', msgOk: 'Лимитке батам.', msgRec: 'Туура келет: {m}.', noHours: 'керек эмес',
+      perMonth: 'же кредитке айына болжол менен {x} сом: жылдык 6%, 5 жыл, BAKAI «Тёплый дом»', msgOver: 'Ашыкча {x}.', msgOk: 'Лимитке батам.', msgRec: 'Туура келет: {m}.', noHours: 'керек эмес',
     },
   },
 };
@@ -1307,7 +1313,7 @@ function limitData(L) {
   const mk = (id) => { const p = products.find((x) => x.id === id); const c = capWh(p); return { id, name: `Marstek ${p.name}`, wh: c.wh, w: powW(p), price: p.price, img: `img/${PHOTOS[id][0][0]}`, url: modelUrl('', p) }; };
   const ef = (id) => { const p = EF.find((x) => x.id === id); return { id, name: efTitle(p), wh: efBaseWh(p), w: p.w, price: p.price_kgs, img: `img/ef/${efPack(p).file}`, url: efUrl('', p) }; };
   return {
-    wa: WA_URL, t: L.js, lang: L.lang,
+    wa: WA_URL, t: L.js, lang: L.lang, loan: LOAN,
     ap: LIMIT_AP.map(([id, ru, ky, w, kind]) => ({ id, name: L.lang === 'ky' ? ky : ru, w, kind })),
     port: ['delta-3-plus', 'delta-2-max', 'delta-3-max-plus'].map(ef),
     house: [Object.assign(mk('venus-e-4'), { kind: 'house' }), Object.assign(mk('venus-e-max'), { kind: 'house' }), Object.assign(mk('v6000'), { kind: 'hyb' })],
@@ -1315,7 +1321,8 @@ function limitData(L) {
 }
 
 function limitPage(lang) {
-  const L = LT[lang]; const pre = '';
+  const pay4 = loanPay(products.find((x) => x.id === 'venus-e-4').price).toLocaleString('ru-RU');
+  const L = JSON.parse(JSON.stringify(LT[lang]).replace(/\{pay4\}/g, pay4)); const pre = '';
   const D = limitData(L);
   const wa = (t) => `${WA_URL}?text=${encodeURIComponent(t)}`;
   const priceOf = (id) => { const p = products.find((x) => x.id === id); if (p) return p.price; return EF.find((x) => x.id === id).price_kgs; };
@@ -1340,6 +1347,10 @@ ${nav({ pre, current: 'limit', action: ['#check', L.check] })}
         <div class="btn-row"><a class="btn btn--primary" href="#check">${L.check}</a><a class="btn btn--secondary" href="#how">${L.how}</a></div>
       </div>
     </div></div>
+  </section>
+
+  <section class="loanband" aria-labelledby="loan-h">
+    <div class="wrap loanband__in"><div><h2 id="loan-h">${L.loan_h}</h2><p>${L.loan}</p></div><a class="link" href="#faq">${L.loan_more}</a></div>
   </section>
 
   <section class="section lim" id="check" aria-labelledby="q1-h">
@@ -1386,6 +1397,7 @@ ${L.pick.map(([h, t, id]) => { const [img, alt] = imgOf(id); return `        <a 
           <div class="kit__pic"><img class="cut" src="${img}" alt="${esc(alt)}" loading="lazy"></div>
           <h3>${h}</h3><p class="kit__facts">${alt}</p><p class="kit__for">${t}</p>
           <p class="kit__price">${L.from} ${som(priceOf(id))}</p>
+          ${products.some((x) => x.id === id) ? `<p class="t-small muted">${L.per.replace('{x}', loanPay(priceOf(id)).toLocaleString('ru-RU'))}</p>` : ''}
         </a>`; }).join('\n')}
       </div>
     </div>

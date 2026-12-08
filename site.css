@@ -635,3 +635,9 @@ body:has(#request) .closing__cta { display:none; }
 .store main > .limband { padding:24px 0 !important; min-height:0 !important; }
 .limband .limband__in { display:flex !important; flex-direction:row !important; text-align:left; }
 @media (max-width: 639px) { .limband .limband__in { flex-direction:column !important; align-items:flex-start !important; } }
+.loanband { background:#fbeee7; padding:18px 0; }
+.store main > .loanband { padding:18px 0 !important; min-height:0 !important; }
+.loanband .loanband__in { display:flex !important; flex-direction:row !important; align-items:center; justify-content:space-between; gap:12px 32px; flex-wrap:wrap; text-align:left; }
+.loanband h2 { font-size:clamp(22px, 2.4vw, 30px) !important; margin:0 0 4px; color:#c2501b; }
+.loanband p { margin:0; font-size:15px; color:#3b3c3f; max-width:72ch; }
+@media (max-width: 639px) { .loanband .loanband__in { flex-direction:column !important; align-items:flex-start !important; } }
