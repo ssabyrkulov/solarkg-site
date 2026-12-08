@@ -1232,6 +1232,7 @@ const LT = {
       ['Работаете в регионах?', 'Да, по всему Кыргызстану. Доставку и монтаж в регионах считаем отдельно.'],
       ['Можно оплатить частями?', 'Да. По программе «Тёплый дом» BAKAI Банка: 6% годовых на срок до 5 лет, до 1 млн сом, для частных домов Бишкека и прилегающих районов. Например, VENUS E 4.0 — около {pay4} сом в месяц. Решение о кредите и точные условия — у банка, менеджер поможет с заявкой.'],
     ],
+    lead2: 'Отметьте приборы — покажем, выбьет ли счётчик в часы лимита (7–9 и 18–22) и что поможет.', loan_short: '— 6% на 5 лет, «Тёплый дом» BAKAI Банка.', more: 'Подробнее: типы станций и честная математика',
     loan_h: 'От {pay4} сом в месяц', loan: '6% годовых на 5 лет по программе «Тёплый дом» BAKAI Банка. Для частных домов Бишкека и прилегающих районов. Решение о кредите принимает банк.', per: 'или {x} сом/мес', loan_more: 'Подробнее о кредите',
     req: 'Напишите, что включено вечером и бывают ли отключения. Заявка откроется в WhatsApp, менеджер посчитает ваш дом.',
     bar: 'Проверить дом', wa0: 'Здравствуйте! Вечером выбивает счётчик (лимит 3 кВт). Хочу расчёт.',
@@ -1288,6 +1289,7 @@ const LT = {
       ['Региондордо иштейсиздерби?', 'Ооба, бүт Кыргызстан боюнча. Региондордо жеткирүү жана монтаж өзүнчө эсептелет.'],
       ['Бөлүп төлөсө болобу?', 'Ооба. BAKAI Банктын «Тёплый дом» программасы боюнча: жылдык 6%, 5 жылга чейин, 1 млн сомго чейин, Бишкектин жана ага жакын райондордун жеке үйлөрү үчүн. Мисалы, VENUS E 4.0 — айына болжол менен {pay4} сом. Кредит боюнча чечимди жана так шарттарды банк берет, менеджер арызга жардам берет.'],
     ],
+    lead2: 'Приборлорду белгилеңиз — лимит саатында (7–9 жана 18–22) эсептегич өчүрөбү жана эмне жардам берет, көрсөтөбүз.', loan_short: '— жылдык 6%, 5 жыл, BAKAI Банктын «Тёплый дом» программасы.', more: 'Кененирээк: станциялардын түрлөрү жана чынчыл эсеп',
     loan_h: 'Айына {pay4} сомдон', loan: 'BAKAI Банктын «Тёплый дом» программасы боюнча жылдык 6%, 5 жылга. Бишкектин жана ага жакын райондордун жеке үйлөрү үчүн. Кредит боюнча чечимди банк кабыл алат.', per: 'же айына {x} сом', loan_more: 'Кредит тууралуу',
     req: 'Кечинде эмне күйүп турарын жана жарык өчөбү, жазыңыз. Заявка WhatsAppта ачылат, менеджер үйүңүздү эсептейт.',
     bar: 'Үйдү текшерүү', wa0: 'Саламатсызбы! Кечинде эсептегич өчүрөт (3 кВт лимит). Эсеп керек.',
@@ -1336,21 +1338,13 @@ function limitPage(lang) {
 ${nav({ pre, current: 'limit', action: ['#check', L.check] })}
 
 <main id="top">
-  <section class="hero hero--banner hero--center studio studio--dark" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <p class="lim__lang"><a href="${L.other[0]}" hreflang="${lang === 'ru' ? 'ky' : 'ru'}">${L.other[1]}</a></p>
-          <h1 id="hero-h">${L.h1}</h1>
-          <p class="hero__lead">${L.lead}</p>
-        </div>
-        <div class="btn-row"><a class="btn btn--primary" href="#check">${L.check}</a><a class="btn btn--secondary" href="#how">${L.how}</a></div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="loanband" aria-labelledby="loan-h">
-    <div class="wrap loanband__in"><div><h2 id="loan-h">${L.loan_h}</h2><p>${L.loan}</p></div><a class="link" href="#faq">${L.loan_more}</a></div>
+  <section class="lhero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="lim__lang"><a href="${L.other[0]}" hreflang="${lang === 'ru' ? 'ky' : 'ru'}">${L.other[1]}</a></p>
+      <h1 id="hero-h">${L.h1}</h1>
+      <p class="lhero__lead">${L.lead2}</p>
+      <p class="lhero__loan"><b>${L.loan_h}</b> ${L.loan_short} <a href="#faq">${L.loan_more}</a></p>
+    </div>
   </section>
 
   <section class="section lim" id="check" aria-labelledby="q1-h">
@@ -1358,12 +1352,12 @@ ${nav({ pre, current: 'limit', action: ['#check', L.check] })}
       <div class="lim__box" data-limit>
         <h2 id="q1-h" class="lim__q"><span class="lim__n">1</span>${L.q1}</h2>
         <p class="t-small muted">${L.q1s}</p>
-        <div class="lchips">
-${aps}
-        </div>
         <div class="lmeter" aria-live="polite">
           <div class="lmeter__top"><span>${L.now}: <b data-total>—</b></span><span class="lmeter__lim">${L.limit}</span></div>
           <div class="lmeter__bar"><i data-fill></i><em class="lmeter__line" aria-hidden="true"></em></div>
+        </div>
+        <div class="lchips">
+${aps}
         </div>
         <h2 class="lim__q"><span class="lim__n">2</span>${L.q2}</h2>
         <div class="lchips lchips--h">${hrs}</div>
@@ -1373,21 +1367,6 @@ ${aps}
     </div>
   </section>
   <script type="application/json" id="limit-data">${JSON.stringify(D).replace(/</g, '\\u003c')}</script>
-
-  <section class="section dnote-sec" aria-labelledby="sc-h">
-    <div class="wrap">
-      <h2 id="sc-h" class="dnote__h">${L.scenes_h}</h2>
-      <div class="dnote">${L.scenes.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
-    </div>
-  </section>
-
-  <section class="section dnote-sec" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <h2 id="how-h" class="dnote__h">${L.steps_h}</h2>
-      <ol class="dnote lsteps">${L.steps.map(([a, b], i) => `<li><span class="steps__n">${i + 1}</span><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
-      <p class="t-small muted kits__note">${L.port_note}</p>
-    </div>
-  </section>
 
   <section class="section" id="pick" aria-labelledby="pk-h">
     <div class="wrap">
@@ -1403,20 +1382,27 @@ ${L.pick.map(([h, t, id]) => { const [img, alt] = imgOf(id); return `        <a 
     </div>
   </section>
 
+  <section class="section dnote-sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="dnote__h">${L.steps_h}</h2>
+      <ol class="dnote lsteps">${L.steps.map(([a, b], i) => `<li><span class="steps__n">${i + 1}</span><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
+      <p class="t-small muted kits__note">${L.port_note}</p>
+    </div>
+  </section>
+
   <section class="section" id="types" aria-labelledby="ty-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="ty-h">${L.types_h}</h2></div>
+      <details class="lmore"><summary>${L.more}</summary><h2 id="ty-h">${L.types_h}</h2>
       <div class="cmp"><table class="spec cmp__table ltypes">
         <thead><tr>${L.types_cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>
         <tbody>${L.types.map(([a, b, c, d]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('')}</tbody>
       </table></div>
-      <div class="lmath"><h3>${L.math_h}</h3><p>${L.math}</p></div>
+      <div class="lmath"><h3>${L.math_h}</h3><p>${L.math}</p></div></details>
     </div>
   </section>
 
 ${faqSection({ id: 'faq', h: L.faq_h, items: L.faq })}
 
-${requestSection({ pre, img: PHOTOS['venus-e-4'][0][0], alt: PHOTOS['venus-e-4'][0][1], lead: L.req })}
 </main>
 
 ${footer({ pre, bar: { wa: wa(L.wa0), alt: ['#check', L.bar] } })}

@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="site.css?v=e4a44a16">
+<link rel="stylesheet" href="site.css?v=57439647">
 <style>
 :root {
   --p-bg: #eeeeeb; --p-surface: #e1e1dd; --p-ink: #1c1d1f; --p-muted: #5c5e62;
@@ -121,21 +121,13 @@
 <!-- /@nav -->
 
 <main id="top">
-  <section class="hero hero--banner hero--center studio studio--dark" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <p class="lim__lang"><a href="limit-ky.html" hreflang="ky">Кыргызча</a></p>
-          <h1 id="hero-h">Чайник + обогреватель = 3,5&nbsp;кВт. Счётчик выключит дом.</h1>
-          <p class="hero__lead">С 7 до 9 утра и с 18 до 22 вечера частный дом может брать из сети не больше 3 кВт. Отметьте, что у вас включено вечером, — покажем, выбьет ли счётчик и что поможет.</p>
-        </div>
-        <div class="btn-row"><a class="btn btn--primary" href="#check">Проверить мой дом</a><a class="btn btn--secondary" href="#how">Как это работает</a></div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="loanband" aria-labelledby="loan-h">
-    <div class="wrap loanband__in"><div><h2 id="loan-h">От 3 182 сом в месяц</h2><p>6% годовых на 5 лет по программе «Тёплый дом» BAKAI Банка. Для частных домов Бишкека и прилегающих районов. Решение о кредите принимает банк.</p></div><a class="link" href="#faq">Подробнее о кредите</a></div>
+  <section class="lhero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="lim__lang"><a href="limit-ky.html" hreflang="ky">Кыргызча</a></p>
+      <h1 id="hero-h">Чайник + обогреватель = 3,5&nbsp;кВт. Счётчик выключит дом.</h1>
+      <p class="lhero__lead">Отметьте приборы — покажем, выбьет ли счётчик в часы лимита (7–9 и 18–22) и что поможет.</p>
+      <p class="lhero__loan"><b>От 3 182 сом в месяц</b> — 6% на 5 лет, «Тёплый дом» BAKAI Банка. <a href="#faq">Подробнее о кредите</a></p>
+    </div>
   </section>
 
   <section class="section lim" id="check" aria-labelledby="q1-h">
@@ -143,6 +135,10 @@
       <div class="lim__box" data-limit>
         <h2 id="q1-h" class="lim__q"><span class="lim__n">1</span>Что у вас работает вечером одновременно?</h2>
         <p class="t-small muted">Мощность примерная. Нажмите на приборы, которые бывают включены вместе.</p>
+        <div class="lmeter" aria-live="polite">
+          <div class="lmeter__top"><span>Сейчас: <b data-total>—</b></span><span class="lmeter__lim">лимит 3 кВт</span></div>
+          <div class="lmeter__bar"><i data-fill></i><em class="lmeter__line" aria-hidden="true"></em></div>
+        </div>
         <div class="lchips">
           <button type="button" class="lchip is-on" data-ap="kettle" aria-pressed="true"><b>Чайник</b><span>2 кВт</span></button>
           <button type="button" class="lchip is-on" data-ap="heater" aria-pressed="true"><b>Обогреватель</b><span>1,5 кВт</span></button>
@@ -157,10 +153,6 @@
           <button type="button" class="lchip" data-ap="pump" aria-pressed="false"><b>Котёл (насос)</b><span>100 Вт</span></button>
           <button type="button" class="lchip" data-ap="eheat" aria-pressed="false"><b>Электрокотёл отопления</b><span>6 кВт</span></button>
         </div>
-        <div class="lmeter" aria-live="polite">
-          <div class="lmeter__top"><span>Сейчас: <b data-total>—</b></span><span class="lmeter__lim">лимит 3 кВт</span></div>
-          <div class="lmeter__bar"><i data-fill></i><em class="lmeter__line" aria-hidden="true"></em></div>
-        </div>
         <h2 class="lim__q"><span class="lim__n">2</span>Сколько часов держать дом, если свет отключат?</h2>
         <div class="lchips lchips--h"><button type="button" class="lchip lchip--h is-on" data-hours="0" aria-pressed="true"><b>Не нужно</b></button><button type="button" class="lchip lchip--h" data-hours="4" aria-pressed="false"><b>4 часа</b></button><button type="button" class="lchip lchip--h" data-hours="8" aria-pressed="false"><b>8 часов</b></button><button type="button" class="lchip lchip--h" data-hours="12" aria-pressed="false"><b>12 часов</b></button></div>
         <div class="lres" data-res aria-live="polite"></div>
@@ -169,21 +161,6 @@
     </div>
   </section>
   <script type="application/json" id="limit-data">{"wa":"https://wa.me/996551884455","t":{"kw":"кВт","ok":"В лимит укладываетесь","okL":"Счётчик не должен отключать. Запас: {x}.","over":"Перегруз {x}","overL":"Счётчик отключит дом. Нужно убрать из сети {x} в часы лимита.","heat":"Электрокотёл батареей не решить","heatL":"Он берёт около 6 кВт часами. Тут поможет тепловой насос: тепла столько же, а из сети в 3–4 раза меньше. Нужен выезд специалиста.","port":"Без монтажа","portL":"Вечером включайте «{ap}» в розетку станции. Её хватит примерно на {h} работы этого прибора.","portS":"Вечером включайте «{ap}» в розетку станции: он работает минуты, заряда хватит на весь вечер.","house":"Батарея у щитка","houseL":"Батарея с датчиком тока добавит до {x} все 4 вечерних часа.","hyb":"Гибридная система","hybL":"Добавит до {x} вечером, держит дом при отключении, работает с солнечными панелями. Нужен монтаж.","backup":"Резерв при отключении","backupL":"Подобрана по ёмкости: {h} для холодильника, котла и света.","venusNote":"Как VENUS держит порог 3 кВт под ваш щиток, уточнит менеджер.","big":"Нужен специалист","bigL":"Перегруз больше 3,4 кВт: одной батареи мало. Менеджер предложит систему крупнее или перенос части нагрузки.","none":"Станция не обязательна","noneL":"Если свет отключают, отметьте часы ниже — подберём резерв.","order":"Получить расчёт в WhatsApp","h":["час","часа","часов"],"about":"около","msg":"Здравствуйте! Проверил дом на лимит 3 кВт на сайте.\nВечером включено: {aps} — около {t}.\n{res}\nПри отключении держать: {hrs}.\nХочу расчёт. (с сайта: калькулятор лимита)","perMonth":"или около {x} сом/мес в кредит: 6% на 5 лет, «Тёплый дом» BAKAI","msgOver":"Перегруз {x}.","msgOk":"В лимит укладываюсь.","msgRec":"Подходит: {m}.","noHours":"не нужно"},"lang":"ru","loan":{"rate":6,"months":60},"ap":[{"id":"kettle","name":"Чайник","w":2000,"kind":"heavy"},{"id":"heater","name":"Обогреватель","w":1500,"kind":"heavy"},{"id":"stove","name":"Электроплита","w":1500,"kind":"heavy"},{"id":"oven","name":"Духовка","w":2000,"kind":"heavy"},{"id":"washer","name":"Стиральная машина","w":2000,"kind":"heavy"},{"id":"water","name":"Водонагреватель","w":1500,"kind":"heavy"},{"id":"micro","name":"Микроволновка","w":1000,"kind":"heavy"},{"id":"ac","name":"Кондиционер","w":1000,"kind":"heavy"},{"id":"fridge","name":"Холодильник","w":150,"kind":"base"},{"id":"light","name":"Свет, ТВ, роутер","w":300,"kind":"base"},{"id":"pump","name":"Котёл (насос)","w":100,"kind":"base"},{"id":"eheat","name":"Электрокотёл отопления","w":6000,"kind":"heat"}],"port":[{"id":"delta-3-plus","name":"EcoFlow DELTA 3 Plus","wh":1024,"w":1800,"price":83900,"img":"img/ef/delta-3-plus-pack.webp","url":"ecoflow/delta-3-plus.html"},{"id":"delta-2-max","name":"EcoFlow DELTA 2 Max","wh":2048,"w":2400,"price":125900,"img":"img/ef/delta-2-max-pack.webp","url":"ecoflow/delta-2-max.html"},{"id":"delta-3-max-plus","name":"EcoFlow DELTA 3 Max Plus","wh":2048,"w":3000,"price":156900,"img":"img/ef/delta-3-max-plus-pack.webp","url":"ecoflow/delta-3-max-plus.html"}],"house":[{"id":"venus-e-4","name":"Marstek VENUS E 4.0","wh":5000,"w":3000,"price":164600,"img":"img/venus-e-4-1.webp","url":"models/venus-e-4.html","kind":"house"},{"id":"venus-e-max","name":"Marstek VENUS E Max","wh":10000,"w":3600,"price":270500,"img":"img/venus-e-max-1.webp","url":"models/venus-e-max.html","kind":"house"},{"id":"v6000","name":"Marstek V6000","wh":15000,"w":6000,"price":301600,"img":"img/v6000-1.webp","url":"models/v6000.html","kind":"hyb"}]}</script>
-
-  <section class="section dnote-sec" aria-labelledby="sc-h">
-    <div class="wrap">
-      <h2 id="sc-h" class="dnote__h">Знакомо?</h2>
-      <div class="dnote"><div><b>19:00, ужин</b><span>Чайник, плита и обогреватель в детской. Щелчок — и весь дом в темноте.</span></div><div><b>Суббота, стирка</b><span>Стиральная машина греет воду, кто-то включил духовку. Снова идёте к счётчику.</span></div><div><b>Утро перед работой</b><span>Чайник и водонагреватель. Счётчик отключает, а через 10 минут выходить.</span></div></div>
-    </div>
-  </section>
-
-  <section class="section dnote-sec" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <h2 id="how-h" class="dnote__h">Как батарея держит лимит</h2>
-      <ol class="dnote lsteps"><li><span class="steps__n">1</span><b>Заряд, когда лимита нет</b><span>Днём и ночью батарея набирает энергию из сети или от солнечных панелей.</span></li><li><span class="steps__n">2</span><b>Датчик видит перегруз</b><span>Вечером датчик тока в щитке замечает, что дом берёт больше 3 кВт.</span></li><li><span class="steps__n">3</span><b>Разницу даёт батарея</b><span>Батарея добавляет недостающее, счётчик видит меньше 3 кВт и не отключает.</span></li></ol>
-      <p class="t-small muted kits__note">Переносная станция проще: заряжается днём, а вечером мощный прибор включаете в её розетку. Счётчик этот прибор не видит.</p>
-    </div>
-  </section>
 
   <section class="section" id="pick" aria-labelledby="pk-h">
     <div class="wrap">
@@ -211,14 +188,22 @@
     </div>
   </section>
 
+  <section class="section dnote-sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="dnote__h">Как батарея держит лимит</h2>
+      <ol class="dnote lsteps"><li><span class="steps__n">1</span><b>Заряд, когда лимита нет</b><span>Днём и ночью батарея набирает энергию из сети или от солнечных панелей.</span></li><li><span class="steps__n">2</span><b>Датчик видит перегруз</b><span>Вечером датчик тока в щитке замечает, что дом берёт больше 3 кВт.</span></li><li><span class="steps__n">3</span><b>Разницу даёт батарея</b><span>Батарея добавляет недостающее, счётчик видит меньше 3 кВт и не отключает.</span></li></ol>
+      <p class="t-small muted kits__note">Переносная станция проще: заряжается днём, а вечером мощный прибор включаете в её розетку. Счётчик этот прибор не видит.</p>
+    </div>
+  </section>
+
   <section class="section" id="types" aria-labelledby="ty-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="ty-h">Типы станций простым языком</h2></div>
+      <details class="lmore"><summary>Подробнее: типы станций и честная математика</summary><h2 id="ty-h">Типы станций простым языком</h2>
       <div class="cmp"><table class="spec cmp__table ltypes">
         <thead><tr><th scope="col">Тип</th><th scope="col">Свет пропал</th><th scope="col">Лимит 3 кВт</th><th scope="col">У нас</th></tr></thead>
         <tbody><tr><th scope="row">Сетевая</th><td>выключается вместе с сетью</td><td>днём помогает солнце, вечером нет</td><td>сетевые инверторы Deye</td></tr><tr><th scope="row">Автономная с переключением</th><td>за 10 мс переходит на батарею</td><td>нет: берёт либо из сети, либо из батареи</td><td><a href="bluecarbon.html">Blue Carbon</a></td></tr><tr><th scope="row">Гибридная</th><td>держит дом от батареи</td><td>да: добавляет из батареи сверх сети</td><td><a href="models/v6000.html">Marstek V6000</a>, <a href="deye.html">Deye</a></td></tr><tr><th scope="row">Батарея с датчиком тока</th><td>держит выделенные розетки</td><td>да: ставится рядом с вашей сетью</td><td><a href="models/venus-e-4.html">Marstek VENUS E</a></td></tr></tbody>
       </table></div>
-      <div class="lmath"><h3>Честная математика</h3><p>Вечерний лимит длится 4 часа. Чтобы весь вечер добавлять к сети 1 кВт, батарея должна отдать около 4,4 кВт·ч. Поэтому 5 кВт·ч добавляют примерно 1,1 кВт, 10 кВт·ч — 2,2 кВт, 15 кВт·ч — 3,4 кВт. Чайник кипит три минуты, поэтому в жизни запас больше. А электрокотёл берёт 6 кВт часами: его батарея не вытянет, тут нужен тепловой насос.</p></div>
+      <div class="lmath"><h3>Честная математика</h3><p>Вечерний лимит длится 4 часа. Чтобы весь вечер добавлять к сети 1 кВт, батарея должна отдать около 4,4 кВт·ч. Поэтому 5 кВт·ч добавляют примерно 1,1 кВт, 10 кВт·ч — 2,2 кВт, 15 кВт·ч — 3,4 кВт. Чайник кипит три минуты, поэтому в жизни запас больше. А электрокотёл берёт 6 кВт часами: его батарея не вытянет, тут нужен тепловой насос.</p></div></details>
     </div>
   </section>
 
@@ -239,30 +224,6 @@
     </div>
   </section>
 
-<!-- @request: общий блок, пишет tools/build.mjs -->
-  <section class="section" id="request" aria-labelledby="request-h" style="--h:1">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 stack-4">
-          <h2 id="request-h">Заявка на цену</h2>
-          <p class="t-lead">Напишите, что включено вечером и бывают ли отключения. Заявка откроется в WhatsApp, менеджер посчитает ваш дом.</p>
-          <div class="request__pic"><img srcset="img/sm/venus-e-4-1.webp 420w, img/venus-e-4-1.webp 734w" sizes="(max-width: 639px) 100vw, 640px" width="734" height="894" class="cut" data-big src="img/venus-e-4-1.webp" alt="Батарея Marstek VENUS E 4.0 с дисплеем на чёрной панели" loading="lazy" data-source="client" data-subject="Батарея Marstek VENUS E 4.0 с дисплеем на чёрной панели"></div>
-        </div>
-        <form class="form span-6 start-7" action="https://wa.me/996551884455" method="get" target="_blank" data-wa novalidate>
-          <div class="field"><label for="f-name">Имя</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>Напишите, как к вам обращаться.</p></div>
-          <div class="field"><label for="f-model">Модель и задача</label>
-            <input id="f-model" name="model" type="text" autocomplete="off" required aria-describedby="f-model-err">
-            <p class="field__error" id="f-model-err" hidden>Напишите модель или что нужно запитать.</p></div>
-          <input type="hidden" name="text" value="">
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Отправить в WhatsApp</button></div>
-          <p class="form__status" role="status" data-form-status></p>
-        </form>
-      </div>
-    </div>
-  </section>
-  <!-- /@request -->
 </main>
 
 <section class="awbar" aria-labelledby="awbar-h">

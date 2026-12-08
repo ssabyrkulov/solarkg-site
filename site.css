@@ -641,3 +641,30 @@ body:has(#request) .closing__cta { display:none; }
 .loanband h2 { font-size:clamp(22px, 2.4vw, 30px) !important; margin:0 0 4px; color:#c2501b; }
 .loanband p { margin:0; font-size:15px; color:#3b3c3f; max-width:72ch; }
 @media (max-width: 639px) { .loanband .loanband__in { flex-direction:column !important; align-items:flex-start !important; } }
+/* компактная посадочная: калькулятор сразу под заголовком */
+.lhero { background:#1c1d1f; color:#eeeeeb; padding:calc(var(--nav, 72px) + 28px) 0 26px; }
+.store main > .lhero { padding:calc(var(--nav, 72px) + 28px) 0 26px !important; min-height:0 !important; }
+.lhero h1 { font-size:clamp(28px, 4.2vw, 52px) !important; line-height:1.05; letter-spacing:-.03em; margin:0 0 10px; color:#fff; max-width:22ch; }
+.lhero__lead { margin:0 0 10px; color:#c9cac6; font-size:16px; max-width:64ch; }
+.lhero__loan { margin:0; font-size:15px; color:#c9cac6; } .lhero__loan b { color:#ff9a6b; } .lhero__loan a { color:#fff; }
+.page-limit .lim { padding-top:16px !important; padding-bottom:24px !important; }
+.page-limit main > .section { padding-top:28px !important; padding-bottom:28px !important; }
+.lmore { border-top:1px solid var(--line); padding-top:12px; }
+.lmore summary { font-weight:500; font-size:18px; cursor:pointer; padding:6px 0; }
+.lmore h2 { font-size:22px !important; margin:16px 0 10px; }
+@media (max-width: 639px) {
+  .store main > .lhero { padding:calc(var(--nav, 56px) + 18px) 0 18px !important; }
+  .lhero__lead { font-size:15px; }
+  .lchip { min-height:48px; padding:8px 10px; } .lchip b { font-size:14px; } .lchip span { font-size:12px; }
+  .lim__box { gap:10px; }
+  .lpick .kit__pic { height:140px; }
+}
+.page-limit .awbar { display:none; }
+@media (max-width: 639px) {
+  .page-limit #pick .grid { display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding-bottom:6px; margin-right:-16px; }
+  .page-limit #pick .lpick { flex:0 0 78%; scroll-snap-align:start; }
+  .page-limit .lsteps { gap:8px; }
+  .page-limit .lsteps li { grid-template-columns:32px minmax(0,1fr); column-gap:12px; row-gap:2px; padding:12px 14px; }
+  .page-limit .lsteps li .steps__n { grid-row:span 2; width:28px; height:28px; font-size:14px; }
+}
+@media (max-width: 639px) { .page-limit .lmeter { position:sticky; top:var(--nav, 56px); z-index:5; background:#fff; margin:0 -14px; padding:10px 14px 8px; box-shadow:0 6px 10px -8px rgb(0 0 0 / .25); } }
