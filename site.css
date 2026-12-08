@@ -668,3 +668,11 @@ body:has(#request) .closing__cta { display:none; }
   .page-limit .lsteps li .steps__n { grid-row:span 2; width:28px; height:28px; font-size:14px; }
 }
 @media (max-width: 639px) { .page-limit .lmeter { position:sticky; top:var(--nav, 56px); z-index:5; background:#fff; margin:0 -14px; padding:10px 14px 8px; box-shadow:0 6px 10px -8px rgb(0 0 0 / .25); } }
+/* приборы: название слева, мощность справа в одну строку */
+.page-limit .lchip:not(.lchip--h) { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; padding:8px 12px; }
+.page-limit .lchip:not(.lchip--h) span { white-space:nowrap; flex:none; }
+@media (max-width: 639px) { .page-limit .lchip:not(.lchip--h) { min-height:44px; padding:6px 10px; } .page-limit .lchip--h { min-height:44px; } }
+.page-limit .lchip:not(.lchip--h) b { min-width:0; }
+@media (max-width: 639px) { .page-limit .lchip:not(.lchip--h) { padding:6px 8px 6px 10px; gap:6px; } .page-limit .lchip:not(.lchip--h) span { font-size:12px; } }
+.page-limit .lchip:not(.lchip--h) span { font-size:14px; font-variant-numeric:tabular-nums; color:var(--muted); }
+@media (max-width: 380px) { .page-limit .lchip:not(.lchip--h) b { font-size:13.5px; } }

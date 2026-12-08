@@ -1184,10 +1184,10 @@ const LIMIT_AP = [
   // id, ru, ky, Вт, вид: heavy — мощный прибор, base — работает всегда, heat — электроотопление
   ['kettle', 'Чайник', 'Чайнек', 2000, 'heavy'], ['heater', 'Обогреватель', 'Жылыткыч', 1500, 'heavy'],
   ['stove', 'Электроплита', 'Электр плита', 1500, 'heavy'], ['oven', 'Духовка', 'Духовка', 2000, 'heavy'],
-  ['washer', 'Стиральная машина', 'Кир жуучу машина', 2000, 'heavy'], ['water', 'Водонагреватель', 'Суу ысыткыч', 1500, 'heavy'],
-  ['micro', 'Микроволновка', 'Микротолкундуу меш', 1000, 'heavy'], ['ac', 'Кондиционер', 'Кондиционер', 1000, 'heavy'],
-  ['fridge', 'Холодильник', 'Муздаткыч', 150, 'base'], ['light', 'Свет, ТВ, роутер', 'Жарык, ТВ, роутер', 300, 'base'],
-  ['pump', 'Котёл (насос)', 'Казан (насос)', 100, 'base'], ['eheat', 'Электрокотёл отопления', 'Электр жылытуу казаны', 6000, 'heat'],
+  ['washer', 'Стиралка', 'Кир жуугуч', 2000, 'heavy'], ['water', 'Бойлер', 'Бойлер', 1500, 'heavy'],
+  ['micro', 'Микроволновка', 'Микротолкун', 1000, 'heavy'], ['ac', 'Кондиционер', 'Кондиционер', 1000, 'heavy'],
+  ['fridge', 'Холодильник', 'Муздаткыч', 150, 'base'], ['light', 'Свет и ТВ', 'Жарык, ТВ', 300, 'base'],
+  ['pump', 'Котёл (насос)', 'Казан (насос)', 100, 'base'], ['eheat', 'Электрокотёл', 'Электр казан', 6000, 'heat'],
 ];
 const LIMIT_ON = ['kettle', 'heater', 'fridge', 'light'];
 // кредит «Тёплый дом» BAKAI Банка (условия подтвердил банк, 12.2026): 6% годовых, до 60 мес., до 1 млн сом,
@@ -1202,7 +1202,7 @@ const LT = {
     h1: 'Чайник + обогреватель = 3,5&nbsp;кВт. Счётчик выключит дом.',
     lead: 'С 7 до 9 утра и с 18 до 22 вечера частный дом может брать из сети не больше 3 кВт. Отметьте, что у вас включено вечером, — покажем, выбьет ли счётчик и что поможет.',
     check: 'Проверить мой дом', how: 'Как это работает',
-    q1: 'Что у вас работает вечером одновременно?', q1s: 'Мощность примерная. Нажмите на приборы, которые бывают включены вместе.',
+    q1: 'Что у вас работает вечером одновременно?', q1s: 'Нажмите на приборы, которые бывают включены вместе. Рядом мощность в кВт, примерно.',
     now: 'Сейчас', limit: 'лимит 3 кВт', q2: 'Сколько часов держать дом, если свет отключат?',
     hours: [['0', 'Не нужно'], ['4', '4 часа'], ['8', '8 часов'], ['12', '12 часов']],
     noscript: 'Калькулятор работает с включённым JavaScript. Напишите нам в WhatsApp — посчитаем вручную.',
@@ -1259,7 +1259,7 @@ const LT = {
     h1: 'Чайнек + жылыткыч = 3,5&nbsp;кВт. Эсептегич үйдү өчүрөт.',
     lead: 'Эртең мененки 7ден 9га чейин жана кечки 18ден 22ге чейин жеке үй тармактан 3 кВттан ашык ала албайт. Кечинде эмне күйүп турарын белгилеңиз — эсептегич өчүрөбү, эмне жардам берерин көрсөтөбүз.',
     check: 'Үйүмдү текшерүү', how: 'Кантип иштейт',
-    q1: 'Кечинде эмнелер бир убакта иштейт?', q1s: 'Кубаттуулук болжолдуу. Бирге күйүп калчу приборлорду басыңыз.',
+    q1: 'Кечинде эмнелер бир убакта иштейт?', q1s: 'Бирге күйүп калчу приборлорду басыңыз. Жанында кубаттуулугу кВт менен, болжол менен.',
     now: 'Азыр', limit: 'лимит 3 кВт', q2: 'Жарык өчсө, үйдү канча саат кармоо керек?',
     hours: [['0', 'Керек эмес'], ['4', '4 саат'], ['8', '8 саат'], ['12', '12 саат']],
     noscript: 'Калькулятор JavaScript менен иштейт. WhatsAppка жазыңыз — кол менен эсептеп беребиз.',
@@ -1330,7 +1330,7 @@ function limitPage(lang) {
   const priceOf = (id) => { const p = products.find((x) => x.id === id); if (p) return p.price; return EF.find((x) => x.id === id).price_kgs; };
   const imgOf = (id) => { const p = products.find((x) => x.id === id); if (p) return [`img/${PHOTOS[id][0][0]}`, `Marstek ${p.name}`]; const e = EF.find((x) => x.id === id); return [`img/ef/${efPack(e).file}`, efTitle(e)]; };
   const urlOf = (id) => { const p = products.find((x) => x.id === id); return p ? modelUrl('', p) : efUrl('', EF.find((x) => x.id === id)); };
-  const aps = D.ap.map((a) => `          <button type="button" class="lchip${LIMIT_ON.includes(a.id) ? ' is-on' : ''}" data-ap="${a.id}" aria-pressed="${LIMIT_ON.includes(a.id)}"><b>${a.name}</b><span>${a.w >= 1000 ? `${(a.w / 1000).toLocaleString('ru-RU')} ${L.js.kw}` : `${a.w} Вт`}</span></button>`).join('\n');
+  const aps = D.ap.map((a) => `          <button type="button" class="lchip${LIMIT_ON.includes(a.id) ? ' is-on' : ''}" data-ap="${a.id}" aria-pressed="${LIMIT_ON.includes(a.id)}"><b>${a.name}</b><span>${(a.w / 1000).toLocaleString('ru-RU')}</span></button>`).join('\n');
   const hrs = L.hours.map(([v, t], i) => `<button type="button" class="lchip lchip--h${i === 0 ? ' is-on' : ''}" data-hours="${v}" aria-pressed="${i === 0}"><b>${t}</b></button>`).join('');
   return `${head({ pre, title: L.title, desc: L.desc, moment: 'iris-opens' }).replace('<html lang="ru"', `<html lang="${lang}"`).replace('</head>', `<link rel="alternate" hreflang="ru" href="${SITE_URL}limit.html">\n<link rel="alternate" hreflang="ky" href="${SITE_URL}limit-ky.html">\n</head>`)}
 <body class="page-limit store">
