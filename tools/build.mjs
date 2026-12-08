@@ -176,6 +176,7 @@ ${efMenuCards(pre)}
       </div>
       <div class="nav__item"><a class="nav__link" href="${pre}deye.html"${cur('deye')}>Deye</a></div>
       <div class="nav__item"><a class="nav__link" href="${pre}bluecarbon.html"${cur('bc')}>Blue Carbon</a></div>
+      <div class="nav__item"><a class="nav__link" href="${pre}limit.html"${cur('limit')}>Лимит 3 кВт</a></div>
       <div class="nav__item"><a class="nav__link" href="${pre}podbor.html"${cur('podbor')}>Подбор</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Контакты</a></div>
     </nav>
@@ -252,7 +253,7 @@ function footer({ pre, credits = '', bar = null }) {
           <a class="nav__logo" href="${pre}index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
           <p class="footer__lede">Официальный представитель Marstek и Blue Carbon, дистрибьютор Deye. Бишкек.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Marstek</a></li><li><a href="${pre}ecoflow.html">EcoFlow</a></li><li><a href="${pre}deye.html">Deye</a></li><li><a href="${pre}bluecarbon.html">Blue Carbon</a></li><li><a href="${pre}podbor.html">Подбор</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Marstek</a></li><li><a href="${pre}ecoflow.html">EcoFlow</a></li><li><a href="${pre}deye.html">Deye</a></li><li><a href="${pre}bluecarbon.html">Blue Carbon</a></li><li><a href="${pre}limit.html">Лимит 3 кВт</a></li><li><a href="${pre}podbor.html">Подбор</a></li></ul></div>
         <div class="span-2 start-9 footer__col"><h3>Линейки</h3><ul>${lines}</ul></div>
         <div class="span-2 start-11 footer__col"><h3>Контакты</h3><ul><li><a href="${WA_URL}" target="_blank" rel="noopener">WhatsApp ${WA_SHOWN}</a></li><li><a href="${OFFICE.map}" target="_blank" rel="noopener">${OFFICE.addr}</a></li><li>${OFFICE.hours}</li></ul></div>
       </div>
@@ -745,6 +746,13 @@ ${nav({ pre, current: 'index', action: ['podbor.html', 'Подобрать <span
 <main id="top">
 ${heroSlides(pre, efHero, dpu)}
 
+  <section class="limband" aria-labelledby="lb-h">
+    <div class="wrap limband__in">
+      <div><h2 id="lb-h">Вечером выбивает счётчик?</h2><p>Лимит 3 кВт с 18 до 22: отметьте приборы и узнайте, что поможет. <a href="limit-ky.html" hreflang="ky">Кыргызча</a></p></div>
+      <a class="btn btn--primary" href="limit.html#check">Проверить мой дом${arrow}</a>
+    </div>
+  </section>
+
   <section class="section" id="use" aria-labelledby="use-h">
     <div class="wrap">
       <div class="section-head section-head--row"><h2 id="use-h">Накопитель для любой задачи</h2><a class="link" href="podbor.html">Подобрать за минуту</a></div>
@@ -1164,6 +1172,243 @@ ${requestSection({ pre, img: 'venus-e-gen3-2.webp', alt: '', lead: 'Напиши
 
 ${footer({ pre, credits: 'Фото Blue Carbon: каталог Blue Carbon. ' })}
 
+${scripts(pre)}`;
+}
+
+// ---------- «Лимит 3 кВт» (limit.html и limit-ky.html) ----------
+// Посадочная под ограничение НЭСК: в часы пик (07–09 и 18–22) частный дом берёт из сети не больше 3 кВт.
+// Расчёт батареи честный (как в академии bcbot): перегруз держим все 4 вечерних часа, доступно 90% ёмкости.
+// Не обещаем: «забудьте об отключениях», окупаемость, ставку и платёж кредита, вывод в сеть.
+// Кыргызский текст — черновик, нужна проверка носителем языка.
+const LIMIT_AP = [
+  // id, ru, ky, Вт, вид: heavy — мощный прибор, base — работает всегда, heat — электроотопление
+  ['kettle', 'Чайник', 'Чайнек', 2000, 'heavy'], ['heater', 'Обогреватель', 'Жылыткыч', 1500, 'heavy'],
+  ['stove', 'Электроплита', 'Электр плита', 1500, 'heavy'], ['oven', 'Духовка', 'Духовка', 2000, 'heavy'],
+  ['washer', 'Стиральная машина', 'Кир жуучу машина', 2000, 'heavy'], ['water', 'Водонагреватель', 'Суу ысыткыч', 1500, 'heavy'],
+  ['micro', 'Микроволновка', 'Микротолкундуу меш', 1000, 'heavy'], ['ac', 'Кондиционер', 'Кондиционер', 1000, 'heavy'],
+  ['fridge', 'Холодильник', 'Муздаткыч', 150, 'base'], ['light', 'Свет, ТВ, роутер', 'Жарык, ТВ, роутер', 300, 'base'],
+  ['pump', 'Котёл (насос)', 'Казан (насос)', 100, 'base'], ['eheat', 'Электрокотёл отопления', 'Электр жылытуу казаны', 6000, 'heat'],
+];
+const LIMIT_ON = ['kettle', 'heater', 'fridge', 'light'];
+const LT = {
+  ru: {
+    file: 'limit.html', other: ['limit-ky.html', 'Кыргызча'], lang: 'ru',
+    title: 'Лимит 3 кВт: почему вечером выбивает счётчик и что поможет | Solar.kg',
+    desc: 'Чайник и обогреватель вместе — 3,5 кВт, и счётчик отключает дом. Проверьте свой дом за минуту: отметьте приборы и узнайте, какая батарея удержит нагрузку в лимите.',
+    h1: 'Чайник + обогреватель = 3,5&nbsp;кВт. Счётчик выключит дом.',
+    lead: 'С 7 до 9 утра и с 18 до 22 вечера частный дом может брать из сети не больше 3 кВт. Отметьте, что у вас включено вечером, — покажем, выбьет ли счётчик и что поможет.',
+    check: 'Проверить мой дом', how: 'Как это работает',
+    q1: 'Что у вас работает вечером одновременно?', q1s: 'Мощность примерная. Нажмите на приборы, которые бывают включены вместе.',
+    now: 'Сейчас', limit: 'лимит 3 кВт', q2: 'Сколько часов держать дом, если свет отключат?',
+    hours: [['0', 'Не нужно'], ['4', '4 часа'], ['8', '8 часов'], ['12', '12 часов']],
+    noscript: 'Калькулятор работает с включённым JavaScript. Напишите нам в WhatsApp — посчитаем вручную.',
+    scenes_h: 'Знакомо?',
+    scenes: [['19:00, ужин', 'Чайник, плита и обогреватель в детской. Щелчок — и весь дом в темноте.'], ['Суббота, стирка', 'Стиральная машина греет воду, кто-то включил духовку. Снова идёте к счётчику.'], ['Утро перед работой', 'Чайник и водонагреватель. Счётчик отключает, а через 10 минут выходить.']],
+    steps_h: 'Как батарея держит лимит', steps: [['Заряд, когда лимита нет', 'Днём и ночью батарея набирает энергию из сети или от солнечных панелей.'], ['Датчик видит перегруз', 'Вечером датчик тока в щитке замечает, что дом берёт больше 3 кВт.'], ['Разницу даёт батарея', 'Батарея добавляет недостающее, счётчик видит меньше 3 кВт и не отключает.']],
+    port_note: 'Переносная станция проще: заряжается днём, а вечером мощный прибор включаете в её розетку. Счётчик этот прибор не видит.',
+    pick_h: 'Что выбрать',
+    pick: [['Квартира', 'Переносная станция без монтажа: чайник или микроволновка вечером работают от неё.', 'delta-2-max'], ['Дом', 'Батарея у щитка с датчиком тока: добавляет до 1,1 кВт все 4 вечерних часа.', 'venus-e-4'], ['Весь дом', 'Гибридная система 15 кВт·ч: добавляет до 3,4 кВт вечером, держит дом при отключении, работает с панелями.', 'v6000']],
+    from: 'от',
+    types_h: 'Типы станций простым языком',
+    types_cols: ['Тип', 'Свет пропал', 'Лимит 3 кВт', 'У нас'],
+    types: [
+      ['Сетевая', 'выключается вместе с сетью', 'днём помогает солнце, вечером нет', 'сетевые инверторы Deye'],
+      ['Автономная с переключением', 'за 10 мс переходит на батарею', 'нет: берёт либо из сети, либо из батареи', '<a href="bluecarbon.html">Blue Carbon</a>'],
+      ['Гибридная', 'держит дом от батареи', 'да: добавляет из батареи сверх сети', '<a href="models/v6000.html">Marstek V6000</a>, <a href="deye.html">Deye</a>'],
+      ['Батарея с датчиком тока', 'держит выделенные розетки', 'да: ставится рядом с вашей сетью', '<a href="models/venus-e-4.html">Marstek VENUS E</a>'],
+    ],
+    math_h: 'Честная математика', math: 'Вечерний лимит длится 4 часа. Чтобы весь вечер добавлять к сети 1 кВт, батарея должна отдать около 4,4 кВт·ч. Поэтому 5 кВт·ч добавляют примерно 1,1 кВт, 10 кВт·ч — 2,2 кВт, 15 кВт·ч — 3,4 кВт. Чайник кипит три минуты, поэтому в жизни запас больше. А электрокотёл берёт 6 кВт часами: его батарея не вытянет, тут нужен тепловой насос.',
+    faq_h: 'Вопросы',
+    faq: [
+      ['Это законно?', 'Да. Счётчик и пломбы мы не трогаем. В часы лимита дом просто берёт часть энергии из своей батареи, а из сети — не больше 3 кВт.'],
+      ['Нужен ли монтаж?', 'Переносной станции — нет, она работает из розетки. Батарее у щитка нужен датчик тока, гибридной системе — подключение к щитку. Это делает наш электрик.'],
+      ['Сколько ждать?', 'Часть станций на складе в Бишкеке. Срок поставки и монтажа менеджер назовёт сразу, когда посчитает ваш дом.'],
+      ['А если лимит отменят?', 'Батарея останется резервом: при отключении света котёл, холодильник и свет продолжат работать. С солнечными панелями дом днём берёт энергию от солнца.'],
+      ['Какая гарантия?', 'Официальная гарантия производителя. На Marstek V6000 — 5 лет на всю систему. Срок по другим моделям менеджер назовёт при заказе.'],
+      ['Работаете в регионах?', 'Да, по всему Кыргызстану. Доставку и монтаж в регионах считаем отдельно.'],
+      ['Можно оплатить частями?', 'Да, условия расскажет менеджер в WhatsApp.'],
+    ],
+    req: 'Напишите, что включено вечером и бывают ли отключения. Заявка откроется в WhatsApp, менеджер посчитает ваш дом.',
+    bar: 'Проверить дом', wa0: 'Здравствуйте! Вечером выбивает счётчик (лимит 3 кВт). Хочу расчёт.',
+    js: {
+      kw: 'кВт', ok: 'В лимит укладываетесь', okL: 'Счётчик не должен отключать. Запас: {x}.',
+      over: 'Перегруз {x}', overL: 'Счётчик отключит дом. Нужно убрать из сети {x} в часы лимита.',
+      heat: 'Электрокотёл батареей не решить', heatL: 'Он берёт около 6 кВт часами. Тут поможет тепловой насос: тепла столько же, а из сети в 3–4 раза меньше. Нужен выезд специалиста.',
+      port: 'Без монтажа', portL: 'Вечером включайте «{ap}» в розетку станции. Её хватит примерно на {h} работы этого прибора.', portS: 'Вечером включайте «{ap}» в розетку станции: он работает минуты, заряда хватит на весь вечер.',
+      house: 'Батарея у щитка', houseL: 'Батарея с датчиком тока добавит до {x} все 4 вечерних часа.',
+      hyb: 'Гибридная система', hybL: 'Добавит до {x} вечером, держит дом при отключении, работает с солнечными панелями. Нужен монтаж.',
+      backup: 'Резерв при отключении', backupL: 'Подобрана по ёмкости: {h} для холодильника, котла и света.',
+      venusNote: 'Как VENUS держит порог 3 кВт под ваш щиток, уточнит менеджер.',
+      big: 'Нужен специалист', bigL: 'Перегруз больше 3,4 кВт: одной батареи мало. Менеджер предложит систему крупнее или перенос части нагрузки.',
+      none: 'Станция не обязательна', noneL: 'Если свет отключают, отметьте часы ниже — подберём резерв.',
+      order: 'Получить расчёт в WhatsApp', h: ['час', 'часа', 'часов'], about: 'около',
+      msg: 'Здравствуйте! Проверил дом на лимит 3 кВт на сайте.\nВечером включено: {aps} — около {t}.\n{res}\nПри отключении держать: {hrs}.\nХочу расчёт. (с сайта: калькулятор лимита)',
+      msgOver: 'Перегруз {x}.', msgOk: 'В лимит укладываюсь.', msgRec: 'Подходит: {m}.', noHours: 'не нужно',
+    },
+  },
+  ky: {
+    file: 'limit-ky.html', other: ['limit.html', 'По-русски'], lang: 'ky',
+    title: '3 кВт лимит: эмне үчүн кечинде эсептегич өчүрөт жана эмне жардам берет | Solar.kg',
+    desc: 'Чайнек менен жылыткыч бирге — 3,5 кВт, эсептегич үйдү өчүрөт. Үйүңүздү бир мүнөттө текшериңиз: приборлорду белгилеңиз, кайсы батарея лимитте кармап турарын билиңиз.',
+    h1: 'Чайнек + жылыткыч = 3,5&nbsp;кВт. Эсептегич үйдү өчүрөт.',
+    lead: 'Эртең мененки 7ден 9га чейин жана кечки 18ден 22ге чейин жеке үй тармактан 3 кВттан ашык ала албайт. Кечинде эмне күйүп турарын белгилеңиз — эсептегич өчүрөбү, эмне жардам берерин көрсөтөбүз.',
+    check: 'Үйүмдү текшерүү', how: 'Кантип иштейт',
+    q1: 'Кечинде эмнелер бир убакта иштейт?', q1s: 'Кубаттуулук болжолдуу. Бирге күйүп калчу приборлорду басыңыз.',
+    now: 'Азыр', limit: 'лимит 3 кВт', q2: 'Жарык өчсө, үйдү канча саат кармоо керек?',
+    hours: [['0', 'Керек эмес'], ['4', '4 саат'], ['8', '8 саат'], ['12', '12 саат']],
+    noscript: 'Калькулятор JavaScript менен иштейт. WhatsAppка жазыңыз — кол менен эсептеп беребиз.',
+    scenes_h: 'Тааныш болуп жатабы?',
+    scenes: [['19:00, кечки тамак', 'Чайнек, плита жана балдардын бөлмөсүндө жылыткыч. Шак — бүт үй караңгы.'], ['Ишемби, кир жуу', 'Кир жуучу машина суу ысытып жатат, бирөө духовканы күйгүздү. Кайра эсептегичке барасыз.'], ['Жумушка чейинки эртең', 'Чайнек жана суу ысыткыч. Эсептегич өчүрдү, 10 мүнөттөн кийин чыгыш керек.']],
+    steps_h: 'Батарея лимитти кантип кармайт', steps: [['Лимит жокто заряддалат', 'Күндүз жана түнкүсүн батарея тармактан же күн панелдеринен энергия топтойт.'], ['Датчик ашыкчаны көрөт', 'Кечинде щиттеги ток датчиги үй 3 кВттан көп алып жатканын байкайт.'], ['Айырманы батарея берет', 'Батарея жетпегенин кошот, эсептегич 3 кВттан аз көрөт жана өчүрбөйт.']],
+    port_note: 'Көчмө станция жөнөкөй: күндүз заряддалат, кечинде кубаттуу приборду анын розеткасына сайасыз. Эсептегич бул приборду көрбөйт.',
+    pick_h: 'Эмнени тандоо керек',
+    pick: [['Батир', 'Монтажсыз көчмө станция: кечинде чайнек же микротолкундуу меш андан иштейт.', 'delta-2-max'], ['Үй', 'Щиттин жанындагы ток датчиги бар батарея: кечки 4 саат бою 1,1 кВтка чейин кошот.', 'venus-e-4'], ['Бүт үй', '15 кВт·ч гибриддик система: кечинде 3,4 кВтка чейин кошот, жарык өчкөндө үйдү кармайт, панелдер менен иштейт.', 'v6000']],
+    from: 'баасы',
+    types_h: 'Станциялардын түрлөрү жөнөкөй тил менен',
+    types_cols: ['Түрү', 'Жарык өчсө', '3 кВт лимит', 'Бизде'],
+    types: [
+      ['Тармактык', 'тармак менен кошо өчөт', 'күндүз күн жардам берет, кечинде жок', 'Deye тармактык инверторлору'],
+      ['Которулуучу автономдук', '10 мс ичинде батареяга өтөт', 'жок: же тармактан, же батареядан алат', '<a href="bluecarbon.html">Blue Carbon</a>'],
+      ['Гибриддик', 'үйдү батареядан кармайт', 'ооба: тармакка батареядан кошот', '<a href="models/v6000.html">Marstek V6000</a>, <a href="deye.html">Deye</a>'],
+      ['Ток датчиги бар батарея', 'бөлүнгөн розеткаларды кармайт', 'ооба: тармагыңыздын жанына коюлат', '<a href="models/venus-e-4.html">Marstek VENUS E</a>'],
+    ],
+    math_h: 'Чынчыл эсеп', math: 'Кечки лимит 4 саатка созулат. Кечке тармакка 1 кВт кошуп туруш үчүн батарея болжол менен 4,4 кВт·ч бериши керек. Ошондуктан 5 кВт·ч болжол менен 1,1 кВт, 10 кВт·ч — 2,2 кВт, 15 кВт·ч — 3,4 кВт кошот. Чайнек үч мүнөт кайнайт, ошондуктан турмушта запас көбүрөөк. Ал эми электр казан сааттап 6 кВт алат: аны батарея тартпайт, бул жерде жылуулук насосу керек.',
+    faq_h: 'Суроолор',
+    faq: [
+      ['Бул мыйзамдуубу?', 'Ооба. Эсептегичке жана пломбаларга тийбейбиз. Лимит саатында үй энергиянын бир бөлүгүн өз батареясынан алат, тармактан — 3 кВттан ашпайт.'],
+      ['Монтаж керекпи?', 'Көчмө станцияга — жок, ал розеткадан иштейт. Щиттин жанындагы батареяга ток датчиги, гибриддик системага щитке туташтыруу керек. Муну биздин электрик жасайт.'],
+      ['Канча күтөбүз?', 'Станциялардын бир бөлүгү Бишкектеги складда. Жеткирүү жана монтаж мөөнөтүн менеджер үйүңүздү эсептегенде дароо айтат.'],
+      ['Лимит алынып салынсачы?', 'Батарея резерв болуп калат: жарык өчкөндө казан, муздаткыч жана жарык иштей берет. Күн панелдери менен үй күндүз энергияны күндөн алат.'],
+      ['Кепилдик кандай?', 'Өндүрүүчүнүн расмий кепилдиги. Marstek V6000 — бүт системага 5 жыл. Башка моделдердин мөөнөтүн менеджер заказда айтат.'],
+      ['Региондордо иштейсиздерби?', 'Ооба, бүт Кыргызстан боюнча. Региондордо жеткирүү жана монтаж өзүнчө эсептелет.'],
+      ['Бөлүп төлөсө болобу?', 'Ооба, шарттарын менеджер WhatsAppта айтат.'],
+    ],
+    req: 'Кечинде эмне күйүп турарын жана жарык өчөбү, жазыңыз. Заявка WhatsAppта ачылат, менеджер үйүңүздү эсептейт.',
+    bar: 'Үйдү текшерүү', wa0: 'Саламатсызбы! Кечинде эсептегич өчүрөт (3 кВт лимит). Эсеп керек.',
+    js: {
+      kw: 'кВт', ok: 'Лимитке батасыз', okL: 'Эсептегич өчүрбөшү керек. Запас: {x}.',
+      over: 'Ашыкча {x}', overL: 'Эсептегич үйдү өчүрөт. Лимит саатында тармактан {x} алып салуу керек.',
+      heat: 'Электр казанды батарея чечпейт', heatL: 'Ал сааттап 6 кВтка жакын алат. Жылуулук насосу жардам берет: жылуулук ошончо, тармактан 3–4 эсе аз. Адистин келиши керек.',
+      port: 'Монтажсыз', portL: 'Кечинде «{ap}» станциянын розеткасына сайыңыз. Ал бул приборду болжол менен {h} иштетет.', portS: 'Кечинде «{ap}» станциянын розеткасына сайыңыз: ал бир нече мүнөт иштейт, заряд кечке жетет.',
+      house: 'Щиттин жанындагы батарея', houseL: 'Ток датчиги бар батарея кечки 4 саат бою {x} чейин кошот.',
+      hyb: 'Гибриддик система', hybL: 'Кечинде {x} чейин кошот, жарык өчкөндө үйдү кармайт, күн панелдери менен иштейт. Монтаж керек.',
+      backup: 'Жарык өчкөндөгү резерв', backupL: 'Сыйымдуулугу боюнча тандалды: муздаткыч, казан жана жарык үчүн {h}.',
+      venusNote: 'VENUS сиздин щитке 3 кВт босогону кантип кармаарын менеджер тактайт.',
+      big: 'Адис керек', bigL: 'Ашыкча 3,4 кВттан көп: бир батарея аздык кылат. Менеджер чоңураак система же жүктүн бир бөлүгүн которууну сунуштайт.',
+      none: 'Станция милдеттүү эмес', noneL: 'Жарык өчсө, төмөндө саатты белгилеңиз — резерв тандайбыз.',
+      order: 'WhatsAppта эсеп алуу', h: ['саат', 'саат', 'саат'], about: 'болжол менен',
+      msg: 'Саламатсызбы! Сайттан үйдү 3 кВт лимитке текшердим.\nКечинде күйүп турат: {aps} — болжол менен {t}.\n{res}\nЖарык өчсө кармоо: {hrs}.\nЭсеп керек. (сайттан: лимит калькулятору)',
+      msgOver: 'Ашыкча {x}.', msgOk: 'Лимитке батам.', msgRec: 'Туура келет: {m}.', noHours: 'керек эмес',
+    },
+  },
+};
+
+function limitData(L) {
+  const mk = (id) => { const p = products.find((x) => x.id === id); const c = capWh(p); return { id, name: `Marstek ${p.name}`, wh: c.wh, w: powW(p), price: p.price, img: `img/${PHOTOS[id][0][0]}`, url: modelUrl('', p) }; };
+  const ef = (id) => { const p = EF.find((x) => x.id === id); return { id, name: efTitle(p), wh: efBaseWh(p), w: p.w, price: p.price_kgs, img: `img/ef/${efPack(p).file}`, url: efUrl('', p) }; };
+  return {
+    wa: WA_URL, t: L.js, lang: L.lang,
+    ap: LIMIT_AP.map(([id, ru, ky, w, kind]) => ({ id, name: L.lang === 'ky' ? ky : ru, w, kind })),
+    port: ['delta-3-plus', 'delta-2-max', 'delta-3-max-plus'].map(ef),
+    house: [Object.assign(mk('venus-e-4'), { kind: 'house' }), Object.assign(mk('venus-e-max'), { kind: 'house' }), Object.assign(mk('v6000'), { kind: 'hyb' })],
+  };
+}
+
+function limitPage(lang) {
+  const L = LT[lang]; const pre = '';
+  const D = limitData(L);
+  const wa = (t) => `${WA_URL}?text=${encodeURIComponent(t)}`;
+  const priceOf = (id) => { const p = products.find((x) => x.id === id); if (p) return p.price; return EF.find((x) => x.id === id).price_kgs; };
+  const imgOf = (id) => { const p = products.find((x) => x.id === id); if (p) return [`img/${PHOTOS[id][0][0]}`, `Marstek ${p.name}`]; const e = EF.find((x) => x.id === id); return [`img/ef/${efPack(e).file}`, efTitle(e)]; };
+  const urlOf = (id) => { const p = products.find((x) => x.id === id); return p ? modelUrl('', p) : efUrl('', EF.find((x) => x.id === id)); };
+  const aps = D.ap.map((a) => `          <button type="button" class="lchip${LIMIT_ON.includes(a.id) ? ' is-on' : ''}" data-ap="${a.id}" aria-pressed="${LIMIT_ON.includes(a.id)}"><b>${a.name}</b><span>${a.w >= 1000 ? `${(a.w / 1000).toLocaleString('ru-RU')} ${L.js.kw}` : `${a.w} Вт`}</span></button>`).join('\n');
+  const hrs = L.hours.map(([v, t], i) => `<button type="button" class="lchip lchip--h${i === 0 ? ' is-on' : ''}" data-hours="${v}" aria-pressed="${i === 0}"><b>${t}</b></button>`).join('');
+  return `${head({ pre, title: L.title, desc: L.desc, moment: 'iris-opens' }).replace('<html lang="ru"', `<html lang="${lang}"`).replace('</head>', `<link rel="alternate" hreflang="ru" href="${SITE_URL}limit.html">\n<link rel="alternate" hreflang="ky" href="${SITE_URL}limit-ky.html">\n</head>`)}
+<body class="page-limit store">
+<!-- type: product · посадочная «Лимит 3 кВт» для рекламы; калькулятор в limit.js -->
+${nav({ pre, current: 'limit', action: ['#check', L.check] })}
+
+<main id="top">
+  <section class="hero hero--banner hero--center studio studio--dark" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <p class="lim__lang"><a href="${L.other[0]}" hreflang="${lang === 'ru' ? 'ky' : 'ru'}">${L.other[1]}</a></p>
+          <h1 id="hero-h">${L.h1}</h1>
+          <p class="hero__lead">${L.lead}</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#check">${L.check}</a><a class="btn btn--secondary" href="#how">${L.how}</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section lim" id="check" aria-labelledby="q1-h">
+    <div class="wrap">
+      <div class="lim__box" data-limit>
+        <h2 id="q1-h" class="lim__q"><span class="lim__n">1</span>${L.q1}</h2>
+        <p class="t-small muted">${L.q1s}</p>
+        <div class="lchips">
+${aps}
+        </div>
+        <div class="lmeter" aria-live="polite">
+          <div class="lmeter__top"><span>${L.now}: <b data-total>—</b></span><span class="lmeter__lim">${L.limit}</span></div>
+          <div class="lmeter__bar"><i data-fill></i><em class="lmeter__line" aria-hidden="true"></em></div>
+        </div>
+        <h2 class="lim__q"><span class="lim__n">2</span>${L.q2}</h2>
+        <div class="lchips lchips--h">${hrs}</div>
+        <div class="lres" data-res aria-live="polite"></div>
+        <noscript><p>${L.noscript}</p></noscript>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="limit-data">${JSON.stringify(D).replace(/</g, '\\u003c')}</script>
+
+  <section class="section dnote-sec" aria-labelledby="sc-h">
+    <div class="wrap">
+      <h2 id="sc-h" class="dnote__h">${L.scenes_h}</h2>
+      <div class="dnote">${L.scenes.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="section dnote-sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="dnote__h">${L.steps_h}</h2>
+      <ol class="dnote lsteps">${L.steps.map(([a, b], i) => `<li><span class="steps__n">${i + 1}</span><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
+      <p class="t-small muted kits__note">${L.port_note}</p>
+    </div>
+  </section>
+
+  <section class="section" id="pick" aria-labelledby="pk-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="pk-h">${L.pick_h}</h2></div>
+      <div class="grid grid--top">
+${L.pick.map(([h, t, id]) => { const [img, alt] = imgOf(id); return `        <a class="kit lpick span-4" href="${urlOf(id)}">
+          <div class="kit__pic"><img class="cut" src="${img}" alt="${esc(alt)}" loading="lazy"></div>
+          <h3>${h}</h3><p class="kit__facts">${alt}</p><p class="kit__for">${t}</p>
+          <p class="kit__price">${L.from} ${som(priceOf(id))}</p>
+        </a>`; }).join('\n')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="types" aria-labelledby="ty-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="ty-h">${L.types_h}</h2></div>
+      <div class="cmp"><table class="spec cmp__table ltypes">
+        <thead><tr>${L.types_cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+        <tbody>${L.types.map(([a, b, c, d]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <div class="lmath"><h3>${L.math_h}</h3><p>${L.math}</p></div>
+    </div>
+  </section>
+
+${faqSection({ id: 'faq', h: L.faq_h, items: L.faq })}
+
+${requestSection({ pre, img: PHOTOS['venus-e-4'][0][0], alt: PHOTOS['venus-e-4'][0][1], lead: L.req })}
+</main>
+
+${footer({ pre, bar: { wa: wa(L.wa0), alt: ['#check', L.bar] } })}
+<script src="${pre}limit.js?v=${VER('limit.js')}" defer></script>
 ${scripts(pre)}`;
 }
 
@@ -1796,5 +2041,7 @@ write('podbor.html', podborPage());
 write('ecoflow.html', ecoflowPage());
 write('deye.html', deyePage());
 write('bluecarbon.html', bcPage());
+write('limit.html', limitPage('ru'));
+write('limit-ky.html', limitPage('ky'));
 write('story.html', storyPage());
 for (const p of EF) write(`ecoflow/${p.id}.html`, efModel(p));
