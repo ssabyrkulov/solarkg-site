@@ -600,6 +600,7 @@ function heroSlides(pre, efHero, dpu) {
   const sux = EF.find((x) => x.id === 'stream-ultra-x'); const r260 = EF.find((x) => x.id === 'river-260-gen4');
   const slides = [
     { img: pic('kitchen', true), h: 'Marstek и EcoFlow: свет без перебоев', lead: 'Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.', a: ['podbor.html', 'Подобрать станцию'], b: ['ecoflow.html', 'Смотреть EcoFlow'], tab: 'Solar.kg' },
+    { img: pic('marstek-line').replace('data-subject="баннер EcoFlow"', 'data-subject="линейка Marstek"'), h: 'Вся линейка Marstek в Бишкеке', lead: '13 моделей: от переносной V500 до домашнего V6000 на 15 кВт·ч. Подберём под ваш дом и установим под ключ.', a: ['catalog.html', 'Смотреть модели'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'Линейка Marstek', cls: 'slide--marstek' },
     { img: pic('stream'), h: 'Солнце днём, свет вечером', lead: 'EcoFlow STREAM Ultra X: 3,84 кВт·ч. Копит энергию солнечных панелей с балкона или крыши и отдаёт её дому вечером.', a: [efUrl(pre, sux), 'Подробнее'], b: ['podbor.html?s=dacha', 'Подобрать под себя'], tab: 'STREAM Ultra X' },
     { img: lifeImg('v6000-life', 'banner__bg slide__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" '), h: 'Гроза отключила сеть, а дома светло', lead: 'Marstek V6000: 15 кВт·ч и 6 кВт в одном корпусе. Около 15 часов при нагрузке 1 кВт.', a: ['models/v6000.html', 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'Marstek V6000' },
     { img: pic('river260'), h: 'Розетка, которая всегда с собой', lead: 'EcoFlow RIVER 260 Gen 4: 256 Вт·ч и 300 Вт. Телефоны, ноутбук и свет в поездке.', a: [efUrl(pre, r260), 'Подробнее'], b: ['podbor.html?s=camp', 'Подобрать для поездок'], tab: 'RIVER 260 Gen 4' },
@@ -607,7 +608,7 @@ function heroSlides(pre, efHero, dpu) {
     { img: bg(dpu, efLife(dpu)[1]), h: 'Весь дом при отключениях', lead: 'EcoFlow DELTA Pro Ultra: 6 кВт·ч и 6 900 Вт. Котёл, холодильник и свет работают, пока нет сети.', a: [efUrl(pre, dpu), 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'DELTA Pro Ultra' },
   ];
   return `  <section class="hero hero--banner hero--center hero--photo hero--slides" data-enter data-slides aria-roledescription="карусель" aria-labelledby="hero-h">
-${slides.map((x, i) => `    <div class="slide${i === 0 ? ' is-on' : ''}" role="group" aria-roledescription="слайд" aria-label="${i + 1} из ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
+${slides.map((x, i) => `    <div class="slide${i === 0 ? ' is-on' : ''}${x.cls ? ' ' + x.cls : ''}" role="group" aria-roledescription="слайд" aria-label="${i + 1} из ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
       ${x.img}
       <div class="wrap"><div class="hero-text hero__in">
         <div class="hero__head">

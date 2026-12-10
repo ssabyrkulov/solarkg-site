@@ -676,3 +676,6 @@ body:has(#request) .closing__cta { display:none; }
 @media (max-width: 639px) { .page-limit .lchip:not(.lchip--h) { padding:6px 8px 6px 10px; gap:6px; } .page-limit .lchip:not(.lchip--h) span { font-size:12px; } }
 .page-limit .lchip:not(.lchip--h) span { font-size:14px; font-variant-numeric:tabular-nums; color:var(--muted); }
 @media (max-width: 380px) { .page-limit .lchip:not(.lchip--h) b { font-size:13.5px; } }
+/* слайд с линейкой Marstek: светлое фото, товары в нижней половине */
+.hero--slides .slide--marstek .slide__bg { object-position:50% 100%; }
+@media (min-width:640px) { .hero--slides .slide--marstek .slide__bg { object-position:50% 70%; } }
