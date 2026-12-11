@@ -7,7 +7,7 @@
       "line": "home",
       "capacity": "15 кВт·ч",
       "power": "6 кВт",
-      "price": null
+      "price": 301600
     },
     {
       "id": "venus-x",
@@ -39,7 +39,7 @@
       "line": "balcony",
       "capacity": "2 кВт·ч",
       "power": "1,5 кВт",
-      "price": null
+      "price": 72900
     },
     {
       "id": "venus-e-4",
@@ -47,7 +47,7 @@
       "line": "balcony",
       "capacity": "5 кВт·ч",
       "power": "3 кВт",
-      "price": null
+      "price": 164600
     },
     {
       "id": "venus-e-max",
@@ -55,7 +55,7 @@
       "line": "balcony",
       "capacity": "10 кВт·ч",
       "power": "3,6 кВт",
-      "price": null
+      "price": 270500
     },
     {
       "id": "venus-e-gen3",
@@ -87,7 +87,7 @@
       "line": "camping",
       "capacity": "2 240 Вт·ч",
       "power": "2 400 Вт",
-      "price": null
+      "price": 91200
     },
     {
       "id": "m1200",
@@ -103,7 +103,7 @@
       "line": "camping",
       "capacity": null,
       "power": "500 Вт",
-      "price": null
+      "price": 72900
     }
   ]
 }

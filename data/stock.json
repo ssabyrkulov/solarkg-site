@@ -1,0 +1,52 @@
+{
+ "home": {
+  "id": "f192097763",
+  "by": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Man_enjoying_a_relaxed_evening_reading_a_book_on_a_cozy_sofa_in_a_beautifully_decorated_living_room.jpg",
+  "title": "Man enjoying a relaxed evening reading a book on a cozy sofa in a beautifully decorated living room",
+  "w": 1280,
+  "h": 852
+ },
+ "dacha": {
+  "id": "f193969800",
+  "by": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden_cottage_with_flowers_in_garden_located_in_a_rural_area.jpg",
+  "title": "Wooden cottage with flowers in garden located in a rural area",
+  "w": 1280,
+  "h": 854
+ },
+ "biz": {
+  "id": "f11121200",
+  "by": "Kjetil Ree",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kj%C3%B8ledisk_-_Rema_1000_-_2010-08-07_at_17-57-03.jpg",
+  "title": "Kjøledisk - Rema 1000 - 2010-08-07 at 17-57-03",
+  "w": 1280,
+  "h": 853
+ },
+ "camp": {
+  "id": "f4696180",
+  "by": "Ondřej Žváček",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Kyrgyzsk%C3%A1_jurta,_Song-k%C3%B6l.jpg",
+  "title": "Kyrgyzská jurta, Song-köl",
+  "w": 1280,
+  "h": 960
+ },
+ "solar": {
+  "id": "f78726150",
+  "by": "Roy Bury",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Solar_Energy_Roof_Solar_Power_Generation_2666770_CC0.jpg",
+  "title": "Solar Energy Roof Solar Power Generation 2666770 CC0",
+  "w": 1280,
+  "h": 853
+ }
+}

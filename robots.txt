@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /shots/
+Disallow: /tools/
+
+Sitemap: https://solartech.kg/sitemap.xml
