@@ -95,7 +95,7 @@
     if (more) more.innerHTML = alts.length ? `Ещё подойдут: ${alts.map((m) => `<a href="${m.url}">${m.name}</a>`).join(', ')}` : '';
 
     const list = items.map((a) => `${a.name} ${fmt(a.w)} Вт × ${fmt(a.h, 1)} ч`).join('; ');
-    const text = `Здравствуйте! Подбор на сайте Solar.kg. Где: ${s.word}. Приборы: ${list || 'не выбраны'}. ` +
+    const text = `Здравствуйте! Подбор на сайте SolarTech. Где: ${s.word}. Приборы: ${list || 'не выбраны'}. ` +
       `В сутки ${need ? energy(need) : '—'}, всё сразу ${peak ? power(peak) : '—'}. ` +
       `${best ? `Подходит: ${best.name}.` : 'Нужна система побольше.'} Хочу узнать цену.`;
     const wa = $('[data-r-wa]'); if (wa) wa.href = `${D.wa}?text=${encodeURIComponent(text)}`;

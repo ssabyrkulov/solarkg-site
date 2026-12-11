@@ -1,4 +1,4 @@
-// Форма заявки: собирает имя и задачу в одно сообщение и открывает WhatsApp Solar.kg.
+// Форма заявки: собирает имя и задачу в одно сообщение и открывает WhatsApp SolarTech.
 // Проверку полей делает assets/system.js; здесь только текст сообщения перед отправкой.
 document.addEventListener('submit', (e) => {
   const form = e.target.closest('form[data-wa]');
@@ -102,7 +102,7 @@ document.addEventListener('change', (e) => {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href*="wa.me"]'); if (!a) return;
     const u = new URL(a.href);
-    const t = u.searchParams.get('text') || 'Здравствуйте! Пишу с сайта Solar.kg.';
+    const t = u.searchParams.get('text') || 'Здравствуйте! Пишу с сайта SolarTech.';
     if (!t.endsWith(tag)) a.href = `${u.origin}${u.pathname}?text=${encodeURIComponent(t + tag)}`;
   }, true);
   document.addEventListener('submit', (e) => {

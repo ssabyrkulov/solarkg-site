@@ -679,3 +679,10 @@ body:has(#request) .closing__cta { display:none; }
 /* слайд с линейкой Marstek: светлое фото, товары в нижней половине */
 .hero--slides .slide--marstek .slide__bg { object-position:50% 100%; }
 @media (min-width:640px) { .hero--slides .slide--marstek .slide__bg { object-position:50% 70%; } }
+
+/* логотип SolarTech: знак + надпись, жирное SOLAR и тонкое TECH */
+.nav__logo .logo-mark { height: 26px; width: auto; }
+.logo-word { font: 300 20px/1 var(--font-display); letter-spacing: 0.08em; white-space: nowrap; }
+.logo-word b { font-weight: 800; letter-spacing: 0.02em; margin-right: 0.22em; }
+@media (max-width: 639px) { .nav__logo .logo-mark { height: 22px; } .logo-word { font-size: 17px; } }
+.footer .nav__logo .logo-mark { height: 22px; }

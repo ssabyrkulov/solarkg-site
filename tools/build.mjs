@@ -1,4 +1,4 @@
-// Генератор страниц Solar.kg: catalog.html, models/<id>.html и общие блоки (навигация, форма, подвал)
+// Генератор страниц SolarTech: catalog.html, models/<id>.html и общие блоки (навигация, форма, подвал)
 // на index.html. Сайт по-прежнему статический: готовые HTML лежат в репозитории, этот скрипт нужен
 // только когда меняются data/products.json, фото или общие блоки.
 //   node tools/build.mjs
@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // метка версии к site.css / site.js / calc.js: после правки браузер берёт свежий файл, а не старый из кэша
 const SITE_URL = 'https://solartech.kg/'; // адрес сайта: превью ссылок, hreflang, sitemap.xml
+// логотип SolarTech: знак (солнце + крыша) и надпись; цвет надписи берётся из шапки/подвала
+const LOGO = `<svg class="logo-mark" viewBox="0,0,172,158" width="172" height="158" aria-hidden="true"><g fill="#f7d417"><rect x="73" y="0" width="26" height="50"/><rect x="0" y="68" width="56" height="27"/><rect x="116" y="68" width="56" height="27"/></g><g stroke="#f7d417" stroke-width="26"><path d="M16,14l42,42M156,14l-42,42"/></g><path d="M24,148l62-62,62,62" fill="none" stroke="#1f56c9" stroke-width="27" stroke-linejoin="miter"/></svg><span class="logo-word"><b>SOLAR</b>TECH</span>`;
 const VER = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json'), 'utf8'));
 const products = data.products;
@@ -156,7 +158,7 @@ function nav({ pre, current, action = ['#request', 'Запросить цену'
 <header class="nav nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Перейти к содержанию</a>
-    <a class="nav__logo" href="${pre}index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
+    <a class="nav__logo" href="${pre}index.html" aria-label="SolarTech, на главную">${LOGO}</a>
     <nav class="nav__links" aria-label="Основное меню">
       <div class="nav__item">
         <a class="nav__link" href="${pre}catalog.html"${cur('catalog')}>Marstek <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -236,21 +238,21 @@ function awardsBar(pre) {
 }
 
 function footer({ pre, credits = '', bar = null }) {
-  const B = bar || { wa: `${WA_URL}?text=${encodeURIComponent('Здравствуйте! Пишу с сайта Solar.kg.')}`, alt: [`${pre}podbor.html`, 'Подобрать станцию'] };
+  const B = bar || { wa: `${WA_URL}?text=${encodeURIComponent('Здравствуйте! Пишу с сайта SolarTech.')}`, alt: [`${pre}podbor.html`, 'Подобрать станцию'] };
   const lines = Object.values(LINES).map((L) => `<li><a href="${pre}catalog.html#${L.id}">${L.word}</a></li>`).join('');
   return `${awardsBar(pre)}<!-- @footer: общий блок, пишет tools/build.mjs -->
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta">
       <div class="section-head--split">
-        <div><h2 id="close-h">Цена на Marstek и EcoFlow</h2><p class="t-lead">Поставка в Бишкек, подбор и установка от Solar.kg.</p></div>
+        <div><h2 id="close-h">Цена на Marstek и EcoFlow</h2><p class="t-lead">Поставка в Бишкек, подбор и установка от SolarTech.</p></div>
         <a class="btn btn--primary" href="${WA_URL}" target="_blank" rel="noopener">Написать в WhatsApp${arrow}</a>
       </div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="${pre}index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Solar.kg</a>
+          <a class="nav__logo" href="${pre}index.html" aria-label="SolarTech, на главную">${LOGO}</a>
           <p class="footer__lede">Официальный представитель Marstek и Blue Carbon, дистрибьютор Deye. Бишкек.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Разделы</h3><ul><li><a href="${pre}index.html">Главная</a></li><li><a href="${pre}catalog.html">Marstek</a></li><li><a href="${pre}ecoflow.html">EcoFlow</a></li><li><a href="${pre}deye.html">Deye</a></li><li><a href="${pre}bluecarbon.html">Blue Carbon</a></li><li><a href="${pre}limit.html">Лимит 3 кВт</a></li><li><a href="${pre}podbor.html">Подбор</a></li></ul></div>
@@ -258,7 +260,7 @@ function footer({ pre, credits = '', bar = null }) {
         <div class="span-2 start-11 footer__col"><h3>Контакты</h3><ul><li><a href="${WA_URL}" target="_blank" rel="noopener">WhatsApp ${WA_SHOWN}</a></li><li><a href="${OFFICE.map}" target="_blank" rel="noopener">${OFFICE.addr}</a></li><li>${OFFICE.hours}</li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Solar.kg</span>
+        <span>&copy; 2026 SolarTech</span>
         <div class="socials"></div>
         <span class="credits">Фотографии продуктов: Marstek. ${credits}Названия и логотипы принадлежат их владельцам.</span>
       </div>
@@ -331,7 +333,7 @@ ${by(l).map((p) => item(p, pre)).join('\n')}
     </div>
   </section>`;
   };
-  return `${head({ pre, title: 'Каталог накопителей Marstek: 13 моделей | Solar.kg', desc: 'Каталог Solar.kg: 13 накопителей энергии Marstek для дома, балкона и кемпинга. Ёмкость, мощность, сколько часов проработает техника, готовые комплекты с ценами.', moment: 'iris-opens' })}
+  return `${head({ pre, title: 'Каталог накопителей Marstek: 13 моделей | SolarTech', desc: 'Каталог SolarTech: 13 накопителей энергии Marstek для дома, балкона и кемпинга. Ёмкость, мощность, сколько часов проработает техника, готовые комплекты с ценами.', moment: 'iris-opens' })}
 <body class="page-catalog store">
 <!-- type: product · site-kind tech · kind tech
      deal (как на главной): palette steel-orange, type geist, hero product, nav-cards, footer-dark, close-photo,
@@ -403,7 +405,7 @@ function model(p) {
   const runLead = c
     ? `Время работы — это ёмкость, делённая на нагрузку, без учёта потерь. На деле выйдет немного меньше.`
     : `Ёмкость этой модели уточним вместе с ценой. Ниже видно, какую нагрузку выдержит выход ${p.power}.`;
-  return `${head({ pre, title: `Marstek ${p.name}: ${L.noun.toLowerCase()} | Solar.kg`, desc: `Marstek ${p.name}: ${[p.capacity, 'выход ' + p.power].filter(Boolean).join(', ')}. Сколько часов проработает техника, характеристики и цена по запросу в Бишкеке.`, moment: 'iris-opens' })}
+  return `${head({ pre, title: `Marstek ${p.name}: ${L.noun.toLowerCase()} | SolarTech`, desc: `Marstek ${p.name}: ${[p.capacity, 'выход ' + p.power].filter(Boolean).join(', ')}. Сколько часов проработает техника, характеристики и цена по запросу в Бишкеке.`, moment: 'iris-opens' })}
 <body class="page-model">
 <!-- type: product · site-kind tech · kind tech
      deal (как на главной): palette steel-orange, type geist, hero product, nav-cards, footer-dark, close-photo,
@@ -599,7 +601,7 @@ function heroSlides(pre, efHero, dpu) {
   const bg = (p, ph) => efImg(p, ph, pre, 'banner__bg slide__bg', '100vw', true).replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" ');
   const sux = EF.find((x) => x.id === 'stream-ultra-x'); const r260 = EF.find((x) => x.id === 'river-260-gen4');
   const slides = [
-    { img: pic('kitchen', true), h: 'Marstek и EcoFlow: свет без перебоев', lead: 'Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.', a: ['podbor.html', 'Подобрать станцию'], b: ['ecoflow.html', 'Смотреть EcoFlow'], tab: 'Solar.kg' },
+    { img: pic('kitchen', true), h: 'Marstek и EcoFlow: свет без перебоев', lead: 'Накопители и станции для дома, дачи и бизнеса в Бишкеке: 31 модель двух брендов, подбор под ваши приборы за минуту.', a: ['podbor.html', 'Подобрать станцию'], b: ['ecoflow.html', 'Смотреть EcoFlow'], tab: 'SolarTech' },
     { img: pic('marstek-line').replace('data-subject="баннер EcoFlow"', 'data-subject="линейка Marstek"'), h: 'Вся линейка Marstek в Бишкеке', lead: '13 моделей: от переносной V500 до домашнего V6000 на 15 кВт·ч. Подберём под ваш дом и установим под ключ.', a: ['catalog.html', 'Смотреть модели'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'Линейка Marstek', cls: 'slide--marstek' },
     { img: pic('stream'), h: 'Солнце днём, свет вечером', lead: 'EcoFlow STREAM Ultra X: 3,84 кВт·ч. Копит энергию солнечных панелей с балкона или крыши и отдаёт её дому вечером.', a: [efUrl(pre, sux), 'Подробнее'], b: ['podbor.html?s=dacha', 'Подобрать под себя'], tab: 'STREAM Ultra X' },
     { img: lifeImg('v6000-life', 'banner__bg slide__bg', '100vw').replace(/alt="[^"]*"/, 'alt=""').replace('<img ', '<img aria-hidden="true" '), h: 'Гроза отключила сеть, а дома светло', lead: 'Marstek V6000: 15 кВт·ч и 6 кВт в одном корпусе. Около 15 часов при нагрузке 1 кВт.', a: ['models/v6000.html', 'Подробнее'], b: ['podbor.html?s=home', 'Подобрать для дома'], tab: 'Marstek V6000' },
@@ -629,7 +631,7 @@ ${slides.map((x, i) => `    <div class="slide${i === 0 ? ' is-on' : ''}${x.cls ?
   </section>`;
 }
 
-// фото Marstek в интерьере с официального сайта marstekenergy.com (Solar.kg — официальный представитель)
+// фото Marstek в интерьере с официального сайта marstekenergy.com (SolarTech — официальный представитель)
 const MK_LIFE = {
   'v6000-life': 'Marstek V6000 у дома с солнечными панелями во время грозы',
   'v6000-life2': 'Marstek V6000 на кухне рядом с духовкой',
@@ -735,7 +737,7 @@ function homePage() {
   const mk = (id) => productTile(products.find((p) => p.id === id), pre).replace('span-3', 'span-6');
   const ef = (id) => efTile(EF.find((p) => p.id === id), pre, 6);
   const efHero = EF.find((p) => p.id === 'delta-3-max-plus'); const dpu = EF.find((p) => p.id === 'delta-pro-ultra'); const sux = EF.find((p) => p.id === 'stream-ultra-x');
-  return `${head({ pre, title: 'Solar.kg: накопители Marstek и станции EcoFlow в Бишкеке', desc: 'Накопители Marstek и портативные станции EcoFlow для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp.', moment: 'iris-opens' })}
+  return `${head({ pre, title: 'SolarTech: накопители Marstek и станции EcoFlow в Бишкеке', desc: 'Накопители Marstek и портативные станции EcoFlow для дома, дачи, бизнеса и кемпинга. Подбор модели под ваши приборы за минуту и расчёт в WhatsApp.', moment: 'iris-opens' })}
 <body class="page-index store">
 <!-- type: product · site-kind tech · kind tech
      deal: palette steel-orange, type geist, hero product (dark banner), nav-cards, footer-dark, rhythm dark-band, buttons solid, mark arc
@@ -824,7 +826,7 @@ ${vsSection(pre)}
 
   <section class="section" id="why" aria-labelledby="why-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="why-h">Почему Solar.kg: 4 причины</h2></div>
+      <div class="section-head"><h2 id="why-h">Почему SolarTech: 4 причины</h2></div>
       <ul class="why">
         <li><b>Официальный представитель</b><span>Marstek и Blue Carbon, партнёр EcoFlow</span></li>
         <li><b>Дистрибьютор Deye</b><span>инверторы для солнечных станций</span></li>
@@ -856,7 +858,7 @@ function podborPage() {
                 </div>
               </li>`;
   const rows = APPLIANCES.map(([id, name, w, h]) => card(id, name, w, h, SCENARIOS[0].on.includes(id), id)).join('');
-  return `${head({ pre, title: 'Подбор накопителя Marstek за 3 шага | Solar.kg', desc: 'Отметьте приборы, которые должны работать без сети: подберём накопитель Marstek и посчитаем, на сколько часов его хватит. Расчёт в WhatsApp.', moment: 'iris-opens' })}
+  return `${head({ pre, title: 'Подбор накопителя Marstek за 3 шага | SolarTech', desc: 'Отметьте приборы, которые должны работать без сети: подберём накопитель Marstek и посчитаем, на сколько часов его хватит. Расчёт в WhatsApp.', moment: 'iris-opens' })}
 <body class="page-podbor store">
 <!-- type: product · site-kind tech · kind tech
      deal: palette steel-orange, type geist, nav-cards, footer-dark, buttons solid, mark arc
@@ -1029,7 +1031,7 @@ function deyePage() {
         </article>`;
   }).join('\n');
   const solarWa = `${WA_URL}?text=${encodeURIComponent('Здравствуйте! Хочу расчёт солнечной станции на Deye под ключ: панели, инвертор, аккумулятор и монтаж.')}`;
-  return `${head({ pre, title: 'Инверторы и аккумуляторы Deye в Бишкеке: цены | Solar.kg', desc: 'Гибридные и сетевые инверторы Deye 15–50 кВт и аккумуляторы LiFePO4 16 и 40 кВт·ч. Цены в сомах, гарантия 5 лет, расчёт солнечной станции под ключ в WhatsApp.' })}
+  return `${head({ pre, title: 'Инверторы и аккумуляторы Deye в Бишкеке: цены | SolarTech', desc: 'Гибридные и сетевые инверторы Deye 15–50 кВт и аккумуляторы LiFePO4 16 и 40 кВт·ч. Цены в сомах, гарантия 5 лет, расчёт солнечной станции под ключ в WhatsApp.' })}
 <body class="page-deye store">
 <!-- type: product · site-kind tech · kind tech
      layout: каталог-прайс Deye (дистрибьютор Blue Carbon); фото из прайса владельца -->
@@ -1115,7 +1117,7 @@ function bcPage() {
           </div>
         </article>`;
   const ask = wa('Здравствуйте! Хочу подобрать станцию Blue Carbon для дома.');
-  return `${head({ pre, title: 'Станции Blue Carbon 6 и 12 кВт в Бишкеке: цены и наличие | Solar.kg', desc: 'Smart Power Station Blue Carbon: инвертор и аккумулятор LiFePO4 15 или 30 кВт·ч в одном корпусе. При отключении дом переходит на батарею за 10 мс. В наличии в Бишкеке.' })}
+  return `${head({ pre, title: 'Станции Blue Carbon 6 и 12 кВт в Бишкеке: цены и наличие | SolarTech', desc: 'Smart Power Station Blue Carbon: инвертор и аккумулятор LiFePO4 15 или 30 кВт·ч в одном корпусе. При отключении дом переходит на батарею за 10 мс. В наличии в Бишкеке.' })}
 <body class="page-bc store">
 <!-- type: product · site-kind tech · kind tech
      layout: прайс Blue Carbon со склада; фото из каталога Blue Carbon -->
@@ -1198,7 +1200,7 @@ const loanPay = (sum) => { const r = LOAN.rate / 100 / 12; return Math.round(sum
 const LT = {
   ru: {
     file: 'limit.html', other: ['limit-ky.html', 'Кыргызча'], lang: 'ru',
-    title: 'Лимит 3 кВт: почему вечером выбивает счётчик и что поможет | Solar.kg',
+    title: 'Лимит 3 кВт: почему вечером выбивает счётчик и что поможет | SolarTech',
     desc: 'Чайник и обогреватель вместе — 3,5 кВт, и счётчик отключает дом. Проверьте свой дом за минуту: отметьте приборы и узнайте, какая батарея удержит нагрузку в лимите.',
     h1: 'Чайник + обогреватель = 3,5&nbsp;кВт. Счётчик выключит дом.',
     lead: 'С 7 до 9 утра и с 18 до 22 вечера частный дом может брать из сети не больше 3 кВт. Отметьте, что у вас включено вечером, — покажем, выбьет ли счётчик и что поможет.',
@@ -1255,7 +1257,7 @@ const LT = {
   },
   ky: {
     file: 'limit-ky.html', other: ['limit.html', 'По-русски'], lang: 'ky',
-    title: '3 кВт лимит: эмне үчүн кечинде эсептегич өчүрөт жана эмне жардам берет | Solar.kg',
+    title: '3 кВт лимит: эмне үчүн кечинде эсептегич өчүрөт жана эмне жардам берет | SolarTech',
     desc: 'Чайнек менен жылыткыч бирге — 3,5 кВт, эсептегич үйдү өчүрөт. Үйүңүздү бир мүнөттө текшериңиз: приборлорду белгилеңиз, кайсы батарея лимитте кармап турарын билиңиз.',
     h1: 'Чайнек + жылыткыч = 3,5&nbsp;кВт. Эсептегич үйдү өчүрөт.',
     lead: 'Эртең мененки 7ден 9га чейин жана кечки 18ден 22ге чейин жеке үй тармактан 3 кВттан ашык ала албайт. Кечинде эмне күйүп турарын белгилеңиз — эсептегич өчүрөбү, эмне жардам берерин көрсөтөбүз.',
@@ -1423,7 +1425,7 @@ ${EF.filter((p) => p.line === k).map((p) => efTile(p, pre)).join('\n')}
     </div>
   </section>`);
   const d3 = EF.find((p) => p.id === 'delta-3-plus'); const r3 = EF.find((p) => p.id === 'river-3-plus');
-  return `${head({ pre, title: 'EcoFlow в Бишкеке: 18 станций и домашних батарей | Solar.kg', desc: 'Портативные станции EcoFlow RIVER, DELTA, DELTA Pro и домашние батареи STREAM в Бишкеке. Ориентировочные цены в сомах, подбор под ваши приборы, заказ в WhatsApp.', moment: 'iris-opens' })}
+  return `${head({ pre, title: 'EcoFlow в Бишкеке: 18 станций и домашних батарей | SolarTech', desc: 'Портативные станции EcoFlow RIVER, DELTA, DELTA Pro и домашние батареи STREAM в Бишкеке. Ориентировочные цены в сомах, подбор под ваши приборы, заказ в WhatsApp.', moment: 'iris-opens' })}
 <body class="page-ecoflow store">
 <!-- type: product · site-kind tech · kind tech
      deal: palette steel-orange, type geist, nav-cards, footer-dark, buttons solid, mark arc
@@ -1499,7 +1501,7 @@ function efModel(p) {
   const thumbs = [efPack(p), ...life].slice(0, 4);
   const X = EFX[p.id] || { benefits: [], bundles: [], specs: [] }; const bundles = X.bundles || []; const ben = X.benefits || [];
   const benPics = [...life.slice(1), efPack(p)];
-  return `${head({ pre, title: `${efTitle(p)}: ${p.capacity}, ${p.power} | Solar.kg`, desc: `${efTitle(p)}: ${p.capacity}, выход ${p.power}. Ориентировочная цена ${kgs(p.price_kgs)}, заказ в Бишкеке через WhatsApp.`, moment: 'iris-opens' })}
+  return `${head({ pre, title: `${efTitle(p)}: ${p.capacity}, ${p.power} | SolarTech`, desc: `${efTitle(p)}: ${p.capacity}, выход ${p.power}. Ориентировочная цена ${kgs(p.price_kgs)}, заказ в Бишкеке через WhatsApp.`, moment: 'iris-opens' })}
 <body class="page-ef-model store">
 <!-- type: product · site-kind tech · kind tech
      layout: карточка товара по образцу EcoFlow (решение владельца); фото EcoFlow по дилерскому договору владельца -->
@@ -1606,7 +1608,7 @@ const h500 = (wh, w, upTo) => (500 > w ? 'не потянет' : hoursText(wh, 5
 const FAQ_COMMON = [
   ['Как узнать точную цену и наличие?', `Нажмите «Заказать» или напишите в WhatsApp ${WA_SHOWN}: подтвердим цену, наличие и срок поставки в Бишкек.`],
   ['Как понять, какая модель мне нужна?', 'Откройте подбор: отметьте приборы, которые должны работать без сети, и он покажет подходящую модель и сколько часов она их продержит.'],
-  ['Можно ли подключить солнечные панели?', 'Да, это делают накопители для дома и станции DELTA и RIVER. Solar.kg ставит солнечные станции под ключ: панели, инверторы Deye и накопители.'],
+  ['Можно ли подключить солнечные панели?', 'Да, это делают накопители для дома и станции DELTA и RIVER. SolarTech ставит солнечные станции под ключ: панели, инверторы Deye и накопители.'],
   ['Сколько часов проработает станция?', 'Примерно ёмкость, делённая на нагрузку: 1 024 Вт·ч при нагрузке 500 Вт — около 2 часов. На странице каждой модели есть таблица для 100 Вт, 500 Вт, 1 кВт и 2 кВт.'],
 ];
 
@@ -1662,7 +1664,7 @@ ${by(l).map((p) => productTile(p, pre)).join('\n')}
     </div>
   </section>`; };
   const rows = products.map((p) => { const c = capWh(p); return { name: title(p), url: modelUrl(pre, p), cap: p.capacity || 'уточним', pow: p.power, h500: c ? h500(c.wh, powW(p), c.upTo) : 'уточним', price: 'по запросу' }; });
-  return `${head({ pre, title: 'Накопители Marstek в Бишкеке: 13 моделей | Solar.kg', desc: 'Каталог накопителей Marstek для дома, балкона и кемпинга: ёмкость, мощность, сколько часов проработает техника. Официальный представитель в Кыргызстане.', moment: 'iris-opens' })}
+  return `${head({ pre, title: 'Накопители Marstek в Бишкеке: 13 моделей | SolarTech', desc: 'Каталог накопителей Marstek для дома, балкона и кемпинга: ёмкость, мощность, сколько часов проработает техника. Официальный представитель в Кыргызстане.', moment: 'iris-opens' })}
 <body class="page-catalog store">
 <!-- type: product · site-kind tech · kind tech
      layout: каталог по образцу EcoFlow (решение владельца)
@@ -1744,7 +1746,7 @@ function mkModel(p) {
   const pre = '../'; const L = LINES[p.line]; const c = capWh(p); const ph = PHOTOS[p.id];
   const sib = products.filter((q) => q.line === p.line && q.id !== p.id).slice(0, 4);
   const wa = `${WA_URL}?text=${encodeURIComponent(`Здравствуйте! Хочу узнать цену на ${title(p)}. Есть в наличии?`)}`;
-  return `${head({ pre, title: `${title(p)}: ${L.noun.toLowerCase()} | Solar.kg`, desc: `${title(p)}: ${[p.capacity, 'выход ' + p.power].filter(Boolean).join(', ')}. Сколько часов проработает техника, характеристики и цена по запросу в Бишкеке.`, moment: 'iris-opens' })}
+  return `${head({ pre, title: `${title(p)}: ${L.noun.toLowerCase()} | SolarTech`, desc: `${title(p)}: ${[p.capacity, 'выход ' + p.power].filter(Boolean).join(', ')}. Сколько часов проработает техника, характеристики и цена по запросу в Бишкеке.`, moment: 'iris-opens' })}
 <body class="page-model store">
 <!-- type: product · site-kind tech · kind tech
      layout: карточка товара по образцу EcoFlow (решение владельца)
@@ -1931,7 +1933,7 @@ function storyPage() {
           <p class="bcard__price">${kgs(b.price_kgs)}</p>
           <div class="btn-row"><a class="btn btn--primary" href="${wa}" target="_blank" rel="noopener">Обсудить комплект</a><a class="btn btn--secondary" href="${efUrl(pre, p)}">О модели</a></div>
         </div>`; };
-  return `${head({ pre, title: 'Свет в юрте на Сон-Куле: как устроена станция без сети | Solar.kg', desc: 'Как солнечная панель и накопитель дают свет в юрте или доме далеко от сети: сколько энергии нужно, что работает ночью, какой комплект выбрать.', moment: 'iris-opens' })}
+  return `${head({ pre, title: 'Свет в юрте на Сон-Куле: как устроена станция без сети | SolarTech', desc: 'Как солнечная панель и накопитель дают свет в юрте или доме далеко от сети: сколько энергии нужно, что работает ночью, какой комплект выбрать.', moment: 'iris-opens' })}
 <body class="page-story store">
 <!-- type: product · site-kind tech · kind tech
      layout: страница-сценарий по образцу «историй» EcoFlow; кадр Сон-Куля сгенерирован владельцем как иллюстрация, это не кейс клиента -->
@@ -1990,7 +1992,7 @@ ${nav({ pre, current: 'story', action: ['podbor.html?s=camp', 'Подобрат�
 ${kit(d3, '220 Вт', 'На сутки', '1 024 Вт·ч: почти весь набор выше за ночь, днём панель 220 Вт подзаряжает станцию.')}
 ${kit(d2m, '400 Вт', 'С запасом', '2 048 Вт·ч: около двух суток без солнца, панель 400 Вт быстро возвращает заряд.')}
       </div>
-      <p class="t-small muted">Цены ориентировочные. Комплект под ваш дом, юрту или кошару посчитаем в WhatsApp, Solar.kg ставит и солнечные станции под ключ.</p>
+      <p class="t-small muted">Цены ориентировочные. Комплект под ваш дом, юрту или кошару посчитаем в WhatsApp, SolarTech ставит и солнечные станции под ключ.</p>
     </div>
   </section>
 
