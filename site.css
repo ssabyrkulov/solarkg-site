@@ -680,7 +680,7 @@ body:has(#request) .closing__cta { display:none; }
 .hero--slides .slide--marstek .slide__bg { object-position:50% 100%; }
 @media (min-width:640px) { .hero--slides .slide--marstek .slide__bg { object-position:50% 70%; } }
 
-/* логотип SolarTech: знак + надпись, жирное SOLAR и тонкое TECH */
-.nav__logo .logo-full { display:block; height: 38px; width: auto; }
-@media (max-width: 639px) { .nav__logo .logo-full { height: 32px; } }
-.footer .nav__logo .logo-full { height: 34px; }
+/* логотип SolarTech: знак + надпись в одну строку */
+.nav__logo .logo-full { display:block; height: 24px; width: auto; }
+@media (max-width: 639px) { .nav__logo .logo-full { height: 20px; } }
+.footer .nav__logo .logo-full { height: 22px; }
