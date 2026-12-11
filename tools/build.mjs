@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // метка версии к site.css / site.js / calc.js: после правки браузер берёт свежий файл, а не старый из кэша
-const SITE_URL = 'https://ssabyrkulov.github.io/solarkg-site/'; // адрес сайта для превью ссылок; сменить при переезде на свой домен
+const SITE_URL = 'https://solartech.kg/'; // адрес сайта: превью ссылок, hreflang, sitemap.xml
 const VER = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json'), 'utf8'));
 const products = data.products;
@@ -2044,3 +2044,13 @@ write('limit.html', limitPage('ru'));
 write('limit-ky.html', limitPage('ky'));
 write('story.html', storyPage());
 for (const p of EF) write(`ecoflow/${p.id}.html`, efModel(p));
+
+// sitemap.xml и robots.txt для поисковиков: все собранные страницы, адрес из SITE_URL
+const pages = ['index.html', 'catalog.html', 'podbor.html', 'ecoflow.html', 'deye.html', 'bluecarbon.html', 'limit.html', 'limit-ky.html', 'story.html',
+  ...products.filter(p => !missing.includes(p.name)).map(p => `models/${p.id}.html`),
+  ...EF.map(p => `ecoflow/${p.id}.html`)];
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  pages.map(p => `  <url><loc>${SITE_URL}${p === 'index.html' ? '' : p}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /shots/\nDisallow: /tools/\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
+console.log('wrote sitemap.xml (' + pages.length + ' стр.), robots.txt');
